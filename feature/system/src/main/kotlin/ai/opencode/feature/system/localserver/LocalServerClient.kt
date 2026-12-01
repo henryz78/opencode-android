@@ -35,9 +35,11 @@ class LocalServerClient(
     val log: suspend () -> String,
     /**
      * When [server] is this phone's own and it isn't running (the app's process ended and took it
-     * along), starts it and waits until it answers or fails. Does nothing for any other server.
+     * along), starts it and waits until it answers or fails. Returns it as it runs now (its
+     * address and password, which a saved entry may have older ones of), or null: not this
+     * phone's, stopped by the user, or failed.
      */
-    val ensureRunning: suspend (server: OpenCodeServer) -> Unit = {},
+    val ensureRunning: suspend (server: OpenCodeServer) -> OpenCodeServer? = { null },
     /** Battery optimization still applies to the app, so Doze and the maker's power saving may stop the server. */
     val isBackgroundRestricted: () -> Boolean = { false },
     /** Asks Android to let the app run unrestricted in the background. */
@@ -76,6 +78,9 @@ class LocalServerClient(
                 ensureRunning = { server ->
                     if (withContext(Dispatchers.IO) { runtime.owns(server) }) {
                         runtime.ensureRunning(onStart = { LocalServerService.keepAlive(context) })
+                            ?.let { running -> server.copy(url = running.url, password = running.password, alternateURLs = emptyList(), preferredURLs = emptyList()) }
+                    } else {
+                        null
                     }
                 },
             )

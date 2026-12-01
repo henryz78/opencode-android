@@ -486,6 +486,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         data object ConnectButtonTapped : Action
         data object AddServerTapped : Action
         data object LocalServerTapped : Action
+        data class LocalServerCredentialsChanged(val server: OpenCodeServer) : Action
         data class LocalServer(val action: PresentationAction<LocalServerFeature.Action>) : Action
         data class EditServerTapped(val server: OpenCodeServer) : Action
         data object CancelEditingTapped : Action
@@ -528,6 +529,15 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
     )
 
     private object LocalServerSlot
+
+    /** Starts this phone's server again if [server] is it, and reconnects when its address or password moved on. */
+    private fun ensureLocalServer(server: OpenCodeServer): Effect<Action> {
+        val localServer = dependency(LocalServerClient)
+        return Effect.run { send ->
+            val current = localServer.ensureRunning(server) ?: return@run
+            if (current.url != server.url || current.password != server.password) send(Action.LocalServerCredentialsChanged(current))
+        }
+    }
 
     private fun presentLocalServer(state: State): Reduced<State, Action> = Reduced(
         state.copy(localServer = LocalServerFeature.State(connectedServerID = state.home?.server?.persistenceID)),
@@ -619,8 +629,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             if (state.connection != State.Connection.Idle || state.home != null) {
                 // A restored Home reconnects by itself once this phone's server, if it's that one, runs again.
                 val server = state.home?.server ?: saved
-                val localServer = dependency(LocalServerClient)
-                Reduced(state, if (server == null) Effect.none() else Effect.run { localServer.ensureRunning(server) })
+                Reduced(state, if (server == null) Effect.none() else ensureLocalServer(server))
             }
             else if (saved != null) connect(state.load(saved))
             // With no last-used server, wait for a scan or an explicit selection.
@@ -632,10 +641,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             // Home reconnects on its own once this phone's server, if that's the one, is back.
             val server = state.home?.server
             if (!action.isInForeground || state.isInForeground || server == null) Reduced(next)
-            else {
-                val localServer = dependency(LocalServerClient)
-                Reduced(next, Effect.run { localServer.ensureRunning(server) })
-            }
+            else Reduced(next, ensureLocalServer(server))
         }
         is Action.ServerURLChanged -> serverEdited(state, state.copy(serverURL = action.value))
         is Action.UsernameChanged -> serverEdited(state, state.copy(username = action.value))
@@ -672,6 +678,8 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         Action.ConnectButtonTapped -> connectButtonTapped(state)
         Action.AddServerTapped -> cancelConnection(beginNewServer(state))
         Action.LocalServerTapped -> presentLocalServer(state)
+        // Saved with an older address or password than this phone's server has now: connect again with these.
+        is Action.LocalServerCredentialsChanged -> selectServer(action.server, state)
         is Action.LocalServer -> {
             val delegate = ((action.action as? PresentationAction.Presented)?.action as? LocalServerFeature.Action.Delegate)?.action
             when (delegate) {
@@ -1168,10 +1176,11 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val health = Effect.run<Action> { send ->
             // Android 17 asks on the first local network connection.
             if (localNetwork.blocks(attempt.server)) localNetwork.request()
-            // This phone's own server ends with the app's process; start it again first.
-            localServer.ensureRunning(attempt.server)
+            // This phone's own server ends with the app's process; start it again first, and use
+            // the password it runs with, which a reinstall may have changed.
+            val target = localServer.ensureRunning(attempt.server) ?: attempt.server
             val result = try {
-                Result.success(link.probe(attempt.server))
+                Result.success(link.probe(target))
             } catch (error: OpenCodeClientError) {
                 Result.failure(error)
             }

@@ -122,30 +122,36 @@ internal class LocalServerRuntime(private val context: Context) {
         }
     }
 
-    /** Whether [server] is this phone's own: the loopback address and the password it was started with. */
+    /**
+     * Whether [server] is this phone's own: 127.0.0.1 on one of the ports it uses, user opencode,
+     * while it's installed. Not by password, so an entry saved with an older one is still found.
+     */
     fun owns(server: OpenCodeServer): Boolean {
         if (!isSupported || server.username != USERNAME) return false
-        val host = server.url.removePrefix("http://").substringBefore(':')
-        if (host != "127.0.0.1") return false
-        val stored = try { passwordFile.takeIf { it.isFile }?.readText()?.trim() } catch (_: IOException) { null }
-        return stored != null && stored == server.password
+        val address = server.url.removePrefix("http://").trimEnd('/')
+        if (address.substringBefore(':') != "127.0.0.1") return false
+        val port = address.substringAfter(':', "").toIntOrNull() ?: return false
+        if (port !in PREFERRED_PORT until PREFERRED_PORT + PORT_ATTEMPTS) return false
+        return _status.value.isInstalled || _status.value is LocalServerStatus.Installing
     }
 
     /**
      * Starts the server when it's installed and stopped (the process it ran in ended, say), then
      * waits until it answers or fails. Returns at once while an install is still going.
      */
-    suspend fun ensureRunning(onStart: () -> Unit, timeoutSeconds: Long = START_TIMEOUT_SECONDS + 10) {
+    suspend fun ensureRunning(onStart: () -> Unit, timeoutSeconds: Long = START_TIMEOUT_SECONDS + 10): OpenCodeServer? {
         val current = _status.value
         val stopped = current == LocalServerStatus.Stopped || (current is LocalServerStatus.Failed && current.installed)
         if (stopped && !stoppedByUser.exists()) {
             start()
             onStart()
         }
-        if (_status.value != LocalServerStatus.Starting) return
-        withTimeoutOrNull(TimeUnit.SECONDS.toMillis(timeoutSeconds)) {
-            _status.first { it != LocalServerStatus.Starting }
+        if (_status.value == LocalServerStatus.Starting) {
+            withTimeoutOrNull(TimeUnit.SECONDS.toMillis(timeoutSeconds)) {
+                _status.first { it != LocalServerStatus.Starting }
+            }
         }
+        return (_status.value as? LocalServerStatus.Running)?.server
     }
 
     /** The newest lines of the install and server logs, for the sheet. */
@@ -455,7 +461,7 @@ internal class LocalServerRuntime(private val context: Context) {
     }
 
     private fun freePort(): Int {
-        for (port in PREFERRED_PORT until PREFERRED_PORT + 10) {
+        for (port in PREFERRED_PORT until PREFERRED_PORT + PORT_ATTEMPTS) {
             try {
                 ServerSocket().use { it.reuseAddress = true; it.bind(InetSocketAddress(LOOPBACK, port)) }
                 return port
@@ -465,7 +471,8 @@ internal class LocalServerRuntime(private val context: Context) {
         return ServerSocket(0, 0, LOOPBACK).use { it.localPort }
     }
 
-    private val passwordFile: File get() = File(paths.base, "password")
+    /** Outside [LocalServerPaths.base], so a removed and reinstalled server keeps it and saved entries still sign in. */
+    private val passwordFile: File get() = File(context.filesDir, "local-server-password")
 
     /** The user stopped the server: nothing starts it again until they do. */
     private val stoppedByUser: File get() = File(paths.base, "stopped")
@@ -473,6 +480,8 @@ internal class LocalServerRuntime(private val context: Context) {
     /** The server's password, made once and kept with its files. */
     private fun password(): String {
         val file = passwordFile
+        val older = File(paths.base, "password")
+        if (!file.isFile && older.isFile) older.renameTo(file)
         if (file.isFile) file.readText().trim().takeIf { it.isNotEmpty() }?.let { return it }
         val bytes = ByteArray(24).also(SecureRandom()::nextBytes)
         val password = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes)
@@ -547,6 +556,7 @@ internal class LocalServerRuntime(private val context: Context) {
     companion object {
         const val USERNAME = "opencode"
         private const val PREFERRED_PORT = 4096
+        private const val PORT_ATTEMPTS = 10
         /** opencode listens on 127.0.0.1; Android's getLoopbackAddress() is ::1, a different socket. */
         private val LOOPBACK: InetAddress = InetAddress.getByAddress(byteArrayOf(127, 0, 0, 1))
         /** Both downloads, Debian unpacked, opencode (270 MB unpacked) and the apt packages, with room to spare. */
