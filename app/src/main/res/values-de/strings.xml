@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">Mach weiter, wo du aufgehört hast, oder kopple einen weiteren Computer.</string>
     <string name="app_connection_enter_manually">Server manuell eingeben</string>
     <string name="app_connection_scan_pairing_code">Kopplungscode scannen</string>
+    <string name="app_connection_run_on_this_phone">Auf diesem Telefon ausführen</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">Öffne OpenCode auf deinem Computer und gehe zu Einstellungen → Kopplung oder führe opencode pair --remote im Terminal aus. Scanne dann den Code mit diesem %1$s.</string>

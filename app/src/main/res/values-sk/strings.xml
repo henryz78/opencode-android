@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">Pokračujte tam, kde ste skončili, alebo spárujte ďalší počítač.</string>
     <string name="app_connection_enter_manually">Zadať server ručne</string>
     <string name="app_connection_scan_pairing_code">Naskenovať párovací kód</string>
+    <string name="app_connection_run_on_this_phone">Spustiť v tomto telefóne</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">Na počítači otvorte OpenCode a prejdite do Nastavenia → Párovanie alebo v termináli spustite opencode pair --remote. Potom naskenujte kód týmto zariadením (%1$s).</string>

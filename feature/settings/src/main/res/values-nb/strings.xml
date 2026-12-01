@@ -199,6 +199,7 @@
     <string name="settings_servers_edit_menu">Rediger…</string>
     <string name="settings_servers_remove_menu">Fjern…</string>
     <string name="settings_servers_add_server">Legg til server</string>
+    <string name="settings_servers_run_on_this_phone">Kjør på denne telefonen</string>
     <string name="settings_servers_scan_pairing_code">Skann sammenkoblingskode</string>
     <string name="settings_servers_enter_address">Skriv inn adresse</string>
 

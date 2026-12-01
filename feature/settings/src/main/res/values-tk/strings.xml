@@ -199,6 +199,7 @@
     <string name="settings_servers_edit_menu">Redaktirläň…</string>
     <string name="settings_servers_remove_menu">Aýyr…</string>
     <string name="settings_servers_add_server">Serwer goşuň</string>
+    <string name="settings_servers_run_on_this_phone">Bu telefonda işlet</string>
     <string name="settings_servers_scan_pairing_code">Jübütleşdiriş koduny skanirläň</string>
     <string name="settings_servers_enter_address">Salgyny giriziň</string>
 

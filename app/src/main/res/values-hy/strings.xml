@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">Շարունակեք այնտեղից, որտեղ կանգ եք առել, կամ զուգակցեք մեկ այլ համակարգիչ։</string>
     <string name="app_connection_enter_manually">Ձեռքով մուտքագրել սերվերը</string>
     <string name="app_connection_scan_pairing_code">Սկանավորել զուգակցման կոդը</string>
+    <string name="app_connection_run_on_this_phone">Գործարկել այս հեռախոսում</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">Համակարգչում բացեք OpenCode-ը և անցեք Կարգավորումներ → Զուգակցում կամ տերմինալում գործարկեք opencode pair --remote։ Ապա սկանավորեք կոդը այս %1$s-ով։</string>

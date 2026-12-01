@@ -198,4 +198,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">Sessiya seçin</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">Bu telefondakı server</string>
+    <string name="system_local_server_title">Bu telefonda işə sal</string>
+    <string name="system_local_server_explanation">OpenCode serverini bu telefonda kiçik Debian sistemində işə salır, beləliklə kompüter olmadan kod yaza bilərsiniz. Modellər yenə də buludda provayderinizin açarı ilə işləyir.</string>
+    <string name="system_local_server_size_note">Təxminən 160 MB yükləyir və təxminən 1 GB boş yaddaş tələb edir.</string>
+    <string name="system_local_server_status_unsupported">Bu telefon serveri işə sala bilmir. 64 bitlik ARM prosessorlu telefon lazımdır.</string>
+    <string name="system_local_server_status_not_installed">Quraşdırılmayıb</string>
+    <string name="system_local_server_status_stopped">Dayandırılıb</string>
+    <string name="system_local_server_status_starting">Server işə salınır…</string>
+    <string name="system_local_server_status_running">%1$s ünvanında işləyir</string>
+    <string name="system_local_server_step_downloading_system">Debian yüklənir…</string>
+    <string name="system_local_server_step_unpacking_system">Debian açılır…</string>
+    <string name="system_local_server_step_downloading_opencode">OpenCode yüklənir…</string>
+    <string name="system_local_server_step_installing_packages">Git və digər alətlər quraşdırılır…</string>
+    <string name="system_local_server_error_download">Server yüklənmədi. Bağlantınızı yoxlayın və yenidən cəhd edin.</string>
+    <string name="system_local_server_error_storage">Serveri quraşdırmaq üçün kifayət qədər boş yaddaş yoxdur.</string>
+    <string name="system_local_server_error_packages">Serverin alətləri quraşdırılmadı.</string>
+    <string name="system_local_server_error_start">Server işə salınmadı.</string>
+    <string name="system_local_server_error_other">Server quraşdırılmadı.</string>
+    <string name="system_local_server_error_log_hint">Nəyin səhv getdiyini jurnalda görə bilərsiniz.</string>
+    <string name="system_local_server_install">Quraşdır</string>
+    <string name="system_local_server_start">Serveri işə sal</string>
+    <string name="system_local_server_stop">Serveri dayandır</string>
+    <string name="system_local_server_connect">Qoş</string>
+    <string name="system_local_server_try_again">Yenidən cəhd et</string>
+    <string name="system_local_server_show_log">Jurnalı göstər</string>
+    <string name="system_local_server_hide_log">Jurnalı gizlət</string>
+    <string name="system_local_server_remove">Serveri sil</string>
+    <string name="system_local_server_remove_title">Server silinsin?</string>
+    <string name="system_local_server_remove_message">Bu, Debian-ı, OpenCode-u və içindəki bütün layihə qovluqlarını telefondan silir.</string>
+    <string name="system_local_server_notification_title">OpenCode serveri</string>
+    <string name="system_local_server_notification_installing">Bu telefona quraşdırılır…</string>
+    <string name="system_local_server_notification_starting">İşə salınır…</string>
+    <string name="system_local_server_notification_running">%1$s ünvanında işləyir</string>
+    <string name="system_local_server_notification_stop">Dayandır</string>
+    <string name="system_local_server_china_mirrors">Çindəki güzgülərdən istifadə et</string>
+    <string name="system_local_server_china_mirrors_note">Debian-ı, OpenCode-u və paketləri materik Çindəki güzgü serverlərdən yükləyir. Hər yükləmə yenə də yoxlanılır.</string>
+    <string name="system_local_server_storage_note">Serverə bu telefonun yaddaşındakı qovluqları, məsələn, Download-u və ya öz layihələrinizi açmağa icazə verin.</string>
+    <string name="system_local_server_storage_on">Bu telefonun yaddaşı serverdə /sdcard, ev qovluğunda isə ~/sdcard ünvanındadır.</string>
+    <string name="system_local_server_allow_storage">Yaddaşa girişə icazə ver</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">OpenCode %1$s versiyasına yenilə</string>
+    <string name="system_local_server_background_note">Ekran sönülü olanda Android serveri dayandıra bilər. İşləməyə davam etməsi üçün OpenCode-un arxa fonda işləməsinə icazə verin.</string>
+    <string name="system_local_server_allow_background">Arxa fonda icazə ver</string>
 </resources>

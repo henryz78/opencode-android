@@ -198,4 +198,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">Oturum seç</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">Bu telefondaki sunucu</string>
+    <string name="system_local_server_title">Bu telefonda çalıştır</string>
+    <string name="system_local_server_explanation">OpenCode sunucusunu bu telefonda küçük bir Debian sisteminde çalıştırır; böylece bilgisayar olmadan kod yazabilirsiniz. Modeller yine bulutta, sağlayıcınızın anahtarıyla çalışır.</string>
+    <string name="system_local_server_size_note">Yaklaşık 160 MB indirir ve yaklaşık 1 GB boş depolama alanı gerektirir.</string>
+    <string name="system_local_server_status_unsupported">Bu telefon sunucuyu çalıştıramıyor. 64 bit ARM işlemcili bir telefon gerekir.</string>
+    <string name="system_local_server_status_not_installed">Yüklü değil</string>
+    <string name="system_local_server_status_stopped">Durduruldu</string>
+    <string name="system_local_server_status_starting">Sunucu başlatılıyor…</string>
+    <string name="system_local_server_status_running">%1$s adresinde çalışıyor</string>
+    <string name="system_local_server_step_downloading_system">Debian indiriliyor…</string>
+    <string name="system_local_server_step_unpacking_system">Debian açılıyor…</string>
+    <string name="system_local_server_step_downloading_opencode">OpenCode indiriliyor…</string>
+    <string name="system_local_server_step_installing_packages">Git ve diğer araçlar yükleniyor…</string>
+    <string name="system_local_server_error_download">Sunucu indirilemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="system_local_server_error_storage">Sunucuyu yüklemek için yeterli boş depolama alanı yok.</string>
+    <string name="system_local_server_error_packages">Sunucunun araçları yüklenemedi.</string>
+    <string name="system_local_server_error_start">Sunucu başlatılamadı.</string>
+    <string name="system_local_server_error_other">Sunucu yüklenemedi.</string>
+    <string name="system_local_server_error_log_hint">Neyin yanlış gittiğini günlükte görebilirsiniz.</string>
+    <string name="system_local_server_install">Yükle</string>
+    <string name="system_local_server_start">Sunucuyu başlat</string>
+    <string name="system_local_server_stop">Sunucuyu durdur</string>
+    <string name="system_local_server_connect">Bağlan</string>
+    <string name="system_local_server_try_again">Tekrar dene</string>
+    <string name="system_local_server_show_log">Günlüğü göster</string>
+    <string name="system_local_server_hide_log">Günlüğü gizle</string>
+    <string name="system_local_server_remove">Sunucuyu kaldır</string>
+    <string name="system_local_server_remove_title">Sunucu kaldırılsın mı?</string>
+    <string name="system_local_server_remove_message">Bu işlem Debian’ı, OpenCode’u ve içindeki tüm proje klasörlerini bu telefondan siler.</string>
+    <string name="system_local_server_notification_title">OpenCode sunucusu</string>
+    <string name="system_local_server_notification_installing">Bu telefona yükleniyor…</string>
+    <string name="system_local_server_notification_starting">Başlatılıyor…</string>
+    <string name="system_local_server_notification_running">%1$s adresinde çalışıyor</string>
+    <string name="system_local_server_notification_stop">Durdur</string>
+    <string name="system_local_server_china_mirrors">Çin’deki yansıları kullan</string>
+    <string name="system_local_server_china_mirrors_note">Debian’ı, OpenCode’u ve paketleri Çin anakarasındaki yansılardan indirir. Her indirme yine de doğrulanır.</string>
+    <string name="system_local_server_storage_note">Sunucunun bu telefonun depolama alanındaki klasörleri, örneğin Download’ı veya kendi projelerinizi açmasına izin verin.</string>
+    <string name="system_local_server_storage_on">Bu telefonun depolama alanı sunucuda /sdcard konumunda, ana klasöründe ise ~/sdcard konumundadır.</string>
+    <string name="system_local_server_allow_storage">Depolama erişimine izin ver</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">OpenCode %1$s sürümüne güncelle</string>
+    <string name="system_local_server_background_note">Android, ekran kapalıyken sunucuyu durdurabilir. Çalışmaya devam etmesi için OpenCode’un arka planda çalışmasına izin verin.</string>
+    <string name="system_local_server_allow_background">Arka planda izin ver</string>
 </resources>

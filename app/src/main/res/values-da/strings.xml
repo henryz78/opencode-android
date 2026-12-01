@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">Fortsæt, hvor du slap, eller par med en anden computer.</string>
     <string name="app_connection_enter_manually">Indtast en server manuelt</string>
     <string name="app_connection_scan_pairing_code">Scan parringskode</string>
+    <string name="app_connection_run_on_this_phone">Kør på denne telefon</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">Åbn OpenCode på din computer, og gå til Indstillinger → Parring, eller kør opencode pair --remote i en terminal. Scan derefter koden med denne %1$s.</string>

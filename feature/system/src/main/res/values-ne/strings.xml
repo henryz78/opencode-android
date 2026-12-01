@@ -198,4 +198,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">सत्र छान्नुहोस्</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">यो फोनको सर्भर</string>
+    <string name="system_local_server_title">यो फोनमा चलाउनुहोस्</string>
+    <string name="system_local_server_explanation">OpenCode सर्भरलाई यो फोनमा सानो Debian प्रणालीमा चलाउँछ, ताकि तपाईं कम्प्युटरबिना कोड लेख्न सक्नुहुन्छ। मोडेलहरू अझै पनि तपाईंको प्रदायकको कुञ्जीसहित क्लाउडमा चल्छन्।</string>
+    <string name="system_local_server_size_note">करिब 160 MB डाउनलोड गर्छ र करिब 1 GB खाली भण्डारण चाहिन्छ।</string>
+    <string name="system_local_server_status_unsupported">यो फोनले सर्भर चलाउन सक्दैन। 64-बिट ARM प्रोसेसर भएको फोन चाहिन्छ।</string>
+    <string name="system_local_server_status_not_installed">स्थापना गरिएको छैन</string>
+    <string name="system_local_server_status_stopped">रोकिएको</string>
+    <string name="system_local_server_status_starting">सर्भर सुरु हुँदैछ…</string>
+    <string name="system_local_server_status_running">%1$s मा चलिरहेको छ</string>
+    <string name="system_local_server_step_downloading_system">Debian डाउनलोड हुँदैछ…</string>
+    <string name="system_local_server_step_unpacking_system">Debian अनप्याक हुँदैछ…</string>
+    <string name="system_local_server_step_downloading_opencode">OpenCode डाउनलोड हुँदैछ…</string>
+    <string name="system_local_server_step_installing_packages">Git र अन्य उपकरणहरू स्थापना हुँदैछन्…</string>
+    <string name="system_local_server_error_download">सर्भर डाउनलोड गर्न सकिएन। आफ्नो जडान जाँच गरेर फेरि प्रयास गर्नुहोस्।</string>
+    <string name="system_local_server_error_storage">सर्भर स्थापना गर्न पर्याप्त खाली भण्डारण छैन।</string>
+    <string name="system_local_server_error_packages">सर्भरका उपकरणहरू स्थापना गर्न सकिएन।</string>
+    <string name="system_local_server_error_start">सर्भर सुरु गर्न सकिएन।</string>
+    <string name="system_local_server_error_other">सर्भर स्थापना गर्न सकिएन।</string>
+    <string name="system_local_server_error_log_hint">के गलत भयो भनेर लगमा देखिन्छ।</string>
+    <string name="system_local_server_install">स्थापना गर्नुहोस्</string>
+    <string name="system_local_server_start">सर्भर सुरु गर्नुहोस्</string>
+    <string name="system_local_server_stop">सर्भर रोक्नुहोस्</string>
+    <string name="system_local_server_connect">जडान गर्नुहोस्</string>
+    <string name="system_local_server_try_again">फेरि प्रयास गर्नुहोस्</string>
+    <string name="system_local_server_show_log">लग देखाउनुहोस्</string>
+    <string name="system_local_server_hide_log">लग लुकाउनुहोस्</string>
+    <string name="system_local_server_remove">सर्भर हटाउनुहोस्</string>
+    <string name="system_local_server_remove_title">सर्भर हटाउने हो?</string>
+    <string name="system_local_server_remove_message">यसले यो फोनबाट Debian, OpenCode र यसभित्रका सबै प्रोजेक्ट फोल्डरहरू मेटाउँछ।</string>
+    <string name="system_local_server_notification_title">OpenCode सर्भर</string>
+    <string name="system_local_server_notification_installing">यो फोनमा स्थापना हुँदैछ…</string>
+    <string name="system_local_server_notification_starting">सुरु हुँदैछ…</string>
+    <string name="system_local_server_notification_running">%1$s मा चलिरहेको छ</string>
+    <string name="system_local_server_notification_stop">रोक्नुहोस्</string>
+    <string name="system_local_server_china_mirrors">चीनका मिररहरू प्रयोग गर्नुहोस्</string>
+    <string name="system_local_server_china_mirrors_note">Debian, OpenCode र प्याकेजहरू मुख्य भूमि चीनका मिररहरूबाट डाउनलोड गर्छ। हरेक डाउनलोड अझै पनि जाँच गरिन्छ।</string>
+    <string name="system_local_server_storage_note">सर्भरलाई यो फोनको भण्डारणका फोल्डरहरू खोल्न दिनुहोस्, जस्तै Download वा तपाईंका आफ्नै प्रोजेक्टहरू।</string>
+    <string name="system_local_server_storage_on">यो फोनको भण्डारण सर्भरमा /sdcard मा र यसको होम फोल्डरमा ~/sdcard मा छ।</string>
+    <string name="system_local_server_allow_storage">भण्डारणमा पहुँच दिनुहोस्</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">OpenCode %1$s मा अपडेट गर्नुहोस्</string>
+    <string name="system_local_server_background_note">स्क्रिन बन्द हुँदा Android ले सर्भर रोक्न सक्छ। सर्भर चलिरहोस् भन्नका लागि OpenCode लाई ब्याकग्राउन्डमा चल्न दिनुहोस्।</string>
+    <string name="system_local_server_allow_background">ब्याकग्राउन्डमा अनुमति दिनुहोस्</string>
 </resources>

@@ -199,6 +199,7 @@
     <string name="settings_servers_edit_menu">Tahrirlash…</string>
     <string name="settings_servers_remove_menu">Olib tashlash…</string>
     <string name="settings_servers_add_server">Server qo\'shish</string>
+    <string name="settings_servers_run_on_this_phone">Shu telefonda ishga tushirish</string>
     <string name="settings_servers_scan_pairing_code">Juftlash kodini skanerlash</string>
     <string name="settings_servers_enter_address">Manzilni kiritish</string>
 

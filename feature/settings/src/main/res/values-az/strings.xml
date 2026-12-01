@@ -199,6 +199,7 @@
     <string name="settings_servers_edit_menu">Redaktə et…</string>
     <string name="settings_servers_remove_menu">Sil…</string>
     <string name="settings_servers_add_server">Server əlavə et</string>
+    <string name="settings_servers_run_on_this_phone">Bu telefonda işə sal</string>
     <string name="settings_servers_scan_pairing_code">Cütləşdirmə kodunu skan et</string>
     <string name="settings_servers_enter_address">Ünvan daxil et</string>
 

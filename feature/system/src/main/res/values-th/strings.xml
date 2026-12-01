@@ -185,4 +185,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">เลือกเซสชัน</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">เซิร์ฟเวอร์ในโทรศัพท์เครื่องนี้</string>
+    <string name="system_local_server_title">เรียกใช้ในโทรศัพท์เครื่องนี้</string>
+    <string name="system_local_server_explanation">เรียกใช้เซิร์ฟเวอร์ OpenCode ในโทรศัพท์เครื่องนี้ภายในระบบ Debian ขนาดเล็ก คุณจึงเขียนโค้ดได้โดยไม่ต้องใช้คอมพิวเตอร์ โมเดลยังคงทำงานบนคลาวด์ด้วยคีย์ของผู้ให้บริการของคุณ</string>
+    <string name="system_local_server_size_note">ดาวน์โหลดประมาณ 160 MB และต้องมีพื้นที่ว่างประมาณ 1 GB</string>
+    <string name="system_local_server_status_unsupported">โทรศัพท์เครื่องนี้เรียกใช้เซิร์ฟเวอร์ไม่ได้ ต้องใช้โทรศัพท์ที่มีโปรเซสเซอร์ ARM แบบ 64 บิต</string>
+    <string name="system_local_server_status_not_installed">ยังไม่ได้ติดตั้ง</string>
+    <string name="system_local_server_status_stopped">หยุดแล้ว</string>
+    <string name="system_local_server_status_starting">กำลังเริ่มเซิร์ฟเวอร์…</string>
+    <string name="system_local_server_status_running">ทำงานอยู่ที่ %1$s</string>
+    <string name="system_local_server_step_downloading_system">กำลังดาวน์โหลด Debian…</string>
+    <string name="system_local_server_step_unpacking_system">กำลังแตกไฟล์ Debian…</string>
+    <string name="system_local_server_step_downloading_opencode">กำลังดาวน์โหลด OpenCode…</string>
+    <string name="system_local_server_step_installing_packages">กำลังติดตั้ง Git และเครื่องมืออื่นๆ…</string>
+    <string name="system_local_server_error_download">ดาวน์โหลดเซิร์ฟเวอร์ไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
+    <string name="system_local_server_error_storage">พื้นที่ว่างไม่พอสำหรับติดตั้งเซิร์ฟเวอร์</string>
+    <string name="system_local_server_error_packages">ติดตั้งเครื่องมือของเซิร์ฟเวอร์ไม่ได้</string>
+    <string name="system_local_server_error_start">เริ่มเซิร์ฟเวอร์ไม่ได้</string>
+    <string name="system_local_server_error_other">ติดตั้งเซิร์ฟเวอร์ไม่ได้</string>
+    <string name="system_local_server_error_log_hint">บันทึกจะแสดงว่าเกิดปัญหาอะไร</string>
+    <string name="system_local_server_install">ติดตั้ง</string>
+    <string name="system_local_server_start">เริ่มเซิร์ฟเวอร์</string>
+    <string name="system_local_server_stop">หยุดเซิร์ฟเวอร์</string>
+    <string name="system_local_server_connect">เชื่อมต่อ</string>
+    <string name="system_local_server_try_again">ลองอีกครั้ง</string>
+    <string name="system_local_server_show_log">แสดงบันทึก</string>
+    <string name="system_local_server_hide_log">ซ่อนบันทึก</string>
+    <string name="system_local_server_remove">เอาเซิร์ฟเวอร์ออก</string>
+    <string name="system_local_server_remove_title">เอาเซิร์ฟเวอร์ออกไหม</string>
+    <string name="system_local_server_remove_message">การดำเนินการนี้จะลบ Debian, OpenCode และโฟลเดอร์โปรเจกต์ทั้งหมดในนั้นออกจากโทรศัพท์เครื่องนี้</string>
+    <string name="system_local_server_notification_title">เซิร์ฟเวอร์ OpenCode</string>
+    <string name="system_local_server_notification_installing">กำลังติดตั้งในโทรศัพท์เครื่องนี้…</string>
+    <string name="system_local_server_notification_starting">กำลังเริ่ม…</string>
+    <string name="system_local_server_notification_running">ทำงานอยู่ที่ %1$s</string>
+    <string name="system_local_server_notification_stop">หยุด</string>
+    <string name="system_local_server_china_mirrors">ใช้มิเรอร์ในจีน</string>
+    <string name="system_local_server_china_mirrors_note">ดาวน์โหลด Debian, OpenCode และแพ็กเกจจากมิเรอร์ในจีนแผ่นดินใหญ่ ทุกการดาวน์โหลดยังคงได้รับการตรวจสอบ</string>
+    <string name="system_local_server_storage_note">อนุญาตให้เซิร์ฟเวอร์เปิดโฟลเดอร์ในพื้นที่จัดเก็บของโทรศัพท์เครื่องนี้ เช่น Download หรือโปรเจกต์ของคุณเอง</string>
+    <string name="system_local_server_storage_on">พื้นที่จัดเก็บของโทรศัพท์เครื่องนี้อยู่ที่ /sdcard บนเซิร์ฟเวอร์ และที่ ~/sdcard ในโฟลเดอร์หลักของเซิร์ฟเวอร์</string>
+    <string name="system_local_server_allow_storage">อนุญาตให้เข้าถึงพื้นที่จัดเก็บ</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">อัปเดตเป็น OpenCode %1$s</string>
+    <string name="system_local_server_background_note">Android อาจหยุดเซิร์ฟเวอร์ขณะปิดหน้าจอ อนุญาตให้ OpenCode ทำงานในเบื้องหลังเพื่อให้เซิร์ฟเวอร์ทำงานต่อไป</string>
+    <string name="system_local_server_allow_background">อนุญาตในเบื้องหลัง</string>
 </resources>

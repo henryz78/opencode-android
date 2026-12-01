@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">ทำต่อจากที่ค้างไว้ หรือจับคู่คอมพิวเตอร์อีกเครื่อง</string>
     <string name="app_connection_enter_manually">ป้อนเซิร์ฟเวอร์เอง</string>
     <string name="app_connection_scan_pairing_code">สแกนรหัสจับคู่</string>
+    <string name="app_connection_run_on_this_phone">เรียกใช้ในโทรศัพท์เครื่องนี้</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">บนคอมพิวเตอร์ เปิด OpenCode แล้วไปที่การตั้งค่า → การจับคู่ หรือเรียกใช้ opencode pair --remote ในเทอร์มินัล จากนั้นสแกนรหัสด้วย%1$sเครื่องนี้</string>

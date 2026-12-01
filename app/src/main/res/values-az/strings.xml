@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">Qaldığınız yerdən davam edin və ya başqa kompüteri cütləşdirin.</string>
     <string name="app_connection_enter_manually">Serveri əl ilə daxil et</string>
     <string name="app_connection_scan_pairing_code">Cütləşdirmə kodunu skan et</string>
+    <string name="app_connection_run_on_this_phone">Bu telefonda işə sal</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">Kompüterinizdə OpenCode açıb Tənzimləmələr → Cütləşdirmə bölməsinə keçin və ya terminalda opencode pair --remote əmrini işlədin. Sonra bu %1$s ilə kodu skan edin.</string>

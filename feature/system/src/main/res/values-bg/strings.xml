@@ -198,4 +198,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">Изберете сесия</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">Сървър на този телефон</string>
+    <string name="system_local_server_title">Стартиране на този телефон</string>
+    <string name="system_local_server_explanation">Стартира сървъра на OpenCode на този телефон, в малка система Debian, за да програмирате без компютър. Моделите продължават да работят в облака с ключа на вашия доставчик.</string>
+    <string name="system_local_server_size_note">Изтегля около 160 MB и изисква около 1 GB свободно място.</string>
+    <string name="system_local_server_status_unsupported">Този телефон не може да стартира сървъра. Нужен е телефон с 64-битов ARM процесор.</string>
+    <string name="system_local_server_status_not_installed">Не е инсталиран</string>
+    <string name="system_local_server_status_stopped">Спрян</string>
+    <string name="system_local_server_status_starting">Сървърът се стартира…</string>
+    <string name="system_local_server_status_running">Работи на %1$s</string>
+    <string name="system_local_server_step_downloading_system">Debian се изтегля…</string>
+    <string name="system_local_server_step_unpacking_system">Debian се разархивира…</string>
+    <string name="system_local_server_step_downloading_opencode">OpenCode се изтегля…</string>
+    <string name="system_local_server_step_installing_packages">Git и други инструменти се инсталират…</string>
+    <string name="system_local_server_error_download">Сървърът не можа да бъде изтеглен. Проверете връзката си и опитайте отново.</string>
+    <string name="system_local_server_error_storage">Няма достатъчно свободно място за инсталиране на сървъра.</string>
+    <string name="system_local_server_error_packages">Инструментите на сървъра не можаха да бъдат инсталирани.</string>
+    <string name="system_local_server_error_start">Сървърът не можа да бъде стартиран.</string>
+    <string name="system_local_server_error_other">Сървърът не можа да бъде инсталиран.</string>
+    <string name="system_local_server_error_log_hint">Дневникът показва какво се е объркало.</string>
+    <string name="system_local_server_install">Инсталиране</string>
+    <string name="system_local_server_start">Стартиране на сървъра</string>
+    <string name="system_local_server_stop">Спиране на сървъра</string>
+    <string name="system_local_server_connect">Свързване</string>
+    <string name="system_local_server_try_again">Опитайте отново</string>
+    <string name="system_local_server_show_log">Показване на дневника</string>
+    <string name="system_local_server_hide_log">Скриване на дневника</string>
+    <string name="system_local_server_remove">Премахване на сървъра</string>
+    <string name="system_local_server_remove_title">Да се премахне ли сървърът?</string>
+    <string name="system_local_server_remove_message">Това изтрива от телефона Debian, OpenCode и всички папки с проекти в него.</string>
+    <string name="system_local_server_notification_title">Сървър на OpenCode</string>
+    <string name="system_local_server_notification_installing">Инсталира се на този телефон…</string>
+    <string name="system_local_server_notification_starting">Стартира се…</string>
+    <string name="system_local_server_notification_running">Работи на %1$s</string>
+    <string name="system_local_server_notification_stop">Спиране</string>
+    <string name="system_local_server_china_mirrors">Използване на огледала в Китай</string>
+    <string name="system_local_server_china_mirrors_note">Изтегля Debian, OpenCode и пакетите от огледала в континентален Китай. Всяко изтегляне продължава да се проверява.</string>
+    <string name="system_local_server_storage_note">Разрешете на сървъра да отваря папки в хранилището на този телефон, например Download или ваши проекти.</string>
+    <string name="system_local_server_storage_on">Хранилището на този телефон е в /sdcard на сървъра и в ~/sdcard в домашната му папка.</string>
+    <string name="system_local_server_allow_storage">Разрешаване на достъп до хранилището</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">Актуализиране до OpenCode %1$s</string>
+    <string name="system_local_server_background_note">Android може да спре сървъра, докато екранът е изключен. Разрешете на OpenCode да работи във фонов режим, за да продължи да работи.</string>
+    <string name="system_local_server_allow_background">Разрешаване във фонов режим</string>
 </resources>

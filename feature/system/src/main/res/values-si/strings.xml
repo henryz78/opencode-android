@@ -198,4 +198,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">සැසිය තෝරන්න</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">මෙම දුරකථනයේ සේවාදායකය</string>
+    <string name="system_local_server_title">මෙම දුරකථනයේ ධාවනය කරන්න</string>
+    <string name="system_local_server_explanation">OpenCode සේවාදායකය මෙම දුරකථනයේ කුඩා Debian පද්ධතියක ධාවනය කරයි, එබැවින් ඔබට පරිගණකයක් නැතිව කේත ලිවිය හැක. ආකෘති තවමත් ඔබේ සපයන්නාගේ යතුර සමඟ වලාකුළේ ධාවනය වේ.</string>
+    <string name="system_local_server_size_note">ආසන්න වශයෙන් 160 MB බාගත කරන අතර ආසන්න වශයෙන් 1 GB නිදහස් ආචයනයක් අවශ්‍ය වේ.</string>
+    <string name="system_local_server_status_unsupported">මෙම දුරකථනයට සේවාදායකය ධාවනය කළ නොහැක. 64-බිට් ARM සකසනයක් සහිත දුරකථනයක් අවශ්‍ය වේ.</string>
+    <string name="system_local_server_status_not_installed">ස්ථාපනය කර නැත</string>
+    <string name="system_local_server_status_stopped">නවත්වා ඇත</string>
+    <string name="system_local_server_status_starting">සේවාදායකය ආරම්භ වෙමින්…</string>
+    <string name="system_local_server_status_running">%1$s හි ධාවනය වේ</string>
+    <string name="system_local_server_step_downloading_system">Debian බාගත වෙමින්…</string>
+    <string name="system_local_server_step_unpacking_system">Debian දිගහරිමින්…</string>
+    <string name="system_local_server_step_downloading_opencode">OpenCode බාගත වෙමින්…</string>
+    <string name="system_local_server_step_installing_packages">Git සහ වෙනත් මෙවලම් ස්ථාපනය වෙමින්…</string>
+    <string name="system_local_server_error_download">සේවාදායකය බාගත කළ නොහැකි විය. ඔබේ සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.</string>
+    <string name="system_local_server_error_storage">සේවාදායකය ස්ථාපනය කිරීමට ප්‍රමාණවත් නිදහස් ආචයනයක් නැත.</string>
+    <string name="system_local_server_error_packages">සේවාදායකයේ මෙවලම් ස්ථාපනය කළ නොහැකි විය.</string>
+    <string name="system_local_server_error_start">සේවාදායකය ආරම්භ කළ නොහැකි විය.</string>
+    <string name="system_local_server_error_other">සේවාදායකය ස්ථාපනය කළ නොහැකි විය.</string>
+    <string name="system_local_server_error_log_hint">වැරදුණේ කුමක්දැයි ලොගයේ පෙන්වයි.</string>
+    <string name="system_local_server_install">ස්ථාපනය කරන්න</string>
+    <string name="system_local_server_start">සේවාදායකය ආරම්භ කරන්න</string>
+    <string name="system_local_server_stop">සේවාදායකය නවත්වන්න</string>
+    <string name="system_local_server_connect">සම්බන්ධ කරන්න</string>
+    <string name="system_local_server_try_again">නැවත උත්සාහ කරන්න</string>
+    <string name="system_local_server_show_log">ලොගය පෙන්වන්න</string>
+    <string name="system_local_server_hide_log">ලොගය සඟවන්න</string>
+    <string name="system_local_server_remove">සේවාදායකය ඉවත් කරන්න</string>
+    <string name="system_local_server_remove_title">සේවාදායකය ඉවත් කරන්නද?</string>
+    <string name="system_local_server_remove_message">මෙය මෙම දුරකථනයෙන් Debian, OpenCode සහ එහි ඇති සියලුම ව්‍යාපෘති ෆෝල්ඩර මකා දමයි.</string>
+    <string name="system_local_server_notification_title">OpenCode සේවාදායකය</string>
+    <string name="system_local_server_notification_installing">මෙම දුරකථනයේ ස්ථාපනය වෙමින්…</string>
+    <string name="system_local_server_notification_starting">ආරම්භ වෙමින්…</string>
+    <string name="system_local_server_notification_running">%1$s හි ධාවනය වේ</string>
+    <string name="system_local_server_notification_stop">නවත්වන්න</string>
+    <string name="system_local_server_china_mirrors">චීනයේ දර්පණ භාවිත කරන්න</string>
+    <string name="system_local_server_china_mirrors_note">Debian, OpenCode සහ පැකේජ ප්‍රධාන භූමි චීනයේ දර්පණවලින් බාගත කරයි. සෑම බාගැනීමක්ම තවමත් පරීක්ෂා කෙරේ.</string>
+    <string name="system_local_server_storage_note">මෙම දුරකථනයේ ආචයනයේ ඇති ෆෝල්ඩර, උදාහරණයක් ලෙස Download හෝ ඔබේම ව්‍යාපෘති, විවෘත කිරීමට සේවාදායකයට ඉඩ දෙන්න.</string>
+    <string name="system_local_server_storage_on">මෙම දුරකථනයේ ආචයනය සේවාදායකයේ /sdcard හි සහ එහි මුල් ෆෝල්ඩරයේ ~/sdcard හි ඇත.</string>
+    <string name="system_local_server_allow_storage">ආචයනයට ප්‍රවේශය ඉඩ දෙන්න</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">OpenCode %1$s වෙත යාවත්කාලීන කරන්න</string>
+    <string name="system_local_server_background_note">තිරය අක්‍රිය වී ඇති විට Android සේවාදායකය නැවැත්විය හැක. එය දිගටම ධාවනය වීමට OpenCode පසුබිමේ ධාවනය වීමට ඉඩ දෙන්න.</string>
+    <string name="system_local_server_allow_background">පසුබිමේ ඉඩ දෙන්න</string>
 </resources>

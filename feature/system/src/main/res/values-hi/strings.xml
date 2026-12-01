@@ -198,4 +198,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">सेशन चुनें</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">इस फ़ोन पर सर्वर</string>
+    <string name="system_local_server_title">इस फ़ोन पर चलाएँ</string>
+    <string name="system_local_server_explanation">OpenCode सर्वर को इस फ़ोन पर एक छोटे Debian सिस्टम में चलाता है, ताकि आप बिना कंप्यूटर के कोड लिख सकें। मॉडल अब भी आपके प्रदाता की कुंजी के साथ क्लाउड में चलते हैं।</string>
+    <string name="system_local_server_size_note">लगभग 160 MB डाउनलोड करता है और लगभग 1 GB खाली स्टोरेज चाहिए।</string>
+    <string name="system_local_server_status_unsupported">यह फ़ोन सर्वर नहीं चला सकता। इसके लिए 64-बिट ARM प्रोसेसर वाला फ़ोन चाहिए।</string>
+    <string name="system_local_server_status_not_installed">इंस्टॉल नहीं है</string>
+    <string name="system_local_server_status_stopped">रुका हुआ</string>
+    <string name="system_local_server_status_starting">सर्वर शुरू हो रहा है…</string>
+    <string name="system_local_server_status_running">%1$s पर चल रहा है</string>
+    <string name="system_local_server_step_downloading_system">Debian डाउनलोड हो रहा है…</string>
+    <string name="system_local_server_step_unpacking_system">Debian अनपैक हो रहा है…</string>
+    <string name="system_local_server_step_downloading_opencode">OpenCode डाउनलोड हो रहा है…</string>
+    <string name="system_local_server_step_installing_packages">Git और अन्य टूल इंस्टॉल हो रहे हैं…</string>
+    <string name="system_local_server_error_download">सर्वर डाउनलोड नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।</string>
+    <string name="system_local_server_error_storage">सर्वर इंस्टॉल करने के लिए पर्याप्त खाली स्टोरेज नहीं है।</string>
+    <string name="system_local_server_error_packages">सर्वर के टूल इंस्टॉल नहीं हो सके।</string>
+    <string name="system_local_server_error_start">सर्वर शुरू नहीं हो सका।</string>
+    <string name="system_local_server_error_other">सर्वर इंस्टॉल नहीं हो सका।</string>
+    <string name="system_local_server_error_log_hint">लॉग में दिखता है कि क्या गड़बड़ हुई।</string>
+    <string name="system_local_server_install">इंस्टॉल करें</string>
+    <string name="system_local_server_start">सर्वर शुरू करें</string>
+    <string name="system_local_server_stop">सर्वर रोकें</string>
+    <string name="system_local_server_connect">कनेक्ट करें</string>
+    <string name="system_local_server_try_again">फिर से कोशिश करें</string>
+    <string name="system_local_server_show_log">लॉग दिखाएँ</string>
+    <string name="system_local_server_hide_log">लॉग छिपाएँ</string>
+    <string name="system_local_server_remove">सर्वर हटाएँ</string>
+    <string name="system_local_server_remove_title">सर्वर हटाएँ?</string>
+    <string name="system_local_server_remove_message">इससे इस फ़ोन से Debian, OpenCode और उसके अंदर के सभी प्रोजेक्ट फ़ोल्डर मिट जाएँगे।</string>
+    <string name="system_local_server_notification_title">OpenCode सर्वर</string>
+    <string name="system_local_server_notification_installing">इस फ़ोन पर इंस्टॉल हो रहा है…</string>
+    <string name="system_local_server_notification_starting">शुरू हो रहा है…</string>
+    <string name="system_local_server_notification_running">%1$s पर चल रहा है</string>
+    <string name="system_local_server_notification_stop">रोकें</string>
+    <string name="system_local_server_china_mirrors">चीन के मिरर इस्तेमाल करें</string>
+    <string name="system_local_server_china_mirrors_note">Debian, OpenCode और पैकेज मुख्यभूमि चीन के मिरर से डाउनलोड करता है। हर डाउनलोड की जाँच अब भी होती है।</string>
+    <string name="system_local_server_storage_note">सर्वर को इस फ़ोन के स्टोरेज के फ़ोल्डर खोलने दें, जैसे Download या आपके अपने प्रोजेक्ट।</string>
+    <string name="system_local_server_storage_on">इस फ़ोन का स्टोरेज सर्वर पर /sdcard में है, और उसके होम फ़ोल्डर में ~/sdcard में।</string>
+    <string name="system_local_server_allow_storage">स्टोरेज का ऐक्सेस दें</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">OpenCode %1$s पर अपडेट करें</string>
+    <string name="system_local_server_background_note">स्क्रीन बंद होने पर Android सर्वर को रोक सकता है। सर्वर चलता रहे, इसके लिए OpenCode को बैकग्राउंड में चलने दें।</string>
+    <string name="system_local_server_allow_background">बैकग्राउंड में अनुमति दें</string>
 </resources>

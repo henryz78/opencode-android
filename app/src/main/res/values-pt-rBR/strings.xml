@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">Continue de onde parou ou emparelhe outro computador.</string>
     <string name="app_connection_enter_manually">Inserir servidor manualmente</string>
     <string name="app_connection_scan_pairing_code">Digitalizar código de emparelhamento</string>
+    <string name="app_connection_run_on_this_phone">Executar neste celular</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">No computador, abra o OpenCode e vá a Configurações → Emparelhamento, ou execute opencode pair --remote em um terminal. Depois, digitalize o código com este %1$s.</string>

@@ -185,4 +185,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">စက်ရှင်ကို ရွေးပါ</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">ဤဖုန်းရှိ ဆာဗာ</string>
+    <string name="system_local_server_title">ဤဖုန်းတွင် လုပ်ဆောင်ရန်</string>
+    <string name="system_local_server_explanation">OpenCode ဆာဗာကို ဤဖုန်းရှိ Debian စနစ်ငယ်တစ်ခုတွင် လုပ်ဆောင်ပေးသဖြင့် ကွန်ပျူတာမလိုဘဲ ကုဒ်ရေးနိုင်သည်။ မော်ဒယ်များကမူ သင့်ဝန်ဆောင်မှုပေးသူ၏ ကီးဖြင့် cloud တွင် ဆက်လက်လုပ်ဆောင်သည်။</string>
+    <string name="system_local_server_size_note">160 MB ခန့် ဒေါင်းလုဒ်လုပ်ပြီး အလွတ်သိုလှောင်ခန်း 1 GB ခန့် လိုအပ်သည်။</string>
+    <string name="system_local_server_status_unsupported">ဤဖုန်းသည် ဆာဗာကို မလုပ်ဆောင်နိုင်ပါ။ 64-ဘစ် ARM ပရိုဆက်ဆာပါသော ဖုန်း လိုအပ်သည်။</string>
+    <string name="system_local_server_status_not_installed">မထည့်သွင်းရသေးပါ</string>
+    <string name="system_local_server_status_stopped">ရပ်ထားသည်</string>
+    <string name="system_local_server_status_starting">ဆာဗာကို စတင်နေသည်…</string>
+    <string name="system_local_server_status_running">%1$s တွင် လုပ်ဆောင်နေသည်</string>
+    <string name="system_local_server_step_downloading_system">Debian ကို ဒေါင်းလုဒ်လုပ်နေသည်…</string>
+    <string name="system_local_server_step_unpacking_system">Debian ကို ဖြည်နေသည်…</string>
+    <string name="system_local_server_step_downloading_opencode">OpenCode ကို ဒေါင်းလုဒ်လုပ်နေသည်…</string>
+    <string name="system_local_server_step_installing_packages">Git နှင့် အခြားကိရိယာများကို ထည့်သွင်းနေသည်…</string>
+    <string name="system_local_server_error_download">ဆာဗာကို ဒေါင်းလုဒ်လုပ်၍ မရပါ။ ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်ကြိုးစားပါ။</string>
+    <string name="system_local_server_error_storage">ဆာဗာကို ထည့်သွင်းရန် အလွတ်သိုလှောင်ခန်း မလုံလောက်ပါ။</string>
+    <string name="system_local_server_error_packages">ဆာဗာ၏ ကိရိယာများကို ထည့်သွင်း၍ မရပါ။</string>
+    <string name="system_local_server_error_start">ဆာဗာကို စတင်၍ မရပါ။</string>
+    <string name="system_local_server_error_other">ဆာဗာကို ထည့်သွင်း၍ မရပါ။</string>
+    <string name="system_local_server_error_log_hint">ဘာမှားသွားသည်ကို မှတ်တမ်းတွင် ကြည့်နိုင်သည်။</string>
+    <string name="system_local_server_install">ထည့်သွင်းရန်</string>
+    <string name="system_local_server_start">ဆာဗာ စတင်ရန်</string>
+    <string name="system_local_server_stop">ဆာဗာ ရပ်ရန်</string>
+    <string name="system_local_server_connect">ချိတ်ဆက်ပါ။</string>
+    <string name="system_local_server_try_again">ပြန်ကြိုးစားပါ</string>
+    <string name="system_local_server_show_log">မှတ်တမ်း ပြရန်</string>
+    <string name="system_local_server_hide_log">မှတ်တမ်း ဖျောက်ရန်</string>
+    <string name="system_local_server_remove">ဆာဗာ ဖယ်ရှားရန်</string>
+    <string name="system_local_server_remove_title">ဆာဗာကို ဖယ်ရှားမလား။</string>
+    <string name="system_local_server_remove_message">၎င်းသည် ဤဖုန်းမှ Debian၊ OpenCode နှင့် ၎င်းအတွင်းရှိ ပရောဂျက်ဖိုင်တွဲအားလုံးကို ဖျက်ပစ်မည်။</string>
+    <string name="system_local_server_notification_title">OpenCode ဆာဗာ</string>
+    <string name="system_local_server_notification_installing">ဤဖုန်းတွင် ထည့်သွင်းနေသည်…</string>
+    <string name="system_local_server_notification_starting">စတင်နေသည်…</string>
+    <string name="system_local_server_notification_running">%1$s တွင် လုပ်ဆောင်နေသည်</string>
+    <string name="system_local_server_notification_stop">ရပ်ပါ။</string>
+    <string name="system_local_server_china_mirrors">တရုတ်ရှိ မှန်ကြည့်ဆာဗာများကို သုံးရန်</string>
+    <string name="system_local_server_china_mirrors_note">Debian၊ OpenCode နှင့် ပက်ကေ့ဂျ်များကို တရုတ်ပြည်မရှိ မှန်ကြည့်ဆာဗာများမှ ဒေါင်းလုဒ်လုပ်သည်။ ဒေါင်းလုဒ်တိုင်းကို ဆက်လက်စစ်ဆေးသည်။</string>
+    <string name="system_local_server_storage_note">Download သို့မဟုတ် သင့်ကိုယ်ပိုင် ပရောဂျက်များကဲ့သို့ ဤဖုန်းသိုလှောင်ခန်းရှိ ဖိုင်တွဲများကို ဆာဗာက ဖွင့်ခွင့်ပြုပါ။</string>
+    <string name="system_local_server_storage_on">ဤဖုန်း၏ သိုလှောင်ခန်းသည် ဆာဗာပေါ်ရှိ /sdcard နှင့် ၎င်း၏ ပင်မဖိုင်တွဲရှိ ~/sdcard တွင် ရှိသည်။</string>
+    <string name="system_local_server_allow_storage">သိုလှောင်ခန်း ဝင်ခွင့်ပြုရန်</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">OpenCode %1$s သို့ အပ်ဒိတ်လုပ်ရန်</string>
+    <string name="system_local_server_background_note">မျက်နှာပြင်ပိတ်ထားစဉ် Android က ဆာဗာကို ရပ်နိုင်သည်။ ဆက်လက်လုပ်ဆောင်စေရန် OpenCode ကို နောက်ခံတွင် လုပ်ဆောင်ခွင့်ပြုပါ။</string>
+    <string name="system_local_server_allow_background">နောက်ခံတွင် ခွင့်ပြုရန်</string>
 </resources>

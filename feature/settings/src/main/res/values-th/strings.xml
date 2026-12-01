@@ -196,6 +196,7 @@
     <string name="settings_servers_edit_menu">แก้ไข…</string>
     <string name="settings_servers_remove_menu">เอาออก…</string>
     <string name="settings_servers_add_server">เพิ่มเซิร์ฟเวอร์</string>
+    <string name="settings_servers_run_on_this_phone">เรียกใช้ในโทรศัพท์เครื่องนี้</string>
     <string name="settings_servers_scan_pairing_code">สแกนรหัสจับคู่</string>
     <string name="settings_servers_enter_address">ป้อนที่อยู่</string>
 

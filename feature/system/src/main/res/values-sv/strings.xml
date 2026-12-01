@@ -198,4 +198,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">Välj session</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">Server på den här telefonen</string>
+    <string name="system_local_server_title">Kör på den här telefonen</string>
+    <string name="system_local_server_explanation">Kör OpenCode-servern på den här telefonen i ett litet Debian-system, så att du kan koda utan dator. Modellerna körs fortfarande i molnet med din leverantörs nyckel.</string>
+    <string name="system_local_server_size_note">Laddar ned cirka 160 MB och behöver cirka 1 GB ledigt lagringsutrymme.</string>
+    <string name="system_local_server_status_unsupported">Den här telefonen kan inte köra servern. Det krävs en telefon med en 64-bitars ARM-processor.</string>
+    <string name="system_local_server_status_not_installed">Inte installerad</string>
+    <string name="system_local_server_status_stopped">Stoppad</string>
+    <string name="system_local_server_status_starting">Startar servern…</string>
+    <string name="system_local_server_status_running">Körs på %1$s</string>
+    <string name="system_local_server_step_downloading_system">Laddar ned Debian…</string>
+    <string name="system_local_server_step_unpacking_system">Packar upp Debian…</string>
+    <string name="system_local_server_step_downloading_opencode">Laddar ned OpenCode…</string>
+    <string name="system_local_server_step_installing_packages">Installerar Git och andra verktyg…</string>
+    <string name="system_local_server_error_download">Det gick inte att ladda ned servern. Kontrollera anslutningen och försök igen.</string>
+    <string name="system_local_server_error_storage">Det finns inte tillräckligt med ledigt lagringsutrymme för att installera servern.</string>
+    <string name="system_local_server_error_packages">Det gick inte att installera serverns verktyg.</string>
+    <string name="system_local_server_error_start">Det gick inte att starta servern.</string>
+    <string name="system_local_server_error_other">Det gick inte att installera servern.</string>
+    <string name="system_local_server_error_log_hint">Loggen visar vad som gick fel.</string>
+    <string name="system_local_server_install">Installera</string>
+    <string name="system_local_server_start">Starta servern</string>
+    <string name="system_local_server_stop">Stoppa servern</string>
+    <string name="system_local_server_connect">Anslut</string>
+    <string name="system_local_server_try_again">Försök igen</string>
+    <string name="system_local_server_show_log">Visa logg</string>
+    <string name="system_local_server_hide_log">Dölj logg</string>
+    <string name="system_local_server_remove">Ta bort servern</string>
+    <string name="system_local_server_remove_title">Vill du ta bort servern?</string>
+    <string name="system_local_server_remove_message">Det här raderar Debian, OpenCode och alla projektmappar i den från telefonen.</string>
+    <string name="system_local_server_notification_title">OpenCode-server</string>
+    <string name="system_local_server_notification_installing">Installerar på den här telefonen…</string>
+    <string name="system_local_server_notification_starting">Startar…</string>
+    <string name="system_local_server_notification_running">Körs på %1$s</string>
+    <string name="system_local_server_notification_stop">Stoppa</string>
+    <string name="system_local_server_china_mirrors">Använd speglar i Kina</string>
+    <string name="system_local_server_china_mirrors_note">Laddar ned Debian, OpenCode och paket från speglar i Fastlandskina. Varje nedladdning kontrolleras fortfarande.</string>
+    <string name="system_local_server_storage_note">Låt servern öppna mappar i telefonens lagring, till exempel Download eller dina egna projekt.</string>
+    <string name="system_local_server_storage_on">Telefonens lagring finns i /sdcard på servern och i ~/sdcard i dess hemmapp.</string>
+    <string name="system_local_server_allow_storage">Tillåt åtkomst till lagring</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">Uppdatera till OpenCode %1$s</string>
+    <string name="system_local_server_background_note">Android kan stoppa servern när skärmen är avstängd. Låt OpenCode köras i bakgrunden så att den fortsätter.</string>
+    <string name="system_local_server_allow_background">Tillåt i bakgrunden</string>
 </resources>

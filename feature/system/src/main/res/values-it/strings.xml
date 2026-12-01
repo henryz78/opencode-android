@@ -211,4 +211,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">Scegli una sessione</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">Server su questo telefono</string>
+    <string name="system_local_server_title">Esegui su questo telefono</string>
+    <string name="system_local_server_explanation">Esegue il server OpenCode su questo telefono, in un piccolo sistema Debian, così puoi programmare senza un computer. I modelli continuano a funzionare nel cloud con la chiave del tuo provider.</string>
+    <string name="system_local_server_size_note">Scarica circa 160 MB e richiede circa 1 GB di spazio libero.</string>
+    <string name="system_local_server_status_unsupported">Questo telefono non può eseguire il server. Serve un telefono con un processore ARM a 64 bit.</string>
+    <string name="system_local_server_status_not_installed">Non installato</string>
+    <string name="system_local_server_status_stopped">Arrestato</string>
+    <string name="system_local_server_status_starting">Avvio del server…</string>
+    <string name="system_local_server_status_running">In esecuzione su %1$s</string>
+    <string name="system_local_server_step_downloading_system">Download di Debian…</string>
+    <string name="system_local_server_step_unpacking_system">Estrazione di Debian…</string>
+    <string name="system_local_server_step_downloading_opencode">Download di OpenCode…</string>
+    <string name="system_local_server_step_installing_packages">Installazione di Git e altri strumenti…</string>
+    <string name="system_local_server_error_download">Impossibile scaricare il server. Controlla la connessione e riprova.</string>
+    <string name="system_local_server_error_storage">Non c’è abbastanza spazio libero per installare il server.</string>
+    <string name="system_local_server_error_packages">Impossibile installare gli strumenti del server.</string>
+    <string name="system_local_server_error_start">Impossibile avviare il server.</string>
+    <string name="system_local_server_error_other">Impossibile installare il server.</string>
+    <string name="system_local_server_error_log_hint">Il log mostra cosa è andato storto.</string>
+    <string name="system_local_server_install">Installa</string>
+    <string name="system_local_server_start">Avvia server</string>
+    <string name="system_local_server_stop">Arresta server</string>
+    <string name="system_local_server_connect">Connetti</string>
+    <string name="system_local_server_try_again">Riprova</string>
+    <string name="system_local_server_show_log">Mostra log</string>
+    <string name="system_local_server_hide_log">Nascondi log</string>
+    <string name="system_local_server_remove">Rimuovi server</string>
+    <string name="system_local_server_remove_title">Rimuovere il server?</string>
+    <string name="system_local_server_remove_message">Elimina da questo telefono Debian, OpenCode e tutte le cartelle di progetto al suo interno.</string>
+    <string name="system_local_server_notification_title">Server OpenCode</string>
+    <string name="system_local_server_notification_installing">Installazione su questo telefono…</string>
+    <string name="system_local_server_notification_starting">Avvio…</string>
+    <string name="system_local_server_notification_running">In esecuzione su %1$s</string>
+    <string name="system_local_server_notification_stop">Interrompi</string>
+    <string name="system_local_server_china_mirrors">Usa mirror in Cina</string>
+    <string name="system_local_server_china_mirrors_note">Scarica Debian, OpenCode e i pacchetti da mirror nella Cina continentale. Ogni download viene comunque verificato.</string>
+    <string name="system_local_server_storage_note">Consenti al server di aprire le cartelle nella memoria di questo telefono, come Download o i tuoi progetti.</string>
+    <string name="system_local_server_storage_on">La memoria di questo telefono si trova in /sdcard sul server e in ~/sdcard nella sua cartella home.</string>
+    <string name="system_local_server_allow_storage">Consenti accesso alla memoria</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">Aggiorna a OpenCode %1$s</string>
+    <string name="system_local_server_background_note">Android può arrestare il server quando lo schermo è spento. Consenti a OpenCode di funzionare in background per mantenerlo attivo.</string>
+    <string name="system_local_server_allow_background">Consenti in background</string>
 </resources>

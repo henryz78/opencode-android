@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">Jätka sealt, kus pooleli jäid, või seo teine arvuti.</string>
     <string name="app_connection_enter_manually">Sisesta server käsitsi</string>
     <string name="app_connection_scan_pairing_code">Skaneeri sidumiskood</string>
+    <string name="app_connection_run_on_this_phone">Käivita selles telefonis</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">Ava arvutis OpenCode ja vali Seaded → Sidumine või käivita terminalis opencode pair --remote. Seejärel skaneeri kood seadmega %1$s.</string>

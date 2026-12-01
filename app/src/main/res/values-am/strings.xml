@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">ካቆሙበት ይቀጥሉ፣ ወይም ሌላ ኮምፒውተር ያጣምሩ።</string>
     <string name="app_connection_enter_manually">አገልጋይ በእጅ አስገባ</string>
     <string name="app_connection_scan_pairing_code">የማጣመሪያ ኮድ ቃኝ</string>
+    <string name="app_connection_run_on_this_phone">በዚህ ስልክ ላይ አሂድ</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">በኮምፒውተርዎ OpenCodeን ከፍተው ወደ ቅንብሮች → ማጣመር ይሂዱ፣ ወይም በተርሚናል opencode pair --remote ያሂዱ። ከዚያ በዚህ %1$s ኮዱን ይቃኙ።</string>

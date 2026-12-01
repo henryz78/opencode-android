@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">Продовжуйте з того ж місця або сполучіть інший комп’ютер.</string>
     <string name="app_connection_enter_manually">Ввести сервер вручну</string>
     <string name="app_connection_scan_pairing_code">Сканувати код сполучення</string>
+    <string name="app_connection_run_on_this_phone">Запустити на цьому телефоні</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">На комп’ютері відкрийте OpenCode і перейдіть у Налаштування → Сполучення або виконайте opencode pair --remote у терміналі. Потім скануйте код цим пристроєм (%1$s).</string>

@@ -199,6 +199,7 @@
     <string name="settings_servers_edit_menu">Таҳрир…</string>
     <string name="settings_servers_remove_menu">Хориҷ кардан…</string>
     <string name="settings_servers_add_server">Илова кардани сервер</string>
+    <string name="settings_servers_run_on_this_phone">Дар ҳамин телефон иҷро кардан</string>
     <string name="settings_servers_scan_pairing_code">Рамзи ҷуфткуниро скан кунед</string>
     <string name="settings_servers_enter_address">Суроғаро ворид кунед</string>
 

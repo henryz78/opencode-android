@@ -198,4 +198,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">Επιλογή συνεδρίας</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">Διακομιστής σε αυτό το τηλέφωνο</string>
+    <string name="system_local_server_title">Εκτέλεση σε αυτό το τηλέφωνο</string>
+    <string name="system_local_server_explanation">Εκτελεί τον διακομιστή OpenCode σε αυτό το τηλέφωνο, σε ένα μικρό σύστημα Debian, ώστε να προγραμματίζετε χωρίς υπολογιστή. Τα μοντέλα εξακολουθούν να εκτελούνται στο cloud με το κλειδί του παρόχου σας.</string>
+    <string name="system_local_server_size_note">Κατεβάζει περίπου 160 MB και χρειάζεται περίπου 1 GB ελεύθερο χώρο.</string>
+    <string name="system_local_server_status_unsupported">Αυτό το τηλέφωνο δεν μπορεί να εκτελέσει τον διακομιστή. Χρειάζεται τηλέφωνο με επεξεργαστή ARM 64 bit.</string>
+    <string name="system_local_server_status_not_installed">Δεν έχει εγκατασταθεί</string>
+    <string name="system_local_server_status_stopped">Σε διακοπή</string>
+    <string name="system_local_server_status_starting">Εκκίνηση του διακομιστή…</string>
+    <string name="system_local_server_status_running">Εκτελείται στο %1$s</string>
+    <string name="system_local_server_step_downloading_system">Λήψη του Debian…</string>
+    <string name="system_local_server_step_unpacking_system">Αποσυμπίεση του Debian…</string>
+    <string name="system_local_server_step_downloading_opencode">Λήψη του OpenCode…</string>
+    <string name="system_local_server_step_installing_packages">Εγκατάσταση του Git και άλλων εργαλείων…</string>
+    <string name="system_local_server_error_download">Δεν ήταν δυνατή η λήψη του διακομιστή. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
+    <string name="system_local_server_error_storage">Δεν υπάρχει αρκετός ελεύθερος χώρος για την εγκατάσταση του διακομιστή.</string>
+    <string name="system_local_server_error_packages">Δεν ήταν δυνατή η εγκατάσταση των εργαλείων του διακομιστή.</string>
+    <string name="system_local_server_error_start">Δεν ήταν δυνατή η εκκίνηση του διακομιστή.</string>
+    <string name="system_local_server_error_other">Δεν ήταν δυνατή η εγκατάσταση του διακομιστή.</string>
+    <string name="system_local_server_error_log_hint">Το αρχείο καταγραφής δείχνει τι πήγε στραβά.</string>
+    <string name="system_local_server_install">Εγκατάσταση</string>
+    <string name="system_local_server_start">Εκκίνηση διακομιστή</string>
+    <string name="system_local_server_stop">Διακοπή διακομιστή</string>
+    <string name="system_local_server_connect">Σύνδεση</string>
+    <string name="system_local_server_try_again">Δοκιμάστε ξανά</string>
+    <string name="system_local_server_show_log">Εμφάνιση αρχείου καταγραφής</string>
+    <string name="system_local_server_hide_log">Απόκρυψη αρχείου καταγραφής</string>
+    <string name="system_local_server_remove">Αφαίρεση διακομιστή</string>
+    <string name="system_local_server_remove_title">Αφαίρεση του διακομιστή;</string>
+    <string name="system_local_server_remove_message">Αυτό διαγράφει από το τηλέφωνο το Debian, το OpenCode και κάθε φάκελο έργου μέσα του.</string>
+    <string name="system_local_server_notification_title">Διακομιστής OpenCode</string>
+    <string name="system_local_server_notification_installing">Εγκατάσταση σε αυτό το τηλέφωνο…</string>
+    <string name="system_local_server_notification_starting">Εκκίνηση…</string>
+    <string name="system_local_server_notification_running">Εκτελείται στο %1$s</string>
+    <string name="system_local_server_notification_stop">Διακοπή</string>
+    <string name="system_local_server_china_mirrors">Χρήση mirror στην Κίνα</string>
+    <string name="system_local_server_china_mirrors_note">Κατεβάζει το Debian, το OpenCode και τα πακέτα από mirror στην ηπειρωτική Κίνα. Κάθε λήψη εξακολουθεί να ελέγχεται.</string>
+    <string name="system_local_server_storage_note">Επιτρέψτε στον διακομιστή να ανοίγει φακέλους στον χώρο αποθήκευσης του τηλεφώνου, όπως το Download ή τα δικά σας έργα.</string>
+    <string name="system_local_server_storage_on">Ο χώρος αποθήκευσης του τηλεφώνου βρίσκεται στο /sdcard στον διακομιστή και στο ~/sdcard στον αρχικό του φάκελο.</string>
+    <string name="system_local_server_allow_storage">Να επιτρέπεται η πρόσβαση στον χώρο αποθήκευσης</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">Ενημέρωση σε OpenCode %1$s</string>
+    <string name="system_local_server_background_note">Το Android μπορεί να σταματήσει τον διακομιστή όταν η οθόνη είναι σβηστή. Επιτρέψτε στο OpenCode να εκτελείται στο παρασκήνιο για να συνεχίσει να λειτουργεί.</string>
+    <string name="system_local_server_allow_background">Να επιτρέπεται στο παρασκήνιο</string>
 </resources>

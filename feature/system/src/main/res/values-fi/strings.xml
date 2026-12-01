@@ -198,4 +198,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">Valitse istunto</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">Palvelin tässä puhelimessa</string>
+    <string name="system_local_server_title">Suorita tässä puhelimessa</string>
+    <string name="system_local_server_explanation">Suorittaa OpenCode-palvelinta tässä puhelimessa pienessä Debian-järjestelmässä, joten voit koodata ilman tietokonetta. Mallit toimivat edelleen pilvessä palveluntarjoajasi avaimella.</string>
+    <string name="system_local_server_size_note">Lataa noin 160 Mt ja tarvitsee noin 1 Gt vapaata tallennustilaa.</string>
+    <string name="system_local_server_status_unsupported">Tämä puhelin ei voi suorittaa palvelinta. Tarvitaan puhelin, jossa on 64-bittinen ARM-suoritin.</string>
+    <string name="system_local_server_status_not_installed">Ei asennettu</string>
+    <string name="system_local_server_status_stopped">Pysäytetty</string>
+    <string name="system_local_server_status_starting">Käynnistetään palvelinta…</string>
+    <string name="system_local_server_status_running">Käynnissä osoitteessa %1$s</string>
+    <string name="system_local_server_step_downloading_system">Ladataan Debiania…</string>
+    <string name="system_local_server_step_unpacking_system">Puretaan Debiania…</string>
+    <string name="system_local_server_step_downloading_opencode">Ladataan OpenCodea…</string>
+    <string name="system_local_server_step_installing_packages">Asennetaan Gitiä ja muita työkaluja…</string>
+    <string name="system_local_server_error_download">Palvelimen lataaminen epäonnistui. Tarkista yhteys ja yritä uudelleen.</string>
+    <string name="system_local_server_error_storage">Vapaata tallennustilaa ei ole tarpeeksi palvelimen asentamiseen.</string>
+    <string name="system_local_server_error_packages">Palvelimen työkalujen asentaminen epäonnistui.</string>
+    <string name="system_local_server_error_start">Palvelimen käynnistäminen epäonnistui.</string>
+    <string name="system_local_server_error_other">Palvelimen asentaminen epäonnistui.</string>
+    <string name="system_local_server_error_log_hint">Lokista näet, mikä meni vikaan.</string>
+    <string name="system_local_server_install">Asenna</string>
+    <string name="system_local_server_start">Käynnistä palvelin</string>
+    <string name="system_local_server_stop">Pysäytä palvelin</string>
+    <string name="system_local_server_connect">Yhdistä</string>
+    <string name="system_local_server_try_again">Yritä uudelleen</string>
+    <string name="system_local_server_show_log">Näytä loki</string>
+    <string name="system_local_server_hide_log">Piilota loki</string>
+    <string name="system_local_server_remove">Poista palvelin</string>
+    <string name="system_local_server_remove_title">Poistetaanko palvelin?</string>
+    <string name="system_local_server_remove_message">Tämä poistaa puhelimesta Debianin, OpenCoden ja kaikki sen sisällä olevat projektikansiot.</string>
+    <string name="system_local_server_notification_title">OpenCode-palvelin</string>
+    <string name="system_local_server_notification_installing">Asennetaan tähän puhelimeen…</string>
+    <string name="system_local_server_notification_starting">Käynnistetään…</string>
+    <string name="system_local_server_notification_running">Käynnissä osoitteessa %1$s</string>
+    <string name="system_local_server_notification_stop">Pysäytä</string>
+    <string name="system_local_server_china_mirrors">Käytä peilipalvelimia Kiinassa</string>
+    <string name="system_local_server_china_mirrors_note">Lataa Debianin, OpenCoden ja paketit Manner-Kiinan peilipalvelimilta. Jokainen lataus tarkistetaan silti.</string>
+    <string name="system_local_server_storage_note">Anna palvelimen avata kansioita tämän puhelimen tallennustilasta, kuten Download tai omat projektisi.</string>
+    <string name="system_local_server_storage_on">Puhelimen tallennustila on palvelimella polussa /sdcard ja sen kotikansiossa polussa ~/sdcard.</string>
+    <string name="system_local_server_allow_storage">Salli tallennustilan käyttö</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">Päivitä versioon OpenCode %1$s</string>
+    <string name="system_local_server_background_note">Android voi pysäyttää palvelimen, kun näyttö on pois päältä. Salli OpenCoden toimia taustalla, jotta palvelin pysyy käynnissä.</string>
+    <string name="system_local_server_allow_background">Salli taustalla</string>
 </resources>

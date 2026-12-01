@@ -196,6 +196,7 @@
     <string name="settings_servers_edit_menu">កែសម្រួល…</string>
     <string name="settings_servers_remove_menu">ដកចេញ…</string>
     <string name="settings_servers_add_server">បន្ថែមម៉ាស៊ីនមេ</string>
+    <string name="settings_servers_run_on_this_phone">ដំណើរការលើទូរសព្ទនេះ</string>
     <string name="settings_servers_scan_pairing_code">ស្កេនកូដផ្គូផ្គង</string>
     <string name="settings_servers_enter_address">បញ្ចូលអាសយដ្ឋាន</string>
 

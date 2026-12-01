@@ -199,6 +199,7 @@
     <string name="settings_servers_edit_menu">Breyta…</string>
     <string name="settings_servers_remove_menu">Fjarlægja…</string>
     <string name="settings_servers_add_server">Bæta við netþjóni</string>
+    <string name="settings_servers_run_on_this_phone">Keyra í þessum síma</string>
     <string name="settings_servers_scan_pairing_code">Skanna pörunarkóða</string>
     <string name="settings_servers_enter_address">Slá inn heimilisfang</string>
 

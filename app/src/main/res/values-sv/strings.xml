@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">Fortsätt där du slutade eller para ihop en annan dator.</string>
     <string name="app_connection_enter_manually">Ange en server manuellt</string>
     <string name="app_connection_scan_pairing_code">Skanna parkopplingskod</string>
+    <string name="app_connection_run_on_this_phone">Kör på den här telefonen</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">Öppna OpenCode på datorn och gå till Inställningar → Parkoppling, eller kör opencode pair --remote i en terminal. Skanna sedan koden med din %1$s.</string>

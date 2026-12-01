@@ -196,6 +196,7 @@
     <string name="settings_servers_edit_menu">編集…</string>
     <string name="settings_servers_remove_menu">削除…</string>
     <string name="settings_servers_add_server">サーバーを追加</string>
+    <string name="settings_servers_run_on_this_phone">このスマートフォンで実行</string>
     <string name="settings_servers_scan_pairing_code">ペアリングコードをスキャン</string>
     <string name="settings_servers_enter_address">アドレスを入力</string>
 

@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">Fortsett der du slapp, eller koble sammen med en annen datamaskin.</string>
     <string name="app_connection_enter_manually">Legg inn en server manuelt</string>
     <string name="app_connection_scan_pairing_code">Skann sammenkoblingskode</string>
+    <string name="app_connection_run_on_this_phone">Kjør på denne telefonen</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">Åpne OpenCode på datamaskinen og gå til Innstillinger → Sammenkobling, eller kjør opencode pair --remote i en terminal. Skann deretter koden med denne %1$s.</string>

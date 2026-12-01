@@ -199,6 +199,7 @@
     <string name="settings_servers_edit_menu">Szerkesztés…</string>
     <string name="settings_servers_remove_menu">Eltávolítás…</string>
     <string name="settings_servers_add_server">Szerver hozzáadása</string>
+    <string name="settings_servers_run_on_this_phone">Futtatás ezen a telefonon</string>
     <string name="settings_servers_scan_pairing_code">Párosítási kód beolvasása</string>
     <string name="settings_servers_enter_address">Cím megadása</string>
 

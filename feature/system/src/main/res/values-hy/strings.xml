@@ -198,4 +198,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">Ընտրեք նիստ</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">Սերվեր այս հեռախոսում</string>
+    <string name="system_local_server_title">Գործարկել այս հեռախոսում</string>
+    <string name="system_local_server_explanation">Գործարկում է OpenCode սերվերը այս հեռախոսում՝ փոքր Debian համակարգում, որպեսզի կարողանաք ծրագրավորել առանց համակարգչի։ Մոդելները շարունակում են աշխատել ամպում՝ ձեր մատակարարի բանալիով։</string>
+    <string name="system_local_server_size_note">Ներբեռնում է մոտ 160 ՄԲ և պահանջում է մոտ 1 ԳԲ ազատ տարածք։</string>
+    <string name="system_local_server_status_unsupported">Այս հեռախոսը չի կարող գործարկել սերվերը։ Անհրաժեշտ է 64-բիթանոց ARM պրոցեսորով հեռախոս։</string>
+    <string name="system_local_server_status_not_installed">Տեղադրված չէ</string>
+    <string name="system_local_server_status_stopped">Կանգնեցված է</string>
+    <string name="system_local_server_status_starting">Սերվերը գործարկվում է…</string>
+    <string name="system_local_server_status_running">Աշխատում է %1$s հասցեում</string>
+    <string name="system_local_server_step_downloading_system">Debian-ը ներբեռնվում է…</string>
+    <string name="system_local_server_step_unpacking_system">Debian-ը բացվում է…</string>
+    <string name="system_local_server_step_downloading_opencode">OpenCode-ը ներբեռնվում է…</string>
+    <string name="system_local_server_step_installing_packages">Git-ը և այլ գործիքներ տեղադրվում են…</string>
+    <string name="system_local_server_error_download">Չհաջողվեց ներբեռնել սերվերը։ Ստուգեք կապը և կրկին փորձեք։</string>
+    <string name="system_local_server_error_storage">Սերվերը տեղադրելու համար բավարար ազատ տարածք չկա։</string>
+    <string name="system_local_server_error_packages">Չհաջողվեց տեղադրել սերվերի գործիքները։</string>
+    <string name="system_local_server_error_start">Չհաջողվեց գործարկել սերվերը։</string>
+    <string name="system_local_server_error_other">Չհաջողվեց տեղադրել սերվերը։</string>
+    <string name="system_local_server_error_log_hint">Մատյանում երևում է, թե ինչն է սխալ գնացել։</string>
+    <string name="system_local_server_install">Տեղադրել</string>
+    <string name="system_local_server_start">Գործարկել սերվերը</string>
+    <string name="system_local_server_stop">Կանգնեցնել սերվերը</string>
+    <string name="system_local_server_connect">Կապվել</string>
+    <string name="system_local_server_try_again">Կրկին փորձել</string>
+    <string name="system_local_server_show_log">Ցույց տալ մատյանը</string>
+    <string name="system_local_server_hide_log">Թաքցնել մատյանը</string>
+    <string name="system_local_server_remove">Հեռացնել սերվերը</string>
+    <string name="system_local_server_remove_title">Հեռացնե՞լ սերվերը</string>
+    <string name="system_local_server_remove_message">Սա հեռախոսից կջնջի Debian-ը, OpenCode-ը և դրա ներսում գտնվող նախագծերի բոլոր պանակները։</string>
+    <string name="system_local_server_notification_title">OpenCode սերվեր</string>
+    <string name="system_local_server_notification_installing">Տեղադրվում է այս հեռախոսում…</string>
+    <string name="system_local_server_notification_starting">Գործարկվում է…</string>
+    <string name="system_local_server_notification_running">Աշխատում է %1$s հասցեում</string>
+    <string name="system_local_server_notification_stop">Կանգնեցնել</string>
+    <string name="system_local_server_china_mirrors">Օգտագործել Չինաստանի հայելիները</string>
+    <string name="system_local_server_china_mirrors_note">Ներբեռնում է Debian-ը, OpenCode-ը և փաթեթները մայրցամաքային Չինաստանի հայելիներից։ Յուրաքանչյուր ներբեռնում դարձյալ ստուգվում է։</string>
+    <string name="system_local_server_storage_note">Թույլ տվեք սերվերին բացել այս հեռախոսի պահոցի պանակները, օրինակ՝ Download-ը կամ ձեր նախագծերը։</string>
+    <string name="system_local_server_storage_on">Այս հեռախոսի պահոցը սերվերում գտնվում է /sdcard-ում, իսկ նրա տնային պանակում՝ ~/sdcard-ում։</string>
+    <string name="system_local_server_allow_storage">Թույլատրել մուտքը պահոց</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">Թարմացնել մինչև OpenCode %1$s</string>
+    <string name="system_local_server_background_note">Էկրանն անջատված ժամանակ Android-ը կարող է կանգնեցնել սերվերը։ Թույլ տվեք OpenCode-ին աշխատել ֆոնում, որպեսզի սերվերը շարունակի աշխատել։</string>
+    <string name="system_local_server_allow_background">Թույլատրել ֆոնում</string>
 </resources>

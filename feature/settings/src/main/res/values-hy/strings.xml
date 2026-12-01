@@ -199,6 +199,7 @@
     <string name="settings_servers_edit_menu">Խմբագրել…</string>
     <string name="settings_servers_remove_menu">Հեռացնել…</string>
     <string name="settings_servers_add_server">Ավելացնել սերվեր</string>
+    <string name="settings_servers_run_on_this_phone">Գործարկել այս հեռախոսում</string>
     <string name="settings_servers_scan_pairing_code">Սկանավորել զուգակցման կոդը</string>
     <string name="settings_servers_enter_address">Մուտքագրել հասցեն</string>
 

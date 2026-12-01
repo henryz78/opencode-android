@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">Lanjutkan sesi terakhir, atau pasangkan komputer lain.</string>
     <string name="app_connection_enter_manually">Masukkan server secara manual</string>
     <string name="app_connection_scan_pairing_code">Pindai kode pemasangan</string>
+    <string name="app_connection_run_on_this_phone">Jalankan di ponsel ini</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">Di komputer Anda, buka OpenCode lalu masuk ke Pengaturan → Pemasangan, atau jalankan opencode pair --remote di terminal. Lalu pindai kodenya dengan %1$s ini.</string>

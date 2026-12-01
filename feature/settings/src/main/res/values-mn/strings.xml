@@ -199,6 +199,7 @@
     <string name="settings_servers_edit_menu">Засварлах…</string>
     <string name="settings_servers_remove_menu">Арилгах…</string>
     <string name="settings_servers_add_server">Сервер нэмэх</string>
+    <string name="settings_servers_run_on_this_phone">Энэ утсан дээр ажиллуулах</string>
     <string name="settings_servers_scan_pairing_code">Хослуулах кодыг сканнердах</string>
     <string name="settings_servers_enter_address">Хаяг оруулах</string>
 

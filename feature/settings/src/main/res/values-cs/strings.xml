@@ -205,6 +205,7 @@
     <string name="settings_servers_edit_menu">Upravit…</string>
     <string name="settings_servers_remove_menu">Odebrat…</string>
     <string name="settings_servers_add_server">Přidat server</string>
+    <string name="settings_servers_run_on_this_phone">Spustit v tomto telefonu</string>
     <string name="settings_servers_scan_pairing_code">Naskenovat párovací kód</string>
     <string name="settings_servers_enter_address">Zadat adresu</string>
 

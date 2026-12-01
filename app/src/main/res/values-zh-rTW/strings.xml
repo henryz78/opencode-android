@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">接續上次的工作，或配對另一台電腦。</string>
     <string name="app_connection_enter_manually">手動輸入伺服器</string>
     <string name="app_connection_scan_pairing_code">掃描配對碼</string>
+    <string name="app_connection_run_on_this_phone">在本機執行</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">在電腦上開啟 OpenCode，前往設定 → 配對，或在終端機執行 opencode pair --remote。接著用這台 %1$s 掃描配對碼。</string>

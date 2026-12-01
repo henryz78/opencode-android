@@ -211,4 +211,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">Alege o sesiune</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">Server pe acest telefon</string>
+    <string name="system_local_server_title">Rulează pe acest telefon</string>
+    <string name="system_local_server_explanation">Rulează serverul OpenCode pe acest telefon, într-un mic sistem Debian, ca să poți programa fără computer. Modelele rulează în continuare în cloud, cu cheia furnizorului tău.</string>
+    <string name="system_local_server_size_note">Descarcă aproximativ 160 MB și are nevoie de aproximativ 1 GB de spațiu liber.</string>
+    <string name="system_local_server_status_unsupported">Acest telefon nu poate rula serverul. E nevoie de un telefon cu procesor ARM pe 64 de biți.</string>
+    <string name="system_local_server_status_not_installed">Neinstalat</string>
+    <string name="system_local_server_status_stopped">Oprit</string>
+    <string name="system_local_server_status_starting">Se pornește serverul…</string>
+    <string name="system_local_server_status_running">Rulează la %1$s</string>
+    <string name="system_local_server_step_downloading_system">Se descarcă Debian…</string>
+    <string name="system_local_server_step_unpacking_system">Se dezarhivează Debian…</string>
+    <string name="system_local_server_step_downloading_opencode">Se descarcă OpenCode…</string>
+    <string name="system_local_server_step_installing_packages">Se instalează Git și alte instrumente…</string>
+    <string name="system_local_server_error_download">Serverul nu a putut fi descărcat. Verifică-ți conexiunea și încearcă din nou.</string>
+    <string name="system_local_server_error_storage">Nu există suficient spațiu liber pentru a instala serverul.</string>
+    <string name="system_local_server_error_packages">Instrumentele serverului nu au putut fi instalate.</string>
+    <string name="system_local_server_error_start">Serverul nu a putut fi pornit.</string>
+    <string name="system_local_server_error_other">Serverul nu a putut fi instalat.</string>
+    <string name="system_local_server_error_log_hint">Jurnalul arată ce nu a mers.</string>
+    <string name="system_local_server_install">Instalează</string>
+    <string name="system_local_server_start">Pornește serverul</string>
+    <string name="system_local_server_stop">Oprește serverul</string>
+    <string name="system_local_server_connect">Conectează</string>
+    <string name="system_local_server_try_again">Încearcă din nou</string>
+    <string name="system_local_server_show_log">Afișează jurnalul</string>
+    <string name="system_local_server_hide_log">Ascunde jurnalul</string>
+    <string name="system_local_server_remove">Elimină serverul</string>
+    <string name="system_local_server_remove_title">Elimini serverul?</string>
+    <string name="system_local_server_remove_message">Această acțiune șterge de pe telefon Debian, OpenCode și toate folderele de proiect din el.</string>
+    <string name="system_local_server_notification_title">Server OpenCode</string>
+    <string name="system_local_server_notification_installing">Se instalează pe acest telefon…</string>
+    <string name="system_local_server_notification_starting">Se pornește…</string>
+    <string name="system_local_server_notification_running">Rulează la %1$s</string>
+    <string name="system_local_server_notification_stop">Oprește</string>
+    <string name="system_local_server_china_mirrors">Folosește oglinzi din China</string>
+    <string name="system_local_server_china_mirrors_note">Descarcă Debian, OpenCode și pachetele de pe oglinzi din China continentală. Fiecare descărcare este verificată în continuare.</string>
+    <string name="system_local_server_storage_note">Permite serverului să deschidă foldere din spațiul de stocare al telefonului, cum ar fi Download sau propriile proiecte.</string>
+    <string name="system_local_server_storage_on">Spațiul de stocare al telefonului se află în /sdcard pe server și în ~/sdcard în folderul său principal.</string>
+    <string name="system_local_server_allow_storage">Permite accesul la stocare</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">Actualizează la OpenCode %1$s</string>
+    <string name="system_local_server_background_note">Android poate opri serverul cât timp ecranul este stins. Permite ca OpenCode să ruleze în fundal pentru a-l menține pornit.</string>
+    <string name="system_local_server_allow_background">Permite în fundal</string>
 </resources>

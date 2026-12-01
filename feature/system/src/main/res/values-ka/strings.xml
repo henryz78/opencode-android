@@ -198,4 +198,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">აირჩიე სესია</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">სერვერი ამ ტელეფონზე</string>
+    <string name="system_local_server_title">ამ ტელეფონზე გაშვება</string>
+    <string name="system_local_server_explanation">უშვებს OpenCode სერვერს ამ ტელეფონზე, პატარა Debian სისტემაში, რათა კომპიუტერის გარეშე დაწეროთ კოდი. მოდელები კვლავ ღრუბელში მუშაობს თქვენი პროვაიდერის გასაღებით.</string>
+    <string name="system_local_server_size_note">ჩამოტვირთავს დაახლოებით 160 MB-ს და საჭიროებს დაახლოებით 1 GB თავისუფალ ადგილს.</string>
+    <string name="system_local_server_status_unsupported">ამ ტელეფონს არ შეუძლია სერვერის გაშვება. საჭიროა ტელეფონი 64-ბიტიანი ARM პროცესორით.</string>
+    <string name="system_local_server_status_not_installed">არ არის დაინსტალირებული</string>
+    <string name="system_local_server_status_stopped">შეჩერებულია</string>
+    <string name="system_local_server_status_starting">სერვერი ეშვება…</string>
+    <string name="system_local_server_status_running">მუშაობს მისამართზე %1$s</string>
+    <string name="system_local_server_step_downloading_system">Debian იტვირთება…</string>
+    <string name="system_local_server_step_unpacking_system">Debian იხსნება…</string>
+    <string name="system_local_server_step_downloading_opencode">OpenCode იტვირთება…</string>
+    <string name="system_local_server_step_installing_packages">ინსტალირდება Git და სხვა ხელსაწყოები…</string>
+    <string name="system_local_server_error_download">სერვერის ჩამოტვირთვა ვერ მოხერხდა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.</string>
+    <string name="system_local_server_error_storage">სერვერის დასაინსტალირებლად საკმარისი თავისუფალი ადგილი არ არის.</string>
+    <string name="system_local_server_error_packages">სერვერის ხელსაწყოების დაინსტალირება ვერ მოხერხდა.</string>
+    <string name="system_local_server_error_start">სერვერის გაშვება ვერ მოხერხდა.</string>
+    <string name="system_local_server_error_other">სერვერის დაინსტალირება ვერ მოხერხდა.</string>
+    <string name="system_local_server_error_log_hint">ჟურნალში ჩანს, რა მოხდა არასწორად.</string>
+    <string name="system_local_server_install">ინსტალაცია</string>
+    <string name="system_local_server_start">სერვერის გაშვება</string>
+    <string name="system_local_server_stop">სერვერის შეჩერება</string>
+    <string name="system_local_server_connect">დაკავშირება</string>
+    <string name="system_local_server_try_again">ხელახლა ცდა</string>
+    <string name="system_local_server_show_log">ჟურნალის ჩვენება</string>
+    <string name="system_local_server_hide_log">ჟურნალის დამალვა</string>
+    <string name="system_local_server_remove">სერვერის წაშლა</string>
+    <string name="system_local_server_remove_title">წაიშალოს სერვერი?</string>
+    <string name="system_local_server_remove_message">ეს ტელეფონიდან წაშლის Debian-ს, OpenCode-ს და მასში არსებულ ყველა პროექტის საქაღალდეს.</string>
+    <string name="system_local_server_notification_title">OpenCode სერვერი</string>
+    <string name="system_local_server_notification_installing">ინსტალირდება ამ ტელეფონზე…</string>
+    <string name="system_local_server_notification_starting">ეშვება…</string>
+    <string name="system_local_server_notification_running">მუშაობს მისამართზე %1$s</string>
+    <string name="system_local_server_notification_stop">შეჩერება</string>
+    <string name="system_local_server_china_mirrors">ჩინეთის სარკეების გამოყენება</string>
+    <string name="system_local_server_china_mirrors_note">ჩამოტვირთავს Debian-ს, OpenCode-ს და პაკეტებს კონტინენტური ჩინეთის სარკეებიდან. ყოველი ჩამოტვირთვა მაინც მოწმდება.</string>
+    <string name="system_local_server_storage_note">მიეცით სერვერს ამ ტელეფონის მეხსიერებაში საქაღალდეების გახსნის უფლება, მაგალითად Download-ის ან თქვენი პროექტების.</string>
+    <string name="system_local_server_storage_on">ამ ტელეფონის მეხსიერება სერვერზე არის /sdcard-ში, ხოლო მის საწყის საქაღალდეში — ~/sdcard-ში.</string>
+    <string name="system_local_server_allow_storage">მეხსიერებაზე წვდომის დაშვება</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">განახლება OpenCode %1$s-მდე</string>
+    <string name="system_local_server_background_note">ეკრანის გამორთვისას Android-მა შეიძლება სერვერი შეაჩეროს. მიეცით OpenCode-ს ფონურ რეჟიმში მუშაობის უფლება, რომ სერვერმა მუშაობა გააგრძელოს.</string>
+    <string name="system_local_server_allow_background">ფონურ რეჟიმში დაშვება</string>
 </resources>

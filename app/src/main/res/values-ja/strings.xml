@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">前回の続きを始めるか、別のパソコンとペアリングしましょう。</string>
     <string name="app_connection_enter_manually">サーバーを手動で入力</string>
     <string name="app_connection_scan_pairing_code">ペアリングコードをスキャン</string>
+    <string name="app_connection_run_on_this_phone">このスマートフォンで実行</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">パソコンでOpenCodeを開いて「設定 → ペアリング」に進むか、ターミナルでopencode pair --remoteを実行してください。その後、この%1$sでコードをスキャンしてください。</string>

@@ -199,6 +199,7 @@
     <string name="settings_servers_edit_menu">Redigera…</string>
     <string name="settings_servers_remove_menu">Ta bort…</string>
     <string name="settings_servers_add_server">Lägg till server</string>
+    <string name="settings_servers_run_on_this_phone">Kör på den här telefonen</string>
     <string name="settings_servers_scan_pairing_code">Skanna parkopplingskod</string>
     <string name="settings_servers_enter_address">Ange adress</string>
 

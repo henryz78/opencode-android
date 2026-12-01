@@ -198,4 +198,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">Zgjidh një sesion</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">Server në këtë telefon</string>
+    <string name="system_local_server_title">Ekzekuto në këtë telefon</string>
+    <string name="system_local_server_explanation">Ekzekuton serverin e OpenCode në këtë telefon, në një sistem të vogël Debian, që të programosh pa kompjuter. Modelet vazhdojnë të funksionojnë në cloud me çelësin e ofruesit tënd.</string>
+    <string name="system_local_server_size_note">Shkarkon rreth 160 MB dhe kërkon rreth 1 GB hapësirë të lirë.</string>
+    <string name="system_local_server_status_unsupported">Ky telefon nuk mund ta ekzekutojë serverin. Duhet një telefon me procesor ARM 64-bit.</string>
+    <string name="system_local_server_status_not_installed">Nuk është instaluar</string>
+    <string name="system_local_server_status_stopped">I ndalur</string>
+    <string name="system_local_server_status_starting">Po niset serveri…</string>
+    <string name="system_local_server_status_running">Po funksionon në %1$s</string>
+    <string name="system_local_server_step_downloading_system">Po shkarkohet Debian…</string>
+    <string name="system_local_server_step_unpacking_system">Po shpaketohet Debian…</string>
+    <string name="system_local_server_step_downloading_opencode">Po shkarkohet OpenCode…</string>
+    <string name="system_local_server_step_installing_packages">Po instalohen Git dhe mjete të tjera…</string>
+    <string name="system_local_server_error_download">Serveri nuk u shkarkua dot. Kontrollo lidhjen dhe provo sërish.</string>
+    <string name="system_local_server_error_storage">Nuk ka hapësirë të mjaftueshme të lirë për të instaluar serverin.</string>
+    <string name="system_local_server_error_packages">Mjetet e serverit nuk u instaluan dot.</string>
+    <string name="system_local_server_error_start">Serveri nuk u nis dot.</string>
+    <string name="system_local_server_error_other">Serveri nuk u instalua dot.</string>
+    <string name="system_local_server_error_log_hint">Regjistri tregon se çfarë shkoi keq.</string>
+    <string name="system_local_server_install">Instalo</string>
+    <string name="system_local_server_start">Nis serverin</string>
+    <string name="system_local_server_stop">Ndalo serverin</string>
+    <string name="system_local_server_connect">Lidhu</string>
+    <string name="system_local_server_try_again">Provo sërish</string>
+    <string name="system_local_server_show_log">Shfaq regjistrin</string>
+    <string name="system_local_server_hide_log">Fshih regjistrin</string>
+    <string name="system_local_server_remove">Hiq serverin</string>
+    <string name="system_local_server_remove_title">Të hiqet serveri?</string>
+    <string name="system_local_server_remove_message">Kjo fshin nga telefoni Debian, OpenCode dhe të gjitha dosjet e projekteve brenda tij.</string>
+    <string name="system_local_server_notification_title">Serveri i OpenCode</string>
+    <string name="system_local_server_notification_installing">Po instalohet në këtë telefon…</string>
+    <string name="system_local_server_notification_starting">Po niset…</string>
+    <string name="system_local_server_notification_running">Po funksionon në %1$s</string>
+    <string name="system_local_server_notification_stop">Ndalo</string>
+    <string name="system_local_server_china_mirrors">Përdor pasqyra në Kinë</string>
+    <string name="system_local_server_china_mirrors_note">Shkarkon Debian, OpenCode dhe paketat nga pasqyra në Kinën kontinentale. Çdo shkarkim kontrollohet gjithsesi.</string>
+    <string name="system_local_server_storage_note">Lejo serverin të hapë dosje në hapësirën ruajtëse të këtij telefoni, si Download ose projektet e tua.</string>
+    <string name="system_local_server_storage_on">Hapësira ruajtëse e telefonit ndodhet në /sdcard në server dhe në ~/sdcard në dosjen e tij kryesore.</string>
+    <string name="system_local_server_allow_storage">Lejo qasjen te hapësira ruajtëse</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">Përditëso në OpenCode %1$s</string>
+    <string name="system_local_server_background_note">Android mund ta ndalojë serverin kur ekrani është i fikur. Lejo OpenCode të funksionojë në sfond që serveri të vazhdojë.</string>
+    <string name="system_local_server_allow_background">Lejo në sfond</string>
 </resources>

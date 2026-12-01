@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">Wróć do pracy lub sparuj kolejny komputer.</string>
     <string name="app_connection_enter_manually">Wpisz serwer ręcznie</string>
     <string name="app_connection_scan_pairing_code">Zeskanuj kod parowania</string>
+    <string name="app_connection_run_on_this_phone">Uruchom na tym telefonie</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">Na komputerze otwórz OpenCode i przejdź do Ustawienia → Parowanie lub uruchom opencode pair --remote w terminalu. Następnie zeskanuj kod urządzeniem %1$s.</string>

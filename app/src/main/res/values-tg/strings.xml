@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">Аз ҷои қатъшуда идома диҳед ё компютери дигарро ҷуфт кунед.</string>
     <string name="app_connection_enter_manually">Серверро дастӣ ворид кунед</string>
     <string name="app_connection_scan_pairing_code">Рамзи ҷуфткуниро скан кунед</string>
+    <string name="app_connection_run_on_this_phone">Дар ҳамин телефон иҷро кардан</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">Дар компютер OpenCode-ро кушоед ва ба Танзимотҳо → Ҷуфткунӣ гузаред ё дар терминал opencode pair --remote-ро иҷро кунед. Сипас рамзро бо ин %1$s скан кунед.</string>

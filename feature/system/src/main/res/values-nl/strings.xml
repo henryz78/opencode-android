@@ -198,4 +198,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">Sessie kiezen</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">Server op deze telefoon</string>
+    <string name="system_local_server_title">Op deze telefoon uitvoeren</string>
+    <string name="system_local_server_explanation">Draait de OpenCode-server op deze telefoon, in een klein Debian-systeem, zodat je zonder computer kunt programmeren. Modellen draaien nog steeds in de cloud met de sleutel van je provider.</string>
+    <string name="system_local_server_size_note">Downloadt ongeveer 160 MB en heeft ongeveer 1 GB vrije opslag nodig.</string>
+    <string name="system_local_server_status_unsupported">Deze telefoon kan de server niet uitvoeren. Daarvoor is een telefoon met een 64-bits ARM-processor nodig.</string>
+    <string name="system_local_server_status_not_installed">Niet geïnstalleerd</string>
+    <string name="system_local_server_status_stopped">Gestopt</string>
+    <string name="system_local_server_status_starting">Server starten…</string>
+    <string name="system_local_server_status_running">Actief op %1$s</string>
+    <string name="system_local_server_step_downloading_system">Debian downloaden…</string>
+    <string name="system_local_server_step_unpacking_system">Debian uitpakken…</string>
+    <string name="system_local_server_step_downloading_opencode">OpenCode downloaden…</string>
+    <string name="system_local_server_step_installing_packages">Git en andere tools installeren…</string>
+    <string name="system_local_server_error_download">Kan de server niet downloaden. Controleer je verbinding en probeer het opnieuw.</string>
+    <string name="system_local_server_error_storage">Er is niet genoeg vrije opslag om de server te installeren.</string>
+    <string name="system_local_server_error_packages">Kan de tools van de server niet installeren.</string>
+    <string name="system_local_server_error_start">Kan de server niet starten.</string>
+    <string name="system_local_server_error_other">Kan de server niet installeren.</string>
+    <string name="system_local_server_error_log_hint">Het logboek laat zien wat er misging.</string>
+    <string name="system_local_server_install">Installeren</string>
+    <string name="system_local_server_start">Server starten</string>
+    <string name="system_local_server_stop">Server stoppen</string>
+    <string name="system_local_server_connect">Verbinden</string>
+    <string name="system_local_server_try_again">Opnieuw proberen</string>
+    <string name="system_local_server_show_log">Logboek tonen</string>
+    <string name="system_local_server_hide_log">Logboek verbergen</string>
+    <string name="system_local_server_remove">Server verwijderen</string>
+    <string name="system_local_server_remove_title">Server verwijderen?</string>
+    <string name="system_local_server_remove_message">Hiermee worden Debian, OpenCode en alle projectmappen daarin van deze telefoon verwijderd.</string>
+    <string name="system_local_server_notification_title">OpenCode-server</string>
+    <string name="system_local_server_notification_installing">Installeren op deze telefoon…</string>
+    <string name="system_local_server_notification_starting">Starten…</string>
+    <string name="system_local_server_notification_running">Actief op %1$s</string>
+    <string name="system_local_server_notification_stop">Stoppen</string>
+    <string name="system_local_server_china_mirrors">Mirrors in China gebruiken</string>
+    <string name="system_local_server_china_mirrors_note">Downloadt Debian, OpenCode en pakketten van mirrors in het Chinese vasteland. Elke download wordt nog steeds gecontroleerd.</string>
+    <string name="system_local_server_storage_note">Laat de server mappen in de opslag van deze telefoon openen, zoals Download of je eigen projecten.</string>
+    <string name="system_local_server_storage_on">De opslag van deze telefoon staat op de server in /sdcard, en in ~/sdcard in de thuismap.</string>
+    <string name="system_local_server_allow_storage">Toegang tot opslag toestaan</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">Bijwerken naar OpenCode %1$s</string>
+    <string name="system_local_server_background_note">Android kan de server stoppen terwijl het scherm uit staat. Laat OpenCode op de achtergrond draaien om hem actief te houden.</string>
+    <string name="system_local_server_allow_background">Op de achtergrond toestaan</string>
 </resources>

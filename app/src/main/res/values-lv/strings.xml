@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">Turpini no vietas, kur apstājies, vai savieno pārī citu datoru.</string>
     <string name="app_connection_enter_manually">Ievadīt serveri manuāli</string>
     <string name="app_connection_scan_pairing_code">Skenēt pāra izveides kodu</string>
+    <string name="app_connection_run_on_this_phone">Palaist šajā tālrunī</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">Datorā atver OpenCode un dodies uz Iestatījumi → Savienošana pārī vai terminālī izpildi opencode pair --remote. Tad skenē kodu ar šo %1$s.</string>

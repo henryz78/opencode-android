@@ -224,4 +224,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">Pasirinkite seansą</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">Serveris šiame telefone</string>
+    <string name="system_local_server_title">Paleisti šiame telefone</string>
+    <string name="system_local_server_explanation">Paleidžia OpenCode serverį šiame telefone, nedidelėje Debian sistemoje, kad galėtumėte programuoti be kompiuterio. Modeliai ir toliau veikia debesyje su jūsų teikėjo raktu.</string>
+    <string name="system_local_server_size_note">Atsisiunčia apie 160 MB ir reikia apie 1 GB laisvos vietos.</string>
+    <string name="system_local_server_status_unsupported">Šis telefonas negali paleisti serverio. Reikia telefono su 64 bitų ARM procesoriumi.</string>
+    <string name="system_local_server_status_not_installed">Neįdiegta</string>
+    <string name="system_local_server_status_stopped">Sustabdyta</string>
+    <string name="system_local_server_status_starting">Paleidžiamas serveris…</string>
+    <string name="system_local_server_status_running">Veikia adresu %1$s</string>
+    <string name="system_local_server_step_downloading_system">Atsisiunčiamas Debian…</string>
+    <string name="system_local_server_step_unpacking_system">Išpakuojamas Debian…</string>
+    <string name="system_local_server_step_downloading_opencode">Atsisiunčiamas OpenCode…</string>
+    <string name="system_local_server_step_installing_packages">Diegiamas Git ir kiti įrankiai…</string>
+    <string name="system_local_server_error_download">Nepavyko atsisiųsti serverio. Patikrinkite ryšį ir bandykite dar kartą.</string>
+    <string name="system_local_server_error_storage">Nepakanka laisvos vietos serveriui įdiegti.</string>
+    <string name="system_local_server_error_packages">Nepavyko įdiegti serverio įrankių.</string>
+    <string name="system_local_server_error_start">Nepavyko paleisti serverio.</string>
+    <string name="system_local_server_error_other">Nepavyko įdiegti serverio.</string>
+    <string name="system_local_server_error_log_hint">Žurnale matyti, kas nepavyko.</string>
+    <string name="system_local_server_install">Įdiegti</string>
+    <string name="system_local_server_start">Paleisti serverį</string>
+    <string name="system_local_server_stop">Sustabdyti serverį</string>
+    <string name="system_local_server_connect">Prisijungti</string>
+    <string name="system_local_server_try_again">Bandyti dar kartą</string>
+    <string name="system_local_server_show_log">Rodyti žurnalą</string>
+    <string name="system_local_server_hide_log">Slėpti žurnalą</string>
+    <string name="system_local_server_remove">Pašalinti serverį</string>
+    <string name="system_local_server_remove_title">Pašalinti serverį?</string>
+    <string name="system_local_server_remove_message">Taip iš telefono bus ištrinti Debian, OpenCode ir visi jame esantys projektų aplankai.</string>
+    <string name="system_local_server_notification_title">OpenCode serveris</string>
+    <string name="system_local_server_notification_installing">Diegiama šiame telefone…</string>
+    <string name="system_local_server_notification_starting">Paleidžiama…</string>
+    <string name="system_local_server_notification_running">Veikia adresu %1$s</string>
+    <string name="system_local_server_notification_stop">Sustabdyti</string>
+    <string name="system_local_server_china_mirrors">Naudoti veidrodžius Kinijoje</string>
+    <string name="system_local_server_china_mirrors_note">Atsisiunčia Debian, OpenCode ir paketus iš veidrodžių žemyninėje Kinijoje. Kiekvienas atsisiuntimas vis tiek tikrinamas.</string>
+    <string name="system_local_server_storage_note">Leiskite serveriui atidaryti aplankus šio telefono saugykloje, pvz., Download ar savo projektus.</string>
+    <string name="system_local_server_storage_on">Šio telefono saugykla serveryje yra /sdcard, o jo namų aplanke – ~/sdcard.</string>
+    <string name="system_local_server_allow_storage">Leisti pasiekti saugyklą</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">Atnaujinti į OpenCode %1$s</string>
+    <string name="system_local_server_background_note">Android gali sustabdyti serverį, kai ekranas išjungtas. Leiskite OpenCode veikti fone, kad serveris neišsijungtų.</string>
+    <string name="system_local_server_allow_background">Leisti veikti fone</string>
 </resources>

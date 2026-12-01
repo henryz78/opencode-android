@@ -205,6 +205,7 @@
     <string name="settings_servers_edit_menu">Edytuj…</string>
     <string name="settings_servers_remove_menu">Usuń…</string>
     <string name="settings_servers_add_server">Dodaj serwer</string>
+    <string name="settings_servers_run_on_this_phone">Uruchom na tym telefonie</string>
     <string name="settings_servers_scan_pairing_code">Zeskanuj kod parowania</string>
     <string name="settings_servers_enter_address">Wpisz adres</string>
 

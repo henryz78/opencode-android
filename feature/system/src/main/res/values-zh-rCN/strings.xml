@@ -191,7 +191,7 @@
     <string name="system_local_server_title">在本机运行</string>
     <string name="system_local_server_explanation">在这台手机上的一个小型 Debian 系统里运行 OpenCode 服务器，不用电脑也能写代码。模型仍在云端运行，使用你的服务商密钥。</string>
     <string name="system_local_server_size_note">需要下载约 160 MB，并需要约 1 GB 可用存储空间。</string>
-    <string name="system_local_server_status_unsupported">这台手机或这个版本无法运行服务器。需要 64 位 ARM 手机和侧载安装的版本。</string>
+    <string name="system_local_server_status_unsupported">这台手机无法运行服务器，需要搭载 64 位 ARM 处理器的手机。</string>
     <string name="system_local_server_status_not_installed">未安装</string>
     <string name="system_local_server_status_stopped">已停止</string>
     <string name="system_local_server_status_starting">正在启动服务器…</string>

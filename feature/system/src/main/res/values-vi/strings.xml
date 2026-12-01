@@ -185,4 +185,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">Chọn phiên</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">Máy chủ trên điện thoại này</string>
+    <string name="system_local_server_title">Chạy trên điện thoại này</string>
+    <string name="system_local_server_explanation">Chạy máy chủ OpenCode trên điện thoại này, trong một hệ thống Debian nhỏ, để bạn có thể lập trình mà không cần máy tính. Các mô hình vẫn chạy trên đám mây bằng khóa của nhà cung cấp của bạn.</string>
+    <string name="system_local_server_size_note">Tải xuống khoảng 160 MB và cần khoảng 1 GB dung lượng trống.</string>
+    <string name="system_local_server_status_unsupported">Điện thoại này không thể chạy máy chủ. Cần một điện thoại có bộ xử lý ARM 64 bit.</string>
+    <string name="system_local_server_status_not_installed">Chưa cài đặt</string>
+    <string name="system_local_server_status_stopped">Đã dừng</string>
+    <string name="system_local_server_status_starting">Đang khởi động máy chủ…</string>
+    <string name="system_local_server_status_running">Đang chạy tại %1$s</string>
+    <string name="system_local_server_step_downloading_system">Đang tải xuống Debian…</string>
+    <string name="system_local_server_step_unpacking_system">Đang giải nén Debian…</string>
+    <string name="system_local_server_step_downloading_opencode">Đang tải xuống OpenCode…</string>
+    <string name="system_local_server_step_installing_packages">Đang cài đặt Git và các công cụ khác…</string>
+    <string name="system_local_server_error_download">Không thể tải xuống máy chủ. Hãy kiểm tra kết nối rồi thử lại.</string>
+    <string name="system_local_server_error_storage">Không đủ dung lượng trống để cài đặt máy chủ.</string>
+    <string name="system_local_server_error_packages">Không thể cài đặt các công cụ của máy chủ.</string>
+    <string name="system_local_server_error_start">Không thể khởi động máy chủ.</string>
+    <string name="system_local_server_error_other">Không thể cài đặt máy chủ.</string>
+    <string name="system_local_server_error_log_hint">Nhật ký cho biết lỗi xảy ra ở đâu.</string>
+    <string name="system_local_server_install">Cài đặt</string>
+    <string name="system_local_server_start">Khởi động máy chủ</string>
+    <string name="system_local_server_stop">Dừng máy chủ</string>
+    <string name="system_local_server_connect">Kết nối</string>
+    <string name="system_local_server_try_again">Thử lại</string>
+    <string name="system_local_server_show_log">Hiện nhật ký</string>
+    <string name="system_local_server_hide_log">Ẩn nhật ký</string>
+    <string name="system_local_server_remove">Xóa máy chủ</string>
+    <string name="system_local_server_remove_title">Xóa máy chủ?</string>
+    <string name="system_local_server_remove_message">Thao tác này xóa Debian, OpenCode và mọi thư mục dự án bên trong khỏi điện thoại này.</string>
+    <string name="system_local_server_notification_title">Máy chủ OpenCode</string>
+    <string name="system_local_server_notification_installing">Đang cài đặt trên điện thoại này…</string>
+    <string name="system_local_server_notification_starting">Đang khởi động…</string>
+    <string name="system_local_server_notification_running">Đang chạy tại %1$s</string>
+    <string name="system_local_server_notification_stop">Dừng</string>
+    <string name="system_local_server_china_mirrors">Dùng máy chủ gương ở Trung Quốc</string>
+    <string name="system_local_server_china_mirrors_note">Tải Debian, OpenCode và các gói từ máy chủ gương ở Trung Quốc đại lục. Mọi lượt tải xuống vẫn được kiểm tra.</string>
+    <string name="system_local_server_storage_note">Cho phép máy chủ mở các thư mục trong bộ nhớ của điện thoại này, như Download hoặc dự án của riêng bạn.</string>
+    <string name="system_local_server_storage_on">Bộ nhớ của điện thoại này nằm ở /sdcard trên máy chủ, và ở ~/sdcard trong thư mục chính của nó.</string>
+    <string name="system_local_server_allow_storage">Cho phép truy cập bộ nhớ</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">Cập nhật lên OpenCode %1$s</string>
+    <string name="system_local_server_background_note">Android có thể dừng máy chủ khi màn hình tắt. Hãy cho phép OpenCode chạy nền để máy chủ tiếp tục hoạt động.</string>
+    <string name="system_local_server_allow_background">Cho phép chạy nền</string>
 </resources>

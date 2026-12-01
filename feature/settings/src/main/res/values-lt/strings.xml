@@ -205,6 +205,7 @@
     <string name="settings_servers_edit_menu">Redaguoti…</string>
     <string name="settings_servers_remove_menu">Pašalinti…</string>
     <string name="settings_servers_add_server">Pridėti serverį</string>
+    <string name="settings_servers_run_on_this_phone">Paleisti šiame telefone</string>
     <string name="settings_servers_scan_pairing_code">Nuskaityti susiejimo kodą</string>
     <string name="settings_servers_enter_address">Įvesti adresą</string>
 

@@ -199,6 +199,7 @@
     <string name="settings_servers_edit_menu">Muokkaa…</string>
     <string name="settings_servers_remove_menu">Poista…</string>
     <string name="settings_servers_add_server">Lisää palvelin</string>
+    <string name="settings_servers_run_on_this_phone">Suorita tässä puhelimessa</string>
     <string name="settings_servers_scan_pairing_code">Skannaa pariliitoskoodi</string>
     <string name="settings_servers_enter_address">Anna osoite</string>
 

@@ -199,6 +199,7 @@
     <string name="settings_servers_edit_menu">Επεξεργασία…</string>
     <string name="settings_servers_remove_menu">Αφαίρεση…</string>
     <string name="settings_servers_add_server">Προσθήκη διακομιστή</string>
+    <string name="settings_servers_run_on_this_phone">Εκτέλεση σε αυτό το τηλέφωνο</string>
     <string name="settings_servers_scan_pairing_code">Σάρωση κωδικού ζευγοποίησης</string>
     <string name="settings_servers_enter_address">Εισαγωγή διεύθυνσης</string>
 

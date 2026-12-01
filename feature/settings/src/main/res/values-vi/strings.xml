@@ -196,6 +196,7 @@
     <string name="settings_servers_edit_menu">Chỉnh sửa…</string>
     <string name="settings_servers_remove_menu">Xóa…</string>
     <string name="settings_servers_add_server">Thêm máy chủ</string>
+    <string name="settings_servers_run_on_this_phone">Chạy trên điện thoại này</string>
     <string name="settings_servers_scan_pairing_code">Quét mã ghép cặp</string>
     <string name="settings_servers_enter_address">Nhập địa chỉ</string>
 

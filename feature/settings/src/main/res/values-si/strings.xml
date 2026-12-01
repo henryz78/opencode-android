@@ -199,6 +199,7 @@
     <string name="settings_servers_edit_menu">සංස්කරණය කරන්න…</string>
     <string name="settings_servers_remove_menu">ඉවත් කරන්න…</string>
     <string name="settings_servers_add_server">සේවාදායකය එක් කරන්න</string>
+    <string name="settings_servers_run_on_this_phone">මෙම දුරකථනයේ ධාවනය කරන්න</string>
     <string name="settings_servers_scan_pairing_code">යුගල කිරීමේ කේතය පරිලෝකනය කරන්න</string>
     <string name="settings_servers_enter_address">ලිපිනය ඇතුළත් කරන්න</string>
 

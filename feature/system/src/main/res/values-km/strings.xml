@@ -185,4 +185,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">ជ្រើសរើសសម័យ</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">ម៉ាស៊ីនមេនៅលើទូរសព្ទនេះ</string>
+    <string name="system_local_server_title">ដំណើរការលើទូរសព្ទនេះ</string>
+    <string name="system_local_server_explanation">ដំណើរការម៉ាស៊ីនមេ OpenCode នៅលើទូរសព្ទនេះ ក្នុងប្រព័ន្ធ Debian តូចមួយ ដូច្នេះអ្នកអាចសរសេរកូដដោយគ្មានកុំព្យូទ័រ។ ម៉ូដែលនៅតែដំណើរការលើពពកដោយប្រើសោរបស់អ្នកផ្ដល់សេវារបស់អ្នក។</string>
+    <string name="system_local_server_size_note">ទាញយកប្រហែល 160 MB ហើយត្រូវការទំហំផ្ទុកទំនេរប្រហែល 1 GB។</string>
+    <string name="system_local_server_status_unsupported">ទូរសព្ទនេះមិនអាចដំណើរការម៉ាស៊ីនមេបានទេ។ ត្រូវការទូរសព្ទដែលមានប្រូសេស្ស័រ ARM 64 ប៊ីត។</string>
+    <string name="system_local_server_status_not_installed">មិនទាន់ដំឡើង</string>
+    <string name="system_local_server_status_stopped">បានឈប់</string>
+    <string name="system_local_server_status_starting">កំពុងចាប់ផ្ដើមម៉ាស៊ីនមេ…</string>
+    <string name="system_local_server_status_running">កំពុងដំណើរការនៅ %1$s</string>
+    <string name="system_local_server_step_downloading_system">កំពុងទាញយក Debian…</string>
+    <string name="system_local_server_step_unpacking_system">កំពុងពន្លា Debian…</string>
+    <string name="system_local_server_step_downloading_opencode">កំពុងទាញយក OpenCode…</string>
+    <string name="system_local_server_step_installing_packages">កំពុងដំឡើង Git និងឧបករណ៍ផ្សេងទៀត…</string>
+    <string name="system_local_server_error_download">មិនអាចទាញយកម៉ាស៊ីនមេបានទេ។ សូមពិនិត្យការតភ្ជាប់របស់អ្នក ហើយព្យាយាមម្តងទៀត។</string>
+    <string name="system_local_server_error_storage">មិនមានទំហំផ្ទុកទំនេរគ្រប់គ្រាន់ដើម្បីដំឡើងម៉ាស៊ីនមេទេ។</string>
+    <string name="system_local_server_error_packages">មិនអាចដំឡើងឧបករណ៍របស់ម៉ាស៊ីនមេបានទេ។</string>
+    <string name="system_local_server_error_start">មិនអាចចាប់ផ្ដើមម៉ាស៊ីនមេបានទេ។</string>
+    <string name="system_local_server_error_other">មិនអាចដំឡើងម៉ាស៊ីនមេបានទេ។</string>
+    <string name="system_local_server_error_log_hint">កំណត់ហេតុបង្ហាញពីអ្វីដែលខុស។</string>
+    <string name="system_local_server_install">ដំឡើង</string>
+    <string name="system_local_server_start">ចាប់ផ្ដើមម៉ាស៊ីនមេ</string>
+    <string name="system_local_server_stop">បញ្ឈប់ម៉ាស៊ីនមេ</string>
+    <string name="system_local_server_connect">ភ្ជាប់</string>
+    <string name="system_local_server_try_again">ព្យាយាមម្តងទៀត</string>
+    <string name="system_local_server_show_log">បង្ហាញកំណត់ហេតុ</string>
+    <string name="system_local_server_hide_log">លាក់កំណត់ហេតុ</string>
+    <string name="system_local_server_remove">ដកម៉ាស៊ីនមេចេញ</string>
+    <string name="system_local_server_remove_title">ដកម៉ាស៊ីនមេចេញឬ?</string>
+    <string name="system_local_server_remove_message">វានឹងលុប Debian, OpenCode និងថតគម្រោងទាំងអស់នៅក្នុងនោះចេញពីទូរសព្ទនេះ។</string>
+    <string name="system_local_server_notification_title">ម៉ាស៊ីនមេ OpenCode</string>
+    <string name="system_local_server_notification_installing">កំពុងដំឡើងលើទូរសព្ទនេះ…</string>
+    <string name="system_local_server_notification_starting">កំពុងចាប់ផ្ដើម…</string>
+    <string name="system_local_server_notification_running">កំពុងដំណើរការនៅ %1$s</string>
+    <string name="system_local_server_notification_stop">ឈប់</string>
+    <string name="system_local_server_china_mirrors">ប្រើកញ្ចក់នៅប្រទេសចិន</string>
+    <string name="system_local_server_china_mirrors_note">ទាញយក Debian, OpenCode និងកញ្ចប់ពីម៉ាស៊ីនកញ្ចក់នៅចិនដីគោក។ ការទាញយកនីមួយៗនៅតែត្រូវបានពិនិត្យ។</string>
+    <string name="system_local_server_storage_note">អនុញ្ញាតឱ្យម៉ាស៊ីនមេបើកថតក្នុងទំហំផ្ទុករបស់ទូរសព្ទនេះ ដូចជា Download ឬគម្រោងផ្ទាល់ខ្លួនរបស់អ្នក។</string>
+    <string name="system_local_server_storage_on">ទំហំផ្ទុករបស់ទូរសព្ទនេះស្ថិតនៅ /sdcard លើម៉ាស៊ីនមេ និងនៅ ~/sdcard ក្នុងថតដើមរបស់វា។</string>
+    <string name="system_local_server_allow_storage">អនុញ្ញាតឱ្យចូលប្រើទំហំផ្ទុក</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">ធ្វើបច្ចុប្បន្នភាពទៅ OpenCode %1$s</string>
+    <string name="system_local_server_background_note">Android អាចបញ្ឈប់ម៉ាស៊ីនមេនៅពេលអេក្រង់បិទ។ សូមអនុញ្ញាតឱ្យ OpenCode ដំណើរការក្នុងផ្ទៃខាងក្រោយ ដើម្បីឱ្យវាបន្តដំណើរការ។</string>
+    <string name="system_local_server_allow_background">អនុញ្ញាតក្នុងផ្ទៃខាងក្រោយ</string>
 </resources>

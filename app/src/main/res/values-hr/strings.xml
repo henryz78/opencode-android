@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">Nastavite gdje ste stali ili uparite drugo računalo.</string>
     <string name="app_connection_enter_manually">Ručno unesi poslužitelj</string>
     <string name="app_connection_scan_pairing_code">Skeniraj kod za uparivanje</string>
+    <string name="app_connection_run_on_this_phone">Pokreni na ovom telefonu</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">Na računalu otvorite OpenCode i idite na Postavke → Uparivanje ili pokrenite opencode pair --remote u terminalu. Zatim skenirajte kod ovim uređajem %1$s.</string>

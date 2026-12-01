@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">Nadaljujte, kjer ste ostali, ali seznanite drug računalnik.</string>
     <string name="app_connection_enter_manually">Ročno vnesi strežnik</string>
     <string name="app_connection_scan_pairing_code">Skeniraj kodo za seznanjanje</string>
+    <string name="app_connection_run_on_this_phone">Zaženi v tem telefonu</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">V računalniku odprite OpenCode in pojdite v Nastavitve → Seznanjanje ali v terminalu zaženite opencode pair --remote. Nato skenirajte kodo s to napravo: %1$s.</string>

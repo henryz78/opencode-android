@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">ສືບຕໍ່ຈາກບ່ອນທີ່ຄ້າງໄວ້ ຫຼື ຈັບຄູ່ກັບຄອມພິວເຕີອີກເຄື່ອງ.</string>
     <string name="app_connection_enter_manually">ປ້ອນເຊີບເວີເອງ</string>
     <string name="app_connection_scan_pairing_code">ສະແກນລະຫັດຈັບຄູ່</string>
+    <string name="app_connection_run_on_this_phone">ແລ່ນໃນໂທລະສັບນີ້</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">ໃນຄອມພິວເຕີ, ເປີດ OpenCode ແລ້ວໄປທີ່ ການຕັ້ງຄ່າ → ການຈັບຄູ່ ຫຼື ແລ່ນ opencode pair --remote ໃນສະຖານີ. ຈາກນັ້ນສະແກນລະຫັດດ້ວຍ %1$s ນີ້.</string>

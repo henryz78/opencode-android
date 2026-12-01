@@ -199,6 +199,7 @@
     <string name="settings_servers_edit_menu">सम्पादन गर्नुहोस्…</string>
     <string name="settings_servers_remove_menu">हटाउनुहोस्…</string>
     <string name="settings_servers_add_server">सर्भर थप्नुहोस्</string>
+    <string name="settings_servers_run_on_this_phone">यो फोनमा चलाउनुहोस्</string>
     <string name="settings_servers_scan_pairing_code">जोड्ने कोड स्क्यान गर्नुहोस्</string>
     <string name="settings_servers_enter_address">ठेगाना लेख्नुहोस्</string>
 
