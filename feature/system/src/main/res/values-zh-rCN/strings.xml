@@ -221,4 +221,6 @@
     <string name="system_local_server_notification_starting">正在启动…</string>
     <string name="system_local_server_notification_running">运行于 %1$s</string>
     <string name="system_local_server_notification_stop">停止</string>
+    <string name="system_local_server_background_note">锁屏后 Android 可能会停止服务器。允许 OpenCode 在后台运行可以让它保持运行。</string>
+    <string name="system_local_server_allow_background">允许后台运行</string>
 </resources>

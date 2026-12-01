@@ -41,6 +41,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 
 /** Run on This Phone, as a sheet over the connection screen. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -49,6 +50,11 @@ fun LocalServerSheet(store: StoreOf<LocalServerFeature.State, LocalServerFeature
     val status by store.observe { it.status }
     val log by store.observe { it.log }
     val confirmingRemoval by store.observe { it.isConfirmingRemoval }
+    val backgroundRestricted by store.observe { it.isBackgroundRestricted }
+    LifecycleResumeEffect(Unit) {
+        store.send(LocalServerFeature.Action.Resumed)
+        onPauseOrDispose {}
+    }
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
@@ -67,6 +73,18 @@ fun LocalServerSheet(store: StoreOf<LocalServerFeature.State, LocalServerFeature
             Text(stringResource(R.string.system_local_server_explanation), style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.secondaryText)
             StatusSection(status)
             Actions(status, store::send)
+            if (backgroundRestricted && status != LocalServerStatus.Unsupported) {
+                Text(
+                    stringResource(R.string.system_local_server_background_note),
+                    style = OpenCodeTextStyles.footnote,
+                    color = OpenCodeTheme.colors.secondaryText,
+                )
+                OpenCodeSecondaryButton(
+                    text = stringResource(R.string.system_local_server_allow_background),
+                    onClick = { store.send(LocalServerFeature.Action.AllowBackgroundTapped) },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
             if (status != LocalServerStatus.Unsupported) {
                 OpenCodeSecondaryButton(
                     text = stringResource(if (log == null) R.string.system_local_server_show_log else R.string.system_local_server_hide_log),

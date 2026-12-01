@@ -10,7 +10,9 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.net.wifi.WifiManager
 import android.os.IBinder
+import android.os.PowerManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -26,6 +28,8 @@ import kotlinx.coroutines.launch
 class LocalServerService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var observing = false
+    private var wakeLock: PowerManager.WakeLock? = null
+    private var wifiLock: WifiManager.WifiLock? = null
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -38,8 +42,10 @@ class LocalServerService : Service() {
             scope.launch {
                 runtime.status.collectLatest { status ->
                     if (status.isBusy) {
+                        holdLocks()
                         getSystemService(android.app.NotificationManager::class.java)?.notify(NOTIFICATION_ID, notification(status))
                     } else {
+                        releaseLocks()
                         stopForeground(STOP_FOREGROUND_REMOVE)
                         stopSelf()
                     }
@@ -50,8 +56,30 @@ class LocalServerService : Service() {
     }
 
     override fun onDestroy() {
+        releaseLocks()
         scope.cancel()
         super.onDestroy()
+    }
+
+    /** Keeps the CPU, and Wi-Fi for the model's requests, awake with the screen off while the server works. */
+    private fun holdLocks() {
+        if (wakeLock?.isHeld != true) {
+            wakeLock = getSystemService(PowerManager::class.java)
+                ?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "OpenCode:LocalServer")
+                ?.apply { setReferenceCounted(false); acquire() }
+        }
+        if (wifiLock?.isHeld != true) {
+            wifiLock = getSystemService(WifiManager::class.java)
+                ?.createWifiLock(WifiManager.WIFI_MODE_FULL_LOW_LATENCY, "OpenCode:LocalServer")
+                ?.apply { setReferenceCounted(false); acquire() }
+        }
+    }
+
+    private fun releaseLocks() {
+        wakeLock?.takeIf { it.isHeld }?.release()
+        wakeLock = null
+        wifiLock?.takeIf { it.isHeld }?.release()
+        wifiLock = null
     }
 
     private fun notification(status: LocalServerStatus): Notification {

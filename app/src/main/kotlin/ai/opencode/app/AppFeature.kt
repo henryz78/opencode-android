@@ -529,6 +529,11 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
 
     private object LocalServerSlot
 
+    private fun presentLocalServer(state: State): Reduced<State, Action> = Reduced(
+        state.copy(localServer = LocalServerFeature.State()),
+        Effect.send(Action.LocalServer(PresentationAction.Presented(LocalServerFeature.Action.Task))),
+    )
+
     /** `.ifLet(\.home, action: \.home)` (plain optional: Home runs first on its own actions). */
     private val body: Reducer<State, Action> = ifLet(
         parent = core,
@@ -666,14 +671,20 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         Action.ShareErrorDismissed -> Reduced(state.copy(shareError = null))
         Action.ConnectButtonTapped -> connectButtonTapped(state)
         Action.AddServerTapped -> cancelConnection(beginNewServer(state))
-        Action.LocalServerTapped -> Reduced(
-            state.copy(localServer = LocalServerFeature.State()),
-            Effect.send(Action.LocalServer(PresentationAction.Presented(LocalServerFeature.Action.Task))),
-        )
+        Action.LocalServerTapped -> presentLocalServer(state)
         is Action.LocalServer -> {
             val delegate = ((action.action as? PresentationAction.Presented)?.action as? LocalServerFeature.Action.Delegate)?.action
             when (delegate) {
-                is LocalServerFeature.DelegateAction.Connect -> selectServer(delegate.server, state.copy(localServer = null))
+                is LocalServerFeature.DelegateAction.Connect -> {
+                    val next = state.copy(localServer = null)
+                    val home = next.home
+                    when {
+                        home == null -> selectServer(delegate.server, next)
+                        // Opened from Settings while already on it: nothing to switch.
+                        home.server.persistenceID == delegate.server.persistenceID -> Reduced(next)
+                        else -> switchServer(delegate.server, next)
+                    }
+                }
                 null -> Reduced(state)
             }
         }
@@ -809,6 +820,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         is HomeFeature.DelegateAction.ServerRemovalConfirmed -> Reduced(state, confirmRemoval(action.server, state))
         HomeFeature.DelegateAction.PairServerRequested -> Reduced(beginScanningPairingCode(state))
         HomeFeature.DelegateAction.AddServerRequested -> Reduced(beginNewServer(state))
+        HomeFeature.DelegateAction.LocalServerRequested -> presentLocalServer(state)
     }
 
     // MARK: Notifications and system actions

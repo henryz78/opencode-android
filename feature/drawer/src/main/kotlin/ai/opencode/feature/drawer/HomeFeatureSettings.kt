@@ -148,6 +148,7 @@ internal fun HomeFeature.reduceSettingsScreen(state: State, action: Presentation
             is SettingsDelegate.EditServer -> Reduced(state, Effect.send(Action.Delegate(DelegateAction.EditServerRequested(delegate.server))))
             SettingsDelegate.PairServer -> Reduced(state, Effect.send(Action.Delegate(DelegateAction.PairServerRequested)))
             SettingsDelegate.AddServer -> Reduced(state, Effect.send(Action.Delegate(DelegateAction.AddServerRequested)))
+            SettingsDelegate.RunOnThisPhone -> Reduced(state, Effect.send(Action.Delegate(DelegateAction.LocalServerRequested)))
             is SettingsDelegate.RemoveServer ->
                 Reduced(state, Effect.send(Action.Delegate(DelegateAction.ServerRemovalConfirmed(delegate.server))))
             SettingsDelegate.NotificationSettingsRequested -> Reduced(

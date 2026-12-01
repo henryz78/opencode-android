@@ -21,11 +21,16 @@ class LocalServerFeature : Reducer<LocalServerFeature.State, LocalServerFeature.
         /** The newest log lines, while the log is open. */
         val log: String? = null,
         val isConfirmingRemoval: Boolean = false,
+        /** Battery optimization still applies, so the server may be stopped while the screen is off. */
+        val isBackgroundRestricted: Boolean = false,
     )
 
     sealed interface Action {
         /** The sheet appeared: follow the server's status. */
         data object Task : Action
+        /** The sheet is in front again (back from Android's battery dialog, say). */
+        data object Resumed : Action
+        data object AllowBackgroundTapped : Action
         data class StatusChanged(val status: LocalServerStatus) : Action
         data object InstallTapped : Action
         data object StartTapped : Action
@@ -48,8 +53,10 @@ class LocalServerFeature : Reducer<LocalServerFeature.State, LocalServerFeature.
     override fun reduce(state: State, action: Action): Reduced<State, Action> {
         val client = dependency(LocalServerClient)
         return when (action) {
+            Action.Resumed -> Reduced(state.copy(isBackgroundRestricted = client.isBackgroundRestricted()))
+            Action.AllowBackgroundTapped -> Reduced(state, command(Haptic.tap) { client.requestBackgroundExemption() })
             Action.Task -> Reduced(
-                state,
+                state.copy(isBackgroundRestricted = client.isBackgroundRestricted()),
                 Effect.run<Action> { send -> client.status().collect { send(Action.StatusChanged(it)) } }
                     .cancellable(CancelID.Status, cancelInFlight = true),
             )

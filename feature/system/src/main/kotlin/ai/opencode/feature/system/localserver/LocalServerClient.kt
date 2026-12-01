@@ -4,6 +4,11 @@ import ai.opencode.core.dependencies.AppContext
 import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.server.OpenCodeServer
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
+import android.os.PowerManager
+import android.provider.Settings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
@@ -33,6 +38,10 @@ class LocalServerClient(
      * along), starts it and waits until it answers or fails. Does nothing for any other server.
      */
     val ensureRunning: suspend (server: OpenCodeServer) -> Unit = {},
+    /** Battery optimization still applies to the app, so Doze and the maker's power saving may stop the server. */
+    val isBackgroundRestricted: () -> Boolean = { false },
+    /** Asks Android to let the app run unrestricted in the background. */
+    val requestBackgroundExemption: () -> Unit = {},
 ) {
     companion object Key : DependencyKey<LocalServerClient> {
         internal val runtime: LocalServerRuntime by lazy { LocalServerRuntime(dependency(AppContext)) }
@@ -51,6 +60,19 @@ class LocalServerClient(
                 stop = runtime::stop,
                 uninstall = runtime::uninstall,
                 log = { withContext(Dispatchers.IO) { runtime.logTail() } },
+                isBackgroundRestricted = {
+                    val power = context.getSystemService(PowerManager::class.java)
+                    power != null && !power.isIgnoringBatteryOptimizations(context.packageName)
+                },
+                requestBackgroundExemption = {
+                    val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:${context.packageName}"))
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    try {
+                        context.startActivity(intent)
+                    } catch (_: ActivityNotFoundException) {
+                        context.startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    }
+                },
                 ensureRunning = { server ->
                     if (withContext(Dispatchers.IO) { runtime.owns(server) }) {
                         runtime.ensureRunning(onStart = { LocalServerService.keepAlive(context) })

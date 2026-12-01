@@ -234,4 +234,6 @@
     <string name="system_local_server_notification_starting">Starting…</string>
     <string name="system_local_server_notification_running">Running at %1$s</string>
     <string name="system_local_server_notification_stop">Stop</string>
+    <string name="system_local_server_background_note">Android may stop the server while the screen is off. Let OpenCode run in the background to keep it going.</string>
+    <string name="system_local_server_allow_background">Allow in Background</string>
 </resources>

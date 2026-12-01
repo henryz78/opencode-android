@@ -67,7 +67,8 @@ No iOS counterpart: iOS can't run another program, and Android can only without 
 - `localserver/LocalServerArtifacts.kt`: what it downloads, pinned by digest: Debian 13 slim arm64 (Debian's docker-debian-artifacts at a fixed commit, SHA-256) and `@opencode/cli-linux-arm64` (OpenCode 2, npm, SHA-512, npmmirror as a second source); the apt packages.
 - `localserver/LocalServerRuntime.kt`: download (resumed, verified), unpack (`TarExtractor`), `/etc/resolv.conf` from the active network's DNS, `apt-get install` inside PRoot, then `opencode serve --hostname 127.0.0.1 --port 4096…` with a random password (Basic `opencode:<password>`, as `opencode serve` reads `OPENCODE_PASSWORD`), ready once `/api/info` answers. Removal deletes the tree without following symlinks.
 - `localserver/ProotCommand.kt`: the PRoot command line (`-0 --link2symlink --kill-on-exit`, /dev, /proc, /sys bound, fake /proc files Android hides) and environment (`PROOT_LOADER`, `PROOT_TMP_DIR`).
-- `localserver/LocalServerService.kt`: `specialUse` foreground service while it installs or runs, with Stop.
+- `localserver/LocalServerService.kt`: `specialUse` foreground service while it installs or runs, with Stop; holds a partial wake lock and a low-latency Wi-Fi lock meanwhile. The sheet offers Allow in Background (`ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`) while battery optimization still applies, since Doze ignores the wake lock otherwise.
+- Also opened from Settings › Servers › Run on This Phone (`SettingsDelegate.RunOnThisPhone` → `HomeFeature.DelegateAction.LocalServerRequested`). The server ends with the app's process: `LocalServerClient.ensureRunning` starts it again before `AppFeature` connects to it, at launch with a restored Home, and on returning to the foreground.
 - Tests: `localserver/LocalServerTests.kt` (5; `unpacksTheDebianRootfs` runs only with `LOCAL_SERVER_ROOTFS` set to the downloaded archive).
 
 ## Moved to other areas, and what they wire
