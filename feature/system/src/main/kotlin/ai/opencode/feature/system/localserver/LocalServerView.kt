@@ -54,6 +54,7 @@ fun LocalServerSheet(store: StoreOf<LocalServerFeature.State, LocalServerFeature
     val connected by store.observe { it.isConnected }
     val installedVersion by store.observe { it.installedVersion }
     val update by store.observe { it.update }
+    val storage by store.observe { it.hasStorageAccess }
     LifecycleResumeEffect(Unit) {
         store.send(LocalServerFeature.Action.Resumed)
         onPauseOrDispose {}
@@ -86,6 +87,20 @@ fun LocalServerSheet(store: StoreOf<LocalServerFeature.State, LocalServerFeature
                     onClick = { store.send(LocalServerFeature.Action.UpdateTapped) },
                     modifier = Modifier.fillMaxWidth(),
                 )
+            }
+            if (status != LocalServerStatus.Unsupported) {
+                Text(
+                    stringResource(if (storage) R.string.system_local_server_storage_on else R.string.system_local_server_storage_note),
+                    style = OpenCodeTextStyles.footnote,
+                    color = OpenCodeTheme.colors.secondaryText,
+                )
+                if (!storage) {
+                    OpenCodeSecondaryButton(
+                        text = stringResource(R.string.system_local_server_allow_storage),
+                        onClick = { store.send(LocalServerFeature.Action.AllowStorageTapped) },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
             }
             if (backgroundRestricted && status != LocalServerStatus.Unsupported) {
                 Text(

@@ -234,6 +234,9 @@
     <string name="system_local_server_notification_starting">Starting…</string>
     <string name="system_local_server_notification_running">Running at %1$s</string>
     <string name="system_local_server_notification_stop">Stop</string>
+    <string name="system_local_server_storage_note">Let the server open folders in this phone’s storage, like Download or your own projects.</string>
+    <string name="system_local_server_storage_on">This phone’s storage is at /sdcard on the server, and ~/sdcard in its home folder.</string>
+    <string name="system_local_server_allow_storage">Allow Access to Storage</string>
     <string name="system_local_server_version">OpenCode %1$s</string>
     <string name="system_local_server_update">Update to OpenCode %1$s</string>
     <string name="system_local_server_background_note">Android may stop the server while the screen is off. Let OpenCode run in the background to keep it going.</string>

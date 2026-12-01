@@ -5,6 +5,7 @@ import ai.opencode.server.OpenCodeServer
 import android.content.Context
 import android.net.ConnectivityManager
 import android.os.Build
+import android.os.Environment
 import android.os.StatFs
 import android.system.ErrnoException
 import android.system.Os
@@ -123,6 +124,20 @@ internal class LocalServerRuntime(private val context: Context) {
                 _status.value = initialStatus()
                 AppLog.app.notice("Local server removed")
             }
+        }
+    }
+
+    /** The app may read and write all of the phone's shared storage ("All files access"). */
+    val hasStorageAccess: Boolean get() = Environment.isExternalStorageManager()
+
+    @Volatile private var startedWithStorage = false
+
+    /** Restarts a running server that was started before storage access was granted, so /sdcard appears. */
+    fun restartForStorage() {
+        if (!hasStorageAccess || startedWithStorage || _status.value !is LocalServerStatus.Running) return
+        launch(LocalServerStatus.Starting, whileRunning = true) {
+            stopProcess()
+            startNow()
         }
     }
 
@@ -419,6 +434,10 @@ internal class LocalServerRuntime(private val context: Context) {
         File(etc, "resolv.conf").apply { delete(); writeText(dnsServers().joinToString("") { "nameserver $it\n" }) }
         File(etc, "hosts").writeText("127.0.0.1 localhost\n::1 localhost ip6-localhost ip6-loopback\n")
         File(paths.rootfs, "root/projects").mkdirs()
+        val storageLink = File(paths.rootfs, "root/sdcard").toPath()
+        if (!Files.exists(storageLink, java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
+            try { Files.createSymbolicLink(storageLink, Paths.get(ProotCommand.GUEST_STORAGE)) } catch (_: IOException) {}
+        }
         File(paths.rootfs, "tmp").apply { mkdirs(); setWritable(true, false) }
         paths.prootTmp.mkdirs()
         paths.shm.mkdirs()
@@ -583,7 +602,9 @@ internal class LocalServerRuntime(private val context: Context) {
 
     private fun spawn(guest: List<String>, log: File, environment: Map<String, String> = emptyMap()): Process {
         paths.prootTmp.mkdirs()
-        val builder = ProcessBuilder(ProotCommand.arguments(paths, guest, unreadableProc()))
+        val storage = if (hasStorageAccess) Environment.getExternalStorageDirectory().path else null
+        startedWithStorage = storage != null
+        val builder = ProcessBuilder(ProotCommand.arguments(paths, guest, unreadableProc(), storage))
             .directory(paths.base)
             .redirectErrorStream(true)
             .redirectOutput(ProcessBuilder.Redirect.appendTo(log))

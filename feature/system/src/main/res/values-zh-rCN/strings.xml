@@ -221,6 +221,9 @@
     <string name="system_local_server_notification_starting">正在启动…</string>
     <string name="system_local_server_notification_running">运行于 %1$s</string>
     <string name="system_local_server_notification_stop">停止</string>
+    <string name="system_local_server_storage_note">允许服务器打开手机存储里的文件夹，比如“下载”或你自己的项目。</string>
+    <string name="system_local_server_storage_on">在服务器上，手机存储位于 /sdcard，主目录里的 ~/sdcard 也指向它。</string>
+    <string name="system_local_server_allow_storage">允许访问存储</string>
     <string name="system_local_server_version">OpenCode %1$s</string>
     <string name="system_local_server_update">更新到 OpenCode %1$s</string>
     <string name="system_local_server_background_note">锁屏后 Android 可能会停止服务器。允许 OpenCode 在后台运行可以让它保持运行。</string>

@@ -25,6 +25,8 @@ class LocalServerFeature : Reducer<LocalServerFeature.State, LocalServerFeature.
         val isBackgroundRestricted: Boolean = false,
         /** The server the app is on now (opened from Settings), so Connect isn't offered for it. */
         val connectedServerID: String? = null,
+        /** The server sees the phone's storage at /sdcard. */
+        val hasStorageAccess: Boolean = false,
         val installedVersion: String? = null,
         /** A newer OpenCode 2 on npm, checked when the sheet opens. */
         val update: OpenCodeRelease? = null,
@@ -39,6 +41,7 @@ class LocalServerFeature : Reducer<LocalServerFeature.State, LocalServerFeature.
         /** The sheet is in front again (back from Android's battery dialog, say). */
         data object Resumed : Action
         data object AllowBackgroundTapped : Action
+        data object AllowStorageTapped : Action
         data class VersionLoaded(val installed: String?, val update: OpenCodeRelease?) : Action
         data object UpdateTapped : Action
         data class StatusChanged(val status: LocalServerStatus) : Action
@@ -63,10 +66,16 @@ class LocalServerFeature : Reducer<LocalServerFeature.State, LocalServerFeature.
     override fun reduce(state: State, action: Action): Reduced<State, Action> {
         val client = dependency(LocalServerClient)
         return when (action) {
-            Action.Resumed -> Reduced(state.copy(isBackgroundRestricted = client.isBackgroundRestricted()))
+            Action.Resumed -> {
+                val storage = client.hasStorageAccess()
+                val next = state.copy(isBackgroundRestricted = client.isBackgroundRestricted(), hasStorageAccess = storage)
+                // Just granted: a running server picks it up by starting again.
+                Reduced(next, if (storage && !state.hasStorageAccess) Effect.run { client.restartForStorage() } else Effect.none())
+            }
+            Action.AllowStorageTapped -> Reduced(state, command(Haptic.tap) { client.requestStorageAccess() })
             Action.AllowBackgroundTapped -> Reduced(state, command(Haptic.tap) { client.requestBackgroundExemption() })
             Action.Task -> Reduced(
-                state.copy(isBackgroundRestricted = client.isBackgroundRestricted()),
+                state.copy(isBackgroundRestricted = client.isBackgroundRestricted(), hasStorageAccess = client.hasStorageAccess()),
                 Effect.merge(
                     Effect.run<Action> { send -> client.status().collect { send(Action.StatusChanged(it)) } }
                         .cancellable(CancelID.Status, cancelInFlight = true),

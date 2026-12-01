@@ -101,6 +101,18 @@ class LocalServerTests {
     }
 
     @Test
+    fun sharedStorageIsBoundOnlyWhenAllowed() {
+        val paths = LocalServerPaths(File("/data/app-files/local-server"), File("/data/app/lib/arm64"))
+
+        val without = ProotCommand.arguments(paths, listOf("/bin/true"))
+        val with = ProotCommand.arguments(paths, listOf("/bin/true"), sharedStorage = "/storage/emulated/0")
+
+        assertFalse(without.any { it.startsWith("/storage") })
+        assertTrue("/storage/emulated/0:/sdcard" in with)
+        assertTrue("/storage" in with)
+    }
+
+    @Test
     fun versionsCompareNumericallyAndIntegrityDecodesToHex() {
         assertTrue(LocalServerArtifacts.compareVersions("2.10.0", "2.9.9") > 0)
         assertTrue(LocalServerArtifacts.compareVersions("2.4.3", "2.4.3") == 0)

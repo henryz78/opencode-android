@@ -34,7 +34,16 @@ object ProotCommand {
     /** /proc files bound to [LocalServerPaths.fakeProc] stand-ins when the real one can't be read. */
     val fakeProcFiles = listOf("loadavg", "stat", "uptime", "version", "vmstat")
 
-    fun arguments(paths: LocalServerPaths, guest: List<String>, unreadableProc: Collection<String> = emptyList()): List<String> = buildList {
+    /** Where the phone's shared storage appears inside Debian (and `~/sdcard` links to it). */
+    const val GUEST_STORAGE = "/sdcard"
+
+    fun arguments(
+        paths: LocalServerPaths,
+        guest: List<String>,
+        unreadableProc: Collection<String> = emptyList(),
+        /** The phone's shared storage (`/storage/emulated/0`) when the app may use all of it. */
+        sharedStorage: String? = null,
+    ): List<String> = buildList {
         add(paths.proot.path)
         add("--kill-on-exit")
         add("--link2symlink")
@@ -47,6 +56,10 @@ object ProotCommand {
         add("-b"); add("/sys")
         add("-b"); add("/proc/self/fd:/dev/fd")
         add("-b"); add("${paths.shm.path}:/dev/shm")
+        if (sharedStorage != null) {
+            add("-b"); add("/storage")
+            add("-b"); add("$sharedStorage:$GUEST_STORAGE")
+        }
         for (name in fakeProcFiles) {
             if (name in unreadableProc) { add("-b"); add("${File(paths.fakeProc, name).path}:/proc/$name") }
         }

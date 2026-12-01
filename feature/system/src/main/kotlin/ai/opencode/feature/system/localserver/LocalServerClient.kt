@@ -44,6 +44,12 @@ class LocalServerClient(
     val isBackgroundRestricted: () -> Boolean = { false },
     /** Asks Android to let the app run unrestricted in the background. */
     val requestBackgroundExemption: () -> Unit = {},
+    /** The app may use all of the phone's shared storage, which the server then sees at /sdcard. */
+    val hasStorageAccess: () -> Boolean = { false },
+    /** Opens Android's All files access page for the app. */
+    val requestStorageAccess: () -> Unit = {},
+    /** Restarts a running server that started before storage access was granted. */
+    val restartForStorage: () -> Unit = {},
     /** The installed opencode's version, or null. */
     val installedVersion: suspend () -> String? = { null },
     /** A newer OpenCode 2 on npm, or null (none, or offline). */
@@ -81,6 +87,17 @@ class LocalServerClient(
                         context.startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                     }
                 },
+                hasStorageAccess = { runtime.hasStorageAccess },
+                requestStorageAccess = {
+                    val intent = Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:${context.packageName}"))
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    try {
+                        context.startActivity(intent)
+                    } catch (_: ActivityNotFoundException) {
+                        context.startActivity(Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    }
+                },
+                restartForStorage = runtime::restartForStorage,
                 installedVersion = { withContext(Dispatchers.IO) { runtime.installedVersion() } },
                 availableUpdate = { runtime.availableUpdate() },
                 update = { release ->
