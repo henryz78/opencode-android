@@ -530,7 +530,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
     private object LocalServerSlot
 
     private fun presentLocalServer(state: State): Reduced<State, Action> = Reduced(
-        state.copy(localServer = LocalServerFeature.State()),
+        state.copy(localServer = LocalServerFeature.State(connectedServerID = state.home?.server?.persistenceID)),
         Effect.send(Action.LocalServer(PresentationAction.Presented(LocalServerFeature.Action.Task))),
     )
 

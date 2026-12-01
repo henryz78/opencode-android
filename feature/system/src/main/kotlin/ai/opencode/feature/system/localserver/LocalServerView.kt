@@ -51,6 +51,7 @@ fun LocalServerSheet(store: StoreOf<LocalServerFeature.State, LocalServerFeature
     val log by store.observe { it.log }
     val confirmingRemoval by store.observe { it.isConfirmingRemoval }
     val backgroundRestricted by store.observe { it.isBackgroundRestricted }
+    val connected by store.observe { it.isConnected }
     LifecycleResumeEffect(Unit) {
         store.send(LocalServerFeature.Action.Resumed)
         onPauseOrDispose {}
@@ -72,7 +73,7 @@ fun LocalServerSheet(store: StoreOf<LocalServerFeature.State, LocalServerFeature
             )
             Text(stringResource(R.string.system_local_server_explanation), style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.secondaryText)
             StatusSection(status)
-            Actions(status, store::send)
+            Actions(status, connected, store::send)
             if (backgroundRestricted && status != LocalServerStatus.Unsupported) {
                 Text(
                     stringResource(R.string.system_local_server_background_note),
@@ -167,7 +168,7 @@ private fun statusDetail(status: LocalServerStatus): String? = when (status) {
 }
 
 @Composable
-private fun Actions(status: LocalServerStatus, send: (LocalServerFeature.Action) -> Unit) {
+private fun Actions(status: LocalServerStatus, connected: Boolean, send: (LocalServerFeature.Action) -> Unit) {
     val full = Modifier.fillMaxWidth()
     when (status) {
         LocalServerStatus.Unsupported -> {}
@@ -178,7 +179,7 @@ private fun Actions(status: LocalServerStatus, send: (LocalServerFeature.Action)
         LocalServerStatus.Stopped ->
             OpenCodePrimaryButton(stringResource(R.string.system_local_server_start), { send(LocalServerFeature.Action.StartTapped) }, full)
         is LocalServerStatus.Running -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            OpenCodePrimaryButton(stringResource(R.string.system_local_server_connect), { send(LocalServerFeature.Action.ConnectTapped) }, full)
+            if (!connected) OpenCodePrimaryButton(stringResource(R.string.system_local_server_connect), { send(LocalServerFeature.Action.ConnectTapped) }, full)
             OpenCodeSecondaryButton(stringResource(R.string.system_local_server_stop), { send(LocalServerFeature.Action.StopTapped) }, full)
         }
         is LocalServerStatus.Failed ->

@@ -23,7 +23,12 @@ class LocalServerFeature : Reducer<LocalServerFeature.State, LocalServerFeature.
         val isConfirmingRemoval: Boolean = false,
         /** Battery optimization still applies, so the server may be stopped while the screen is off. */
         val isBackgroundRestricted: Boolean = false,
-    )
+        /** The server the app is on now (opened from Settings), so Connect isn't offered for it. */
+        val connectedServerID: String? = null,
+    ) {
+        val isConnected: Boolean
+            get() = (status as? LocalServerStatus.Running)?.server?.persistenceID?.let { it == connectedServerID } == true
+    }
 
     sealed interface Action {
         /** The sheet appeared: follow the server's status. */

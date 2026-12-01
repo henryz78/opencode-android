@@ -6,6 +6,9 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.os.Build
 import android.os.StatFs
+import android.system.ErrnoException
+import android.system.Os
+import android.system.OsConstants
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
@@ -36,6 +39,7 @@ import java.net.URL
 import java.nio.file.FileVisitResult
 import java.nio.file.Files
 import java.nio.file.Path
+import java.nio.file.Paths
 import java.nio.file.SimpleFileVisitor
 import java.nio.file.attribute.BasicFileAttributes
 import java.security.MessageDigest
@@ -78,15 +82,22 @@ internal class LocalServerRuntime(private val context: Context) {
     fun install() = launch(LocalServerStatus.Installing(LocalServerInstallStep.downloadingSystem, null)) { installNow() }
 
     fun start() {
+        stoppedByUser.delete()
         val first = if (isInstalled()) LocalServerStatus.Starting else LocalServerStatus.Installing(LocalServerInstallStep.downloadingSystem, null)
         launch(first) { if (!isInstalled()) installNow(); if (isInstalled()) startNow() }
     }
 
+    /** Stops the server (or an install) and keeps it stopped until [start]: no automatic restart. */
     fun stop() {
+        if (paths.base.isDirectory) try { stoppedByUser.createNewFile() } catch (_: IOException) {}
         job?.cancel()
-        // A running apt or opencode holds the lock in waitFor; ending it lets that return.
-        process?.destroy()
-        scope.launch {
+        // Taken first, so watch() sees a stop, not an exit.
+        val running = process
+        process = null
+        scope.launch(Dispatchers.IO) {
+            // A running apt or opencode holds the lock in waitFor; ending them lets that return.
+            running?.destroy()
+            killLocalProcesses()
             mutex.withLock {
                 stopProcess()
                 if (!_status.value.isBusy) return@withLock
@@ -97,8 +108,11 @@ internal class LocalServerRuntime(private val context: Context) {
 
     fun uninstall() {
         job?.cancel()
-        process?.destroy()
-        scope.launch {
+        val running = process
+        process = null
+        scope.launch(Dispatchers.IO) {
+            running?.destroy()
+            killLocalProcesses()
             mutex.withLock {
                 stopProcess()
                 deleteTree(paths.base.toPath())
@@ -124,7 +138,7 @@ internal class LocalServerRuntime(private val context: Context) {
     suspend fun ensureRunning(onStart: () -> Unit, timeoutSeconds: Long = START_TIMEOUT_SECONDS + 10) {
         val current = _status.value
         val stopped = current == LocalServerStatus.Stopped || (current is LocalServerStatus.Failed && current.installed)
-        if (stopped) {
+        if (stopped && !stoppedByUser.exists()) {
             start()
             onStart()
         }
@@ -339,6 +353,9 @@ internal class LocalServerRuntime(private val context: Context) {
     private suspend fun startNow() {
         if (process?.isAlive == true) return
         _status.value = LocalServerStatus.Starting
+        // One left from before (its PRoot killed, the app restarted) would hold the port and
+        // answer the readiness check in the new one's place.
+        withContext(Dispatchers.IO) { killLocalProcesses() }
         configureRootfs()
         val password = password()
         val port = freePort()
@@ -382,12 +399,49 @@ internal class LocalServerRuntime(private val context: Context) {
     }
 
     private fun stopProcess() {
-        val running = process ?: return
+        val running = process
         process = null
-        running.destroy()
-        if (!running.waitFor(5, TimeUnit.SECONDS)) running.destroyForcibly()
+        if (running != null) {
+            running.destroy()
+            if (!running.waitFor(5, TimeUnit.SECONDS)) running.destroyForcibly()
+        }
+        killLocalProcesses()
         if (_status.value is LocalServerStatus.Running || _status.value == LocalServerStatus.Starting) _status.value = LocalServerStatus.Stopped
-        AppLog.app.notice("Local server stopped")
+        if (running != null) AppLog.app.notice("Local server stopped")
+    }
+
+    /**
+     * Ends every process of the local server, PRoot and everything it runs: a guest's executable is
+     * PRoot's loader. Killing PRoot alone leaves its tracees running, so they're found this way
+     * rather than through the Process handle, which also outlives none of them across app restarts.
+     */
+    private fun killLocalProcesses() {
+        val first = localPids()
+        if (first.isEmpty()) return
+        for (pid in first) signal(pid, OsConstants.SIGTERM)
+        repeat(30) {
+            if (localPids().isEmpty()) return
+            Thread.sleep(100)
+        }
+        val left = localPids()
+        for (pid in left) signal(pid, OsConstants.SIGKILL)
+        AppLog.app.notice("Local server processes ended (${first.size}, ${left.size} forced)")
+    }
+
+    private fun localPids(): List<Int> {
+        val self = android.os.Process.myPid()
+        val names = setOf(paths.proot.name, paths.loader.name)
+        return File("/proc").list().orEmpty().mapNotNull { it.toIntOrNull() }.filter { pid ->
+            pid != self && try {
+                Files.readSymbolicLink(Paths.get("/proc/$pid/exe")).fileName?.toString() in names
+            } catch (_: Exception) {
+                false
+            }
+        }
+    }
+
+    private fun signal(pid: Int, signal: Int) {
+        try { Os.kill(pid, signal) } catch (_: ErrnoException) {}
     }
 
     private fun answers(port: Int, server: OpenCodeServer): Boolean = try {
@@ -403,15 +457,18 @@ internal class LocalServerRuntime(private val context: Context) {
     private fun freePort(): Int {
         for (port in PREFERRED_PORT until PREFERRED_PORT + 10) {
             try {
-                ServerSocket().use { it.reuseAddress = true; it.bind(InetSocketAddress(InetAddress.getLoopbackAddress(), port)) }
+                ServerSocket().use { it.reuseAddress = true; it.bind(InetSocketAddress(LOOPBACK, port)) }
                 return port
             } catch (_: IOException) {
             }
         }
-        return ServerSocket(0, 0, InetAddress.getLoopbackAddress()).use { it.localPort }
+        return ServerSocket(0, 0, LOOPBACK).use { it.localPort }
     }
 
     private val passwordFile: File get() = File(paths.base, "password")
+
+    /** The user stopped the server: nothing starts it again until they do. */
+    private val stoppedByUser: File get() = File(paths.base, "stopped")
 
     /** The server's password, made once and kept with its files. */
     private fun password(): String {
@@ -490,6 +547,8 @@ internal class LocalServerRuntime(private val context: Context) {
     companion object {
         const val USERNAME = "opencode"
         private const val PREFERRED_PORT = 4096
+        /** opencode listens on 127.0.0.1; Android's getLoopbackAddress() is ::1, a different socket. */
+        private val LOOPBACK: InetAddress = InetAddress.getByAddress(byteArrayOf(127, 0, 0, 1))
         /** Both downloads, Debian unpacked, opencode (270 MB unpacked) and the apt packages, with room to spare. */
         private const val REQUIRED_FREE_BYTES = 1_000L shl 20
         private const val START_TIMEOUT_SECONDS = 180L
