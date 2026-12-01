@@ -14,6 +14,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -21,6 +22,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
 import java.io.FilterInputStream
 import java.io.IOException
@@ -103,6 +105,32 @@ internal class LocalServerRuntime(private val context: Context) {
                 _status.value = initialStatus()
                 AppLog.app.notice("Local server removed")
             }
+        }
+    }
+
+    /** Whether [server] is this phone's own: the loopback address and the password it was started with. */
+    fun owns(server: OpenCodeServer): Boolean {
+        if (!isSupported || server.username != USERNAME) return false
+        val host = server.url.removePrefix("http://").substringBefore(':')
+        if (host != "127.0.0.1") return false
+        val stored = try { passwordFile.takeIf { it.isFile }?.readText()?.trim() } catch (_: IOException) { null }
+        return stored != null && stored == server.password
+    }
+
+    /**
+     * Starts the server when it's installed and stopped (the process it ran in ended, say), then
+     * waits until it answers or fails. Returns at once while an install is still going.
+     */
+    suspend fun ensureRunning(onStart: () -> Unit, timeoutSeconds: Long = START_TIMEOUT_SECONDS + 10) {
+        val current = _status.value
+        val stopped = current == LocalServerStatus.Stopped || (current is LocalServerStatus.Failed && current.installed)
+        if (stopped) {
+            start()
+            onStart()
+        }
+        if (_status.value != LocalServerStatus.Starting) return
+        withTimeoutOrNull(TimeUnit.SECONDS.toMillis(timeoutSeconds)) {
+            _status.first { it != LocalServerStatus.Starting }
         }
     }
 
@@ -383,9 +411,11 @@ internal class LocalServerRuntime(private val context: Context) {
         return ServerSocket(0, 0, InetAddress.getLoopbackAddress()).use { it.localPort }
     }
 
+    private val passwordFile: File get() = File(paths.base, "password")
+
     /** The server's password, made once and kept with its files. */
     private fun password(): String {
-        val file = File(paths.base, "password")
+        val file = passwordFile
         if (file.isFile) file.readText().trim().takeIf { it.isNotEmpty() }?.let { return it }
         val bytes = ByteArray(24).also(SecureRandom()::nextBytes)
         val password = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes)

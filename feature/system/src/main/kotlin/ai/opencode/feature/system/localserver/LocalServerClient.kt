@@ -3,6 +3,7 @@ package ai.opencode.feature.system.localserver
 import ai.opencode.core.dependencies.AppContext
 import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
+import ai.opencode.server.OpenCodeServer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
@@ -27,6 +28,11 @@ class LocalServerClient(
     val uninstall: () -> Unit,
     /** The newest lines of the install or server log. */
     val log: suspend () -> String,
+    /**
+     * When [server] is this phone's own and it isn't running (the app's process ended and took it
+     * along), starts it and waits until it answers or fails. Does nothing for any other server.
+     */
+    val ensureRunning: suspend (server: OpenCodeServer) -> Unit = {},
 ) {
     companion object Key : DependencyKey<LocalServerClient> {
         internal val runtime: LocalServerRuntime by lazy { LocalServerRuntime(dependency(AppContext)) }
@@ -45,6 +51,11 @@ class LocalServerClient(
                 stop = runtime::stop,
                 uninstall = runtime::uninstall,
                 log = { withContext(Dispatchers.IO) { runtime.logTail() } },
+                ensureRunning = { server ->
+                    if (withContext(Dispatchers.IO) { runtime.owns(server) }) {
+                        runtime.ensureRunning(onStart = { LocalServerService.keepAlive(context) })
+                    }
+                },
             )
         }
 

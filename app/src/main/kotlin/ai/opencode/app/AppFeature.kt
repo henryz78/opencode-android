@@ -19,6 +19,7 @@ import ai.opencode.core.store.Reducer
 import ai.opencode.core.store.cancellable
 import ai.opencode.core.store.combine
 import ai.opencode.core.store.ifLet
+import ai.opencode.feature.system.localserver.LocalServerClient
 import ai.opencode.feature.system.localserver.LocalServerFeature
 import ai.opencode.core.store.onChange
 import ai.opencode.core.store.scope
@@ -610,14 +611,26 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             if (dependency(ExperimentalFeatures).isEnabled(ExperimentalFeature.soundEffects)) dependency(SoundEffectsClient).prepare()
             // Restored home owns revalidation; never replace its cached list with setup.
             val saved = state.savedServer.value
-            if (state.connection != State.Connection.Idle || state.home != null) Reduced(state)
+            if (state.connection != State.Connection.Idle || state.home != null) {
+                // A restored Home reconnects by itself once this phone's server, if it's that one, runs again.
+                val server = state.home?.server ?: saved
+                val localServer = dependency(LocalServerClient)
+                Reduced(state, if (server == null) Effect.none() else Effect.run { localServer.ensureRunning(server) })
+            }
             else if (saved != null) connect(state.load(saved))
             // With no last-used server, wait for a scan or an explicit selection.
             else Reduced(state)
         }
         is Action.ForegroundChanged -> {
             if (state.isInForeground != action.isInForeground) AppLog.app.info { if (action.isInForeground) "Foreground" else "Background" }
-            Reduced(state.copy(isInForeground = action.isInForeground))
+            val next = state.copy(isInForeground = action.isInForeground)
+            // Home reconnects on its own once this phone's server, if that's the one, is back.
+            val server = state.home?.server
+            if (!action.isInForeground || state.isInForeground || server == null) Reduced(next)
+            else {
+                val localServer = dependency(LocalServerClient)
+                Reduced(next, Effect.run { localServer.ensureRunning(server) })
+            }
         }
         is Action.ServerURLChanged -> serverEdited(state, state.copy(serverURL = action.value))
         is Action.UsernameChanged -> serverEdited(state, state.copy(username = action.value))
@@ -1139,9 +1152,12 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         if (!keepingHome) next = next.withoutHome()
         val link = dependency(ServerLinkClient)
         val localNetwork = dependency(LocalNetworkPermission)
+        val localServer = dependency(LocalServerClient)
         val health = Effect.run<Action> { send ->
             // Android 17 asks on the first local network connection.
             if (localNetwork.blocks(attempt.server)) localNetwork.request()
+            // This phone's own server ends with the app's process; start it again first.
+            localServer.ensureRunning(attempt.server)
             val result = try {
                 Result.success(link.probe(attempt.server))
             } catch (error: OpenCodeClientError) {
