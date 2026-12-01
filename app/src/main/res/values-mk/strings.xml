@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">Продолжи каде што застана или спари друг компјутер.</string>
     <string name="app_connection_enter_manually">Внеси сервер рачно</string>
     <string name="app_connection_scan_pairing_code">Скенирај код за спарување</string>
+    <string name="app_connection_run_on_this_phone">Изврши на овој телефон</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">На компјутерот, отвори OpenCode и оди во Поставки → Спарување или изврши opencode pair --remote во терминал. Потоа скенирај го кодот со овој %1$s.</string>

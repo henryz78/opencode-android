@@ -199,6 +199,7 @@
     <string name="settings_servers_edit_menu">Уреди…</string>
     <string name="settings_servers_remove_menu">Отстрани…</string>
     <string name="settings_servers_add_server">Додај сервер</string>
+    <string name="settings_servers_run_on_this_phone">Изврши на овој телефон</string>
     <string name="settings_servers_scan_pairing_code">Скенирај код за спарување</string>
     <string name="settings_servers_enter_address">Внеси адреса</string>
 

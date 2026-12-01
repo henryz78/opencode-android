@@ -199,6 +199,7 @@
     <string name="settings_servers_edit_menu">संपादित करें…</string>
     <string name="settings_servers_remove_menu">हटाएँ…</string>
     <string name="settings_servers_add_server">सर्वर जोड़ें</string>
+    <string name="settings_servers_run_on_this_phone">इस फ़ोन पर चलाएँ</string>
     <string name="settings_servers_scan_pairing_code">पेयरिंग कोड स्कैन करें</string>
     <string name="settings_servers_enter_address">पता दर्ज करें</string>
 

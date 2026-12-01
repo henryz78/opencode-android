@@ -196,6 +196,7 @@
     <string name="settings_servers_edit_menu">ཞུན་དག…</string>
     <string name="settings_servers_remove_menu">རྩ་བསྐྲད་གཏང་…</string>
     <string name="settings_servers_add_server">སར་བར་ཁ་སྐོང་འབད།</string>
+    <string name="settings_servers_run_on_this_phone">འགྲུལ་འཕྲིན་འདི་གུ་གཡོག་བཀོལ།</string>
     <string name="settings_servers_scan_pairing_code">ཆ་སྒྲིག་ཨང་རྟགས་པར་བཤུས།</string>
     <string name="settings_servers_enter_address">ཁ་བྱང་བཙུགས།</string>
 

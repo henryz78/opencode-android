@@ -224,4 +224,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">Вибрати сесію</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">Сервер на цьому телефоні</string>
+    <string name="system_local_server_title">Запустити на цьому телефоні</string>
+    <string name="system_local_server_explanation">Запускає сервер OpenCode на цьому телефоні в невеликій системі Debian, щоб ви могли програмувати без комп’ютера. Моделі й надалі працюють у хмарі з ключем вашого провайдера.</string>
+    <string name="system_local_server_size_note">Завантажує близько 160 МБ і потребує близько 1 ГБ вільного місця.</string>
+    <string name="system_local_server_status_unsupported">Цей телефон не може запустити сервер. Потрібен телефон із 64-бітним процесором ARM.</string>
+    <string name="system_local_server_status_not_installed">Не встановлено</string>
+    <string name="system_local_server_status_stopped">Зупинено</string>
+    <string name="system_local_server_status_starting">Запуск сервера…</string>
+    <string name="system_local_server_status_running">Працює на %1$s</string>
+    <string name="system_local_server_step_downloading_system">Завантаження Debian…</string>
+    <string name="system_local_server_step_unpacking_system">Розпакування Debian…</string>
+    <string name="system_local_server_step_downloading_opencode">Завантаження OpenCode…</string>
+    <string name="system_local_server_step_installing_packages">Встановлення Git та інших інструментів…</string>
+    <string name="system_local_server_error_download">Не вдалося завантажити сервер. Перевірте з’єднання та спробуйте ще раз.</string>
+    <string name="system_local_server_error_storage">Недостатньо вільного місця, щоб установити сервер.</string>
+    <string name="system_local_server_error_packages">Не вдалося встановити інструменти сервера.</string>
+    <string name="system_local_server_error_start">Не вдалося запустити сервер.</string>
+    <string name="system_local_server_error_other">Не вдалося встановити сервер.</string>
+    <string name="system_local_server_error_log_hint">У журналі видно, що пішло не так.</string>
+    <string name="system_local_server_install">Встановити</string>
+    <string name="system_local_server_start">Запустити сервер</string>
+    <string name="system_local_server_stop">Зупинити сервер</string>
+    <string name="system_local_server_connect">Підключитися</string>
+    <string name="system_local_server_try_again">Спробувати ще раз</string>
+    <string name="system_local_server_show_log">Показати журнал</string>
+    <string name="system_local_server_hide_log">Сховати журнал</string>
+    <string name="system_local_server_remove">Видалити сервер</string>
+    <string name="system_local_server_remove_title">Видалити сервер?</string>
+    <string name="system_local_server_remove_message">Це видалить із телефона Debian, OpenCode і всі папки проєктів у ньому.</string>
+    <string name="system_local_server_notification_title">Сервер OpenCode</string>
+    <string name="system_local_server_notification_installing">Встановлення на цей телефон…</string>
+    <string name="system_local_server_notification_starting">Запуск…</string>
+    <string name="system_local_server_notification_running">Працює на %1$s</string>
+    <string name="system_local_server_notification_stop">Зупинити</string>
+    <string name="system_local_server_china_mirrors">Використовувати дзеркала в Китаї</string>
+    <string name="system_local_server_china_mirrors_note">Завантажує Debian, OpenCode і пакети з дзеркал у материковому Китаї. Кожне завантаження й надалі перевіряється.</string>
+    <string name="system_local_server_storage_note">Дозвольте серверу відкривати папки в пам’яті цього телефона, наприклад Download або ваші проєкти.</string>
+    <string name="system_local_server_storage_on">Пам’ять цього телефона доступна на сервері в /sdcard, а в його домашній папці — в ~/sdcard.</string>
+    <string name="system_local_server_allow_storage">Дозволити доступ до пам’яті</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">Оновити до OpenCode %1$s</string>
+    <string name="system_local_server_background_note">Android може зупинити сервер, коли екран вимкнено. Дозвольте OpenCode працювати у фоні, щоб сервер не зупинявся.</string>
+    <string name="system_local_server_allow_background">Дозволити у фоні</string>
 </resources>

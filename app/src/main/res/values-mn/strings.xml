@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">Орхисон газраасаа үргэлжлүүлэх эсвэл өөр компьютер хослуулаарай.</string>
     <string name="app_connection_enter_manually">Серверийг гараар оруулах</string>
     <string name="app_connection_scan_pairing_code">Хослуулах кодыг сканнердах</string>
+    <string name="app_connection_run_on_this_phone">Энэ утсан дээр ажиллуулах</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">Компьютер дээрээ OpenCode нээгээд Тохиргоо → Хослуулах руу орох эсвэл терминалд opencode pair --remote ажиллуулна уу. Дараа нь энэ %1$s ашиглан кодыг сканнердаарай.</string>

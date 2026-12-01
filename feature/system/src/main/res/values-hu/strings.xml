@@ -198,4 +198,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">Válasszon munkamenetet</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">Kiszolgáló ezen a telefonon</string>
+    <string name="system_local_server_title">Futtatás ezen a telefonon</string>
+    <string name="system_local_server_explanation">Az OpenCode-kiszolgálót ezen a telefonon futtatja, egy kis Debian rendszerben, így számítógép nélkül is programozhat. A modellek továbbra is a felhőben futnak a szolgáltatója kulcsával.</string>
+    <string name="system_local_server_size_note">Körülbelül 160 MB-ot tölt le, és körülbelül 1 GB szabad tárhelyre van szüksége.</string>
+    <string name="system_local_server_status_unsupported">Ez a telefon nem tudja futtatni a kiszolgálót. Ehhez 64 bites ARM processzoros telefon kell.</string>
+    <string name="system_local_server_status_not_installed">Nincs telepítve</string>
+    <string name="system_local_server_status_stopped">Leállítva</string>
+    <string name="system_local_server_status_starting">A kiszolgáló indítása…</string>
+    <string name="system_local_server_status_running">Fut itt: %1$s</string>
+    <string name="system_local_server_step_downloading_system">A Debian letöltése…</string>
+    <string name="system_local_server_step_unpacking_system">A Debian kicsomagolása…</string>
+    <string name="system_local_server_step_downloading_opencode">Az OpenCode letöltése…</string>
+    <string name="system_local_server_step_installing_packages">A Git és más eszközök telepítése…</string>
+    <string name="system_local_server_error_download">Nem sikerült letölteni a kiszolgálót. Ellenőrizze a kapcsolatot, és próbálja újra.</string>
+    <string name="system_local_server_error_storage">Nincs elég szabad tárhely a kiszolgáló telepítéséhez.</string>
+    <string name="system_local_server_error_packages">Nem sikerült telepíteni a kiszolgáló eszközeit.</string>
+    <string name="system_local_server_error_start">Nem sikerült elindítani a kiszolgálót.</string>
+    <string name="system_local_server_error_other">Nem sikerült telepíteni a kiszolgálót.</string>
+    <string name="system_local_server_error_log_hint">A naplóból kiderül, mi ment félre.</string>
+    <string name="system_local_server_install">Telepítés</string>
+    <string name="system_local_server_start">Kiszolgáló indítása</string>
+    <string name="system_local_server_stop">Kiszolgáló leállítása</string>
+    <string name="system_local_server_connect">Csatlakozás</string>
+    <string name="system_local_server_try_again">Próbálja újra</string>
+    <string name="system_local_server_show_log">Napló megjelenítése</string>
+    <string name="system_local_server_hide_log">Napló elrejtése</string>
+    <string name="system_local_server_remove">Kiszolgáló eltávolítása</string>
+    <string name="system_local_server_remove_title">Eltávolítja a kiszolgálót?</string>
+    <string name="system_local_server_remove_message">Ez törli a telefonról a Debiant, az OpenCode-ot és a benne lévő összes projektmappát.</string>
+    <string name="system_local_server_notification_title">OpenCode-kiszolgáló</string>
+    <string name="system_local_server_notification_installing">Telepítés erre a telefonra…</string>
+    <string name="system_local_server_notification_starting">Indítás…</string>
+    <string name="system_local_server_notification_running">Fut itt: %1$s</string>
+    <string name="system_local_server_notification_stop">Leállítás</string>
+    <string name="system_local_server_china_mirrors">Kínai tükrök használata</string>
+    <string name="system_local_server_china_mirrors_note">A Debiant, az OpenCode-ot és a csomagokat szárazföldi kínai tükrökről tölti le. Minden letöltést továbbra is ellenőriz.</string>
+    <string name="system_local_server_storage_note">Engedélyezze, hogy a kiszolgáló mappákat nyisson meg a telefon tárhelyén, például a Download mappát vagy a saját projektjeit.</string>
+    <string name="system_local_server_storage_on">A telefon tárhelye a kiszolgálón a /sdcard, a saját mappájában pedig a ~/sdcard helyen érhető el.</string>
+    <string name="system_local_server_allow_storage">Tárhely-hozzáférés engedélyezése</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">Frissítés erre: OpenCode %1$s</string>
+    <string name="system_local_server_background_note">Az Android leállíthatja a kiszolgálót, amikor ki van kapcsolva a képernyő. Engedélyezze az OpenCode háttérben futását, hogy a kiszolgáló tovább fusson.</string>
+    <string name="system_local_server_allow_background">Háttérben futás engedélyezése</string>
 </resources>

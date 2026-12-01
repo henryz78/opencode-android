@@ -211,4 +211,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">Tria una sessió</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">Servidor en aquest telèfon</string>
+    <string name="system_local_server_title">Executa en aquest telèfon</string>
+    <string name="system_local_server_explanation">Executa el servidor d’OpenCode en aquest telèfon, dins d’un petit sistema Debian, perquè puguis programar sense ordinador. Els models continuen funcionant al núvol amb la clau del teu proveïdor.</string>
+    <string name="system_local_server_size_note">Baixa uns 160 MB i necessita aproximadament 1 GB d’emmagatzematge lliure.</string>
+    <string name="system_local_server_status_unsupported">Aquest telèfon no pot executar el servidor. Cal un telèfon amb un processador ARM de 64 bits.</string>
+    <string name="system_local_server_status_not_installed">No instal·lat</string>
+    <string name="system_local_server_status_stopped">Aturat</string>
+    <string name="system_local_server_status_starting">S’està iniciant el servidor…</string>
+    <string name="system_local_server_status_running">En execució a %1$s</string>
+    <string name="system_local_server_step_downloading_system">S’està baixant Debian…</string>
+    <string name="system_local_server_step_unpacking_system">S’està descomprimint Debian…</string>
+    <string name="system_local_server_step_downloading_opencode">S’està baixant OpenCode…</string>
+    <string name="system_local_server_step_installing_packages">S’estan instal·lant Git i altres eines…</string>
+    <string name="system_local_server_error_download">No s’ha pogut baixar el servidor. Comprova la connexió i torna-ho a provar.</string>
+    <string name="system_local_server_error_storage">No hi ha prou emmagatzematge lliure per instal·lar el servidor.</string>
+    <string name="system_local_server_error_packages">No s’han pogut instal·lar les eines del servidor.</string>
+    <string name="system_local_server_error_start">No s’ha pogut iniciar el servidor.</string>
+    <string name="system_local_server_error_other">No s’ha pogut instal·lar el servidor.</string>
+    <string name="system_local_server_error_log_hint">El registre mostra què ha fallat.</string>
+    <string name="system_local_server_install">Instal·la</string>
+    <string name="system_local_server_start">Inicia el servidor</string>
+    <string name="system_local_server_stop">Atura el servidor</string>
+    <string name="system_local_server_connect">Connecta</string>
+    <string name="system_local_server_try_again">Torna-ho a provar</string>
+    <string name="system_local_server_show_log">Mostra el registre</string>
+    <string name="system_local_server_hide_log">Amaga el registre</string>
+    <string name="system_local_server_remove">Elimina el servidor</string>
+    <string name="system_local_server_remove_title">Vols eliminar el servidor?</string>
+    <string name="system_local_server_remove_message">Això esborra d’aquest telèfon Debian, OpenCode i totes les carpetes de projecte que conté.</string>
+    <string name="system_local_server_notification_title">Servidor d’OpenCode</string>
+    <string name="system_local_server_notification_installing">S’està instal·lant en aquest telèfon…</string>
+    <string name="system_local_server_notification_starting">S’està iniciant…</string>
+    <string name="system_local_server_notification_running">En execució a %1$s</string>
+    <string name="system_local_server_notification_stop">Atura</string>
+    <string name="system_local_server_china_mirrors">Utilitza rèpliques a la Xina</string>
+    <string name="system_local_server_china_mirrors_note">Baixa Debian, OpenCode i els paquets des de rèpliques a la Xina continental. Cada baixada es continua verificant.</string>
+    <string name="system_local_server_storage_note">Permet que el servidor obri carpetes de l’emmagatzematge d’aquest telèfon, com ara Download o els teus projectes.</string>
+    <string name="system_local_server_storage_on">L’emmagatzematge d’aquest telèfon és a /sdcard al servidor, i a ~/sdcard a la seva carpeta d’inici.</string>
+    <string name="system_local_server_allow_storage">Permet l’accés a l’emmagatzematge</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">Actualitza a OpenCode %1$s</string>
+    <string name="system_local_server_background_note">Android pot aturar el servidor mentre la pantalla està apagada. Permet que OpenCode funcioni en segon pla perquè continuï funcionant.</string>
+    <string name="system_local_server_allow_background">Permet en segon pla</string>
 </resources>

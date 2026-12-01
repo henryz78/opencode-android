@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">Συνεχίστε από εκεί που μείνατε ή κάντε ζευγοποίηση με άλλον υπολογιστή.</string>
     <string name="app_connection_enter_manually">Χειροκίνητη εισαγωγή διακομιστή</string>
     <string name="app_connection_scan_pairing_code">Σάρωση κωδικού ζευγοποίησης</string>
+    <string name="app_connection_run_on_this_phone">Εκτέλεση σε αυτό το τηλέφωνο</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">Στον υπολογιστή σας, ανοίξτε το OpenCode και πηγαίνετε στις Ρυθμίσεις → Ζευγοποίηση ή εκτελέστε opencode pair --remote σε ένα τερματικό. Έπειτα σαρώστε τον κωδικό με αυτό το %1$s.</string>

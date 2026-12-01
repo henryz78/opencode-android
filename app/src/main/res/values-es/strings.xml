@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">Retoma donde lo dejaste o empareja otro ordenador.</string>
     <string name="app_connection_enter_manually">Introducir un servidor manualmente</string>
     <string name="app_connection_scan_pairing_code">Escanear código de emparejamiento</string>
+    <string name="app_connection_run_on_this_phone">Ejecutar en este teléfono</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">En tu ordenador, abre OpenCode y ve a Ajustes → Emparejamiento, o ejecuta opencode pair --remote en un terminal. Después, escanea el código con este %1$s.</string>

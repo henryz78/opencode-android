@@ -198,4 +198,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">Sessiyani tanlang</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">Shu telefondagi server</string>
+    <string name="system_local_server_title">Shu telefonda ishga tushirish</string>
+    <string name="system_local_server_explanation">OpenCode serverini shu telefonda kichik Debian tizimida ishga tushiradi, shunda kompyutersiz kod yozishingiz mumkin. Modellar avvalgidek bulutda provayderingiz kaliti bilan ishlaydi.</string>
+    <string name="system_local_server_size_note">Taxminan 160 MB yuklab oladi va taxminan 1 GB boʻsh joy talab qiladi.</string>
+    <string name="system_local_server_status_unsupported">Bu telefon serverni ishga tushira olmaydi. 64 bitli ARM protsessorli telefon kerak.</string>
+    <string name="system_local_server_status_not_installed">Oʻrnatilmagan</string>
+    <string name="system_local_server_status_stopped">Toʻxtatilgan</string>
+    <string name="system_local_server_status_starting">Server ishga tushirilmoqda…</string>
+    <string name="system_local_server_status_running">%1$s manzilida ishlamoqda</string>
+    <string name="system_local_server_step_downloading_system">Debian yuklab olinmoqda…</string>
+    <string name="system_local_server_step_unpacking_system">Debian ochilmoqda…</string>
+    <string name="system_local_server_step_downloading_opencode">OpenCode yuklab olinmoqda…</string>
+    <string name="system_local_server_step_installing_packages">Git va boshqa vositalar oʻrnatilmoqda…</string>
+    <string name="system_local_server_error_download">Serverni yuklab boʻlmadi. Ulanishni tekshiring va qayta urinib koʻring.</string>
+    <string name="system_local_server_error_storage">Serverni oʻrnatish uchun yetarli boʻsh joy yoʻq.</string>
+    <string name="system_local_server_error_packages">Server vositalarini oʻrnatib boʻlmadi.</string>
+    <string name="system_local_server_error_start">Serverni ishga tushirib boʻlmadi.</string>
+    <string name="system_local_server_error_other">Serverni oʻrnatib boʻlmadi.</string>
+    <string name="system_local_server_error_log_hint">Nima xato ketganini jurnalda koʻrishingiz mumkin.</string>
+    <string name="system_local_server_install">Oʻrnatish</string>
+    <string name="system_local_server_start">Serverni ishga tushirish</string>
+    <string name="system_local_server_stop">Serverni toʻxtatish</string>
+    <string name="system_local_server_connect">Ulanish</string>
+    <string name="system_local_server_try_again">Qayta urinish</string>
+    <string name="system_local_server_show_log">Jurnalni koʻrsatish</string>
+    <string name="system_local_server_hide_log">Jurnalni yashirish</string>
+    <string name="system_local_server_remove">Serverni olib tashlash</string>
+    <string name="system_local_server_remove_title">Server olib tashlansinmi?</string>
+    <string name="system_local_server_remove_message">Bu telefondan Debian, OpenCode va uning ichidagi barcha loyiha jildlarini oʻchiradi.</string>
+    <string name="system_local_server_notification_title">OpenCode serveri</string>
+    <string name="system_local_server_notification_installing">Shu telefonga oʻrnatilmoqda…</string>
+    <string name="system_local_server_notification_starting">Ishga tushirilmoqda…</string>
+    <string name="system_local_server_notification_running">%1$s manzilida ishlamoqda</string>
+    <string name="system_local_server_notification_stop">Toʻxtatish</string>
+    <string name="system_local_server_china_mirrors">Xitoydagi koʻzgulardan foydalanish</string>
+    <string name="system_local_server_china_mirrors_note">Debian, OpenCode va paketlarni materik Xitoydagi koʻzgu serverlardan yuklab oladi. Har bir yuklab olish baribir tekshiriladi.</string>
+    <string name="system_local_server_storage_note">Serverga shu telefon xotirasidagi jildlarni, masalan, Download yoki oʻz loyihalaringizni ochishga ruxsat bering.</string>
+    <string name="system_local_server_storage_on">Shu telefon xotirasi serverda /sdcard, uning uy jildida esa ~/sdcard manzilida joylashgan.</string>
+    <string name="system_local_server_allow_storage">Xotiraga kirishga ruxsat berish</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">OpenCode %1$s versiyasiga yangilash</string>
+    <string name="system_local_server_background_note">Ekran oʻchiq paytda Android serverni toʻxtatib qoʻyishi mumkin. Ishlashda davom etishi uchun OpenCode’ga fonda ishlashga ruxsat bering.</string>
+    <string name="system_local_server_allow_background">Fonda ishlashga ruxsat berish</string>
 </resources>

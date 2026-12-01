@@ -211,4 +211,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">Izvēlies sesiju</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">Serveris šajā tālrunī</string>
+    <string name="system_local_server_title">Palaist šajā tālrunī</string>
+    <string name="system_local_server_explanation">Palaiž OpenCode serveri šajā tālrunī nelielā Debian sistēmā, lai tu varētu programmēt bez datora. Modeļi joprojām darbojas mākonī ar tava pakalpojumu sniedzēja atslēgu.</string>
+    <string name="system_local_server_size_note">Lejupielādē apmēram 160 MB un nepieciešams apmēram 1 GB brīvas krātuves.</string>
+    <string name="system_local_server_status_unsupported">Šis tālrunis nevar palaist serveri. Nepieciešams tālrunis ar 64 bitu ARM procesoru.</string>
+    <string name="system_local_server_status_not_installed">Nav instalēts</string>
+    <string name="system_local_server_status_stopped">Apturēts</string>
+    <string name="system_local_server_status_starting">Palaiž serveri…</string>
+    <string name="system_local_server_status_running">Darbojas adresē %1$s</string>
+    <string name="system_local_server_step_downloading_system">Lejupielādē Debian…</string>
+    <string name="system_local_server_step_unpacking_system">Atarhivē Debian…</string>
+    <string name="system_local_server_step_downloading_opencode">Lejupielādē OpenCode…</string>
+    <string name="system_local_server_step_installing_packages">Instalē Git un citus rīkus…</string>
+    <string name="system_local_server_error_download">Neizdevās lejupielādēt serveri. Pārbaudi savienojumu un mēģini vēlreiz.</string>
+    <string name="system_local_server_error_storage">Nepietiek brīvas krātuves servera instalēšanai.</string>
+    <string name="system_local_server_error_packages">Neizdevās instalēt servera rīkus.</string>
+    <string name="system_local_server_error_start">Neizdevās palaist serveri.</string>
+    <string name="system_local_server_error_other">Neizdevās instalēt serveri.</string>
+    <string name="system_local_server_error_log_hint">Žurnālā redzams, kas nogāja greizi.</string>
+    <string name="system_local_server_install">Instalēt</string>
+    <string name="system_local_server_start">Palaist serveri</string>
+    <string name="system_local_server_stop">Apturēt serveri</string>
+    <string name="system_local_server_connect">Pievienoties</string>
+    <string name="system_local_server_try_again">Mēģināt vēlreiz</string>
+    <string name="system_local_server_show_log">Rādīt žurnālu</string>
+    <string name="system_local_server_hide_log">Paslēpt žurnālu</string>
+    <string name="system_local_server_remove">Noņemt serveri</string>
+    <string name="system_local_server_remove_title">Vai noņemt serveri?</string>
+    <string name="system_local_server_remove_message">Tādējādi no tālruņa tiks izdzēsts Debian, OpenCode un visas tajā esošās projektu mapes.</string>
+    <string name="system_local_server_notification_title">OpenCode serveris</string>
+    <string name="system_local_server_notification_installing">Instalē šajā tālrunī…</string>
+    <string name="system_local_server_notification_starting">Palaiž…</string>
+    <string name="system_local_server_notification_running">Darbojas adresē %1$s</string>
+    <string name="system_local_server_notification_stop">Apturēt</string>
+    <string name="system_local_server_china_mirrors">Izmantot spoguļserverus Ķīnā</string>
+    <string name="system_local_server_china_mirrors_note">Lejupielādē Debian, OpenCode un pakotnes no spoguļserveriem kontinentālajā Ķīnā. Katra lejupielāde joprojām tiek pārbaudīta.</string>
+    <string name="system_local_server_storage_note">Ļauj serverim atvērt mapes šī tālruņa krātuvē, piemēram, Download vai savus projektus.</string>
+    <string name="system_local_server_storage_on">Šī tālruņa krātuve serverī atrodas mapē /sdcard, bet tā mājas mapē — ~/sdcard.</string>
+    <string name="system_local_server_allow_storage">Atļaut piekļuvi krātuvei</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">Atjaunināt uz OpenCode %1$s</string>
+    <string name="system_local_server_background_note">Android var apturēt serveri, kamēr ekrāns ir izslēgts. Ļauj OpenCode darboties fonā, lai serveris turpinātu darbu.</string>
+    <string name="system_local_server_allow_background">Atļaut fonā</string>
 </resources>

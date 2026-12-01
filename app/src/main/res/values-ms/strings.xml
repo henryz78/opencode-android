@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">Sambung dari tempat anda berhenti, atau pasangkan komputer lain.</string>
     <string name="app_connection_enter_manually">Masukkan pelayan secara manual</string>
     <string name="app_connection_scan_pairing_code">Imbas kod pemasangan</string>
+    <string name="app_connection_run_on_this_phone">Jalankan pada telefon ini</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">Pada komputer anda, buka OpenCode dan pergi ke Tetapan → Pemasangan, atau jalankan opencode pair --remote dalam terminal. Kemudian imbas kod dengan %1$s ini.</string>

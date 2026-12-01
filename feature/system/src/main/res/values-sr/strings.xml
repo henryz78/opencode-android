@@ -211,4 +211,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">Изаберите сесију</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">Сервер на овом телефону</string>
+    <string name="system_local_server_title">Покрени на овом телефону</string>
+    <string name="system_local_server_explanation">Покреће OpenCode сервер на овом телефону, у малом Debian систему, па можете да програмирате без рачунара. Модели и даље раде у облаку са кључем вашег провајдера.</string>
+    <string name="system_local_server_size_note">Преузима око 160 MB и захтева око 1 GB слободног простора.</string>
+    <string name="system_local_server_status_unsupported">Овај телефон не може да покрене сервер. Потребан је телефон са 64-битним ARM процесором.</string>
+    <string name="system_local_server_status_not_installed">Није инсталирано</string>
+    <string name="system_local_server_status_stopped">Заустављено</string>
+    <string name="system_local_server_status_starting">Покретање сервера…</string>
+    <string name="system_local_server_status_running">Ради на %1$s</string>
+    <string name="system_local_server_step_downloading_system">Преузимање Debian-а…</string>
+    <string name="system_local_server_step_unpacking_system">Распакивање Debian-а…</string>
+    <string name="system_local_server_step_downloading_opencode">Преузимање OpenCode-а…</string>
+    <string name="system_local_server_step_installing_packages">Инсталирање Git-а и других алата…</string>
+    <string name="system_local_server_error_download">Преузимање сервера није успело. Проверите везу и покушајте поново.</string>
+    <string name="system_local_server_error_storage">Нема довољно слободног простора за инсталирање сервера.</string>
+    <string name="system_local_server_error_packages">Инсталирање алата сервера није успело.</string>
+    <string name="system_local_server_error_start">Покретање сервера није успело.</string>
+    <string name="system_local_server_error_other">Инсталирање сервера није успело.</string>
+    <string name="system_local_server_error_log_hint">Евиденција показује шта је пошло наопако.</string>
+    <string name="system_local_server_install">Инсталирај</string>
+    <string name="system_local_server_start">Покрени сервер</string>
+    <string name="system_local_server_stop">Заустави сервер</string>
+    <string name="system_local_server_connect">Повежи се</string>
+    <string name="system_local_server_try_again">Покушај поново</string>
+    <string name="system_local_server_show_log">Прикажи евиденцију</string>
+    <string name="system_local_server_hide_log">Сакриј евиденцију</string>
+    <string name="system_local_server_remove">Уклони сервер</string>
+    <string name="system_local_server_remove_title">Уклонити сервер?</string>
+    <string name="system_local_server_remove_message">Овим се са телефона бришу Debian, OpenCode и сви фолдери пројеката у њему.</string>
+    <string name="system_local_server_notification_title">OpenCode сервер</string>
+    <string name="system_local_server_notification_installing">Инсталирање на овај телефон…</string>
+    <string name="system_local_server_notification_starting">Покретање…</string>
+    <string name="system_local_server_notification_running">Ради на %1$s</string>
+    <string name="system_local_server_notification_stop">Заустави</string>
+    <string name="system_local_server_china_mirrors">Користи мирор сервере у Кини</string>
+    <string name="system_local_server_china_mirrors_note">Преузима Debian, OpenCode и пакете са мирор сервера у континенталној Кини. Свако преузимање се и даље проверава.</string>
+    <string name="system_local_server_storage_note">Дозволите серверу да отвара фолдере у меморији овог телефона, као што су Download или ваши пројекти.</string>
+    <string name="system_local_server_storage_on">Меморија овог телефона је на серверу у /sdcard, а у његовом почетном фолдеру у ~/sdcard.</string>
+    <string name="system_local_server_allow_storage">Дозволи приступ меморији</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">Ажурирај на OpenCode %1$s</string>
+    <string name="system_local_server_background_note">Android може да заустави сервер док је екран искључен. Дозволите да OpenCode ради у позадини како би сервер наставио да ради.</string>
+    <string name="system_local_server_allow_background">Дозволи у позадини</string>
 </resources>

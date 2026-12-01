@@ -198,4 +198,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">ክፍለ ጊዜ ምረጥ</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">በዚህ ስልክ ላይ ያለ አገልጋይ</string>
+    <string name="system_local_server_title">በዚህ ስልክ ላይ አሂድ</string>
+    <string name="system_local_server_explanation">የOpenCode አገልጋይን በዚህ ስልክ ላይ በትንሽ የDebian ሥርዓት ውስጥ ያሂዳል፣ ስለዚህ ያለ ኮምፒውተር ኮድ መጻፍ ይችላሉ። ሞዴሎቹ አሁንም በአቅራቢዎ ቁልፍ በደመና ውስጥ ይሠራሉ።</string>
+    <string name="system_local_server_size_note">ወደ 160 MB ያወርዳል እና ወደ 1 GB ነፃ ማከማቻ ያስፈልገዋል።</string>
+    <string name="system_local_server_status_unsupported">ይህ ስልክ አገልጋዩን ማሄድ አይችልም። ባለ 64-ቢት ARM ፕሮሰሰር ያለው ስልክ ያስፈልጋል።</string>
+    <string name="system_local_server_status_not_installed">አልተጫነም</string>
+    <string name="system_local_server_status_stopped">ቆሟል</string>
+    <string name="system_local_server_status_starting">አገልጋዩ እየጀመረ ነው…</string>
+    <string name="system_local_server_status_running">በ%1$s ላይ እየሠራ ነው</string>
+    <string name="system_local_server_step_downloading_system">Debian በማውረድ ላይ…</string>
+    <string name="system_local_server_step_unpacking_system">Debian በመፍታት ላይ…</string>
+    <string name="system_local_server_step_downloading_opencode">OpenCode በማውረድ ላይ…</string>
+    <string name="system_local_server_step_installing_packages">Git እና ሌሎች መሣሪያዎችን በመጫን ላይ…</string>
+    <string name="system_local_server_error_download">አገልጋዩን ማውረድ አልተቻለም። ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።</string>
+    <string name="system_local_server_error_storage">አገልጋዩን ለመጫን በቂ ነፃ ማከማቻ የለም።</string>
+    <string name="system_local_server_error_packages">የአገልጋዩን መሣሪያዎች መጫን አልተቻለም።</string>
+    <string name="system_local_server_error_start">አገልጋዩን መጀመር አልተቻለም።</string>
+    <string name="system_local_server_error_other">አገልጋዩን መጫን አልተቻለም።</string>
+    <string name="system_local_server_error_log_hint">ምዝግብ ማስታወሻው ምን እንደተበላሸ ያሳያል።</string>
+    <string name="system_local_server_install">ጫን</string>
+    <string name="system_local_server_start">አገልጋዩን ጀምር</string>
+    <string name="system_local_server_stop">አገልጋዩን አቁም</string>
+    <string name="system_local_server_connect">አገናኝ</string>
+    <string name="system_local_server_try_again">እንደገና ሞክር</string>
+    <string name="system_local_server_show_log">ምዝግብ ማስታወሻ አሳይ</string>
+    <string name="system_local_server_hide_log">ምዝግብ ማስታወሻ ደብቅ</string>
+    <string name="system_local_server_remove">አገልጋዩን አስወግድ</string>
+    <string name="system_local_server_remove_title">አገልጋዩ ይወገድ?</string>
+    <string name="system_local_server_remove_message">ይህ Debianን፣ OpenCodeን እና በውስጡ ያሉትን ሁሉንም የፕሮጀክት አቃፊዎች ከዚህ ስልክ ይሰርዛል።</string>
+    <string name="system_local_server_notification_title">የOpenCode አገልጋይ</string>
+    <string name="system_local_server_notification_installing">በዚህ ስልክ ላይ በመጫን ላይ…</string>
+    <string name="system_local_server_notification_starting">በመጀመር ላይ…</string>
+    <string name="system_local_server_notification_running">በ%1$s ላይ እየሠራ ነው</string>
+    <string name="system_local_server_notification_stop">አቁም</string>
+    <string name="system_local_server_china_mirrors">በቻይና ያሉ መስተዋቶችን ተጠቀም</string>
+    <string name="system_local_server_china_mirrors_note">Debianን፣ OpenCodeን እና ጥቅሎችን በዋናው ቻይና ካሉ መስተዋቶች ያወርዳል። እያንዳንዱ ማውረድ አሁንም ይረጋገጣል።</string>
+    <string name="system_local_server_storage_note">አገልጋዩ በዚህ ስልክ ማከማቻ ውስጥ ያሉ አቃፊዎችን፣ ለምሳሌ Download ወይም የራስዎን ፕሮጀክቶች እንዲከፍት ይፍቀዱ።</string>
+    <string name="system_local_server_storage_on">የዚህ ስልክ ማከማቻ በአገልጋዩ ላይ በ/sdcard፣ በመነሻ አቃፊው ደግሞ በ~/sdcard ይገኛል።</string>
+    <string name="system_local_server_allow_storage">የማከማቻ መዳረሻ ፍቀድ</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">ወደ OpenCode %1$s አዘምን</string>
+    <string name="system_local_server_background_note">ማያ ገጹ ሲጠፋ Android አገልጋዩን ሊያቆመው ይችላል። መሥራቱን እንዲቀጥል OpenCode በዳራ ውስጥ እንዲሠራ ይፍቀዱ።</string>
+    <string name="system_local_server_allow_background">በዳራ ውስጥ ፍቀድ</string>
 </resources>

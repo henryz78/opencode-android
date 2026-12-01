@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">Tęskite, kur baigėte, arba susiekite kitą kompiuterį.</string>
     <string name="app_connection_enter_manually">Įvesti serverį rankiniu būdu</string>
     <string name="app_connection_scan_pairing_code">Nuskaityti susiejimo kodą</string>
+    <string name="app_connection_run_on_this_phone">Paleisti šiame telefone</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">Kompiuteryje atidarykite OpenCode ir eikite į Nustatymai → Susiejimas arba terminale paleiskite opencode pair --remote. Tada nuskaitykite kodą šiuo įrenginiu (%1$s).</string>

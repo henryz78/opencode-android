@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">Jatka siitä, mihin jäit, tai muodosta laitepari toisen tietokoneen kanssa.</string>
     <string name="app_connection_enter_manually">Anna palvelimen tiedot käsin</string>
     <string name="app_connection_scan_pairing_code">Skannaa pariliitoskoodi</string>
+    <string name="app_connection_run_on_this_phone">Suorita tässä puhelimessa</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">Avaa tietokoneella OpenCode ja valitse Asetukset → Laiteparin muodostus tai suorita terminaalissa opencode pair --remote. Skannaa sitten koodi tällä %1$s-laitteella.</string>

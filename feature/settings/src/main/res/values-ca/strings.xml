@@ -202,6 +202,7 @@
     <string name="settings_servers_edit_menu">Edita…</string>
     <string name="settings_servers_remove_menu">Elimina…</string>
     <string name="settings_servers_add_server">Afegeix servidor</string>
+    <string name="settings_servers_run_on_this_phone">Executa en aquest telèfon</string>
     <string name="settings_servers_scan_pairing_code">Escaneja el codi d\'aparellament</string>
     <string name="settings_servers_enter_address">Introdueix l\'adreça</string>
 

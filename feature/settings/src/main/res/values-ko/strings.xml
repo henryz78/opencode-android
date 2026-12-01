@@ -196,6 +196,7 @@
     <string name="settings_servers_edit_menu">편집…</string>
     <string name="settings_servers_remove_menu">제거…</string>
     <string name="settings_servers_add_server">서버 추가</string>
+    <string name="settings_servers_run_on_this_phone">이 휴대전화에서 실행</string>
     <string name="settings_servers_scan_pairing_code">페어링 코드 스캔</string>
     <string name="settings_servers_enter_address">주소 입력</string>
 

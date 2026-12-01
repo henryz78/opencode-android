@@ -211,4 +211,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">Odaberite sesiju</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">Poslužitelj na ovom telefonu</string>
+    <string name="system_local_server_title">Pokreni na ovom telefonu</string>
+    <string name="system_local_server_explanation">Pokreće OpenCode poslužitelj na ovom telefonu, u malom Debian sustavu, pa možete programirati bez računala. Modeli i dalje rade u oblaku s ključem vašeg pružatelja.</string>
+    <string name="system_local_server_size_note">Preuzima oko 160 MB i treba oko 1 GB slobodnog prostora.</string>
+    <string name="system_local_server_status_unsupported">Ovaj telefon ne može pokrenuti poslužitelj. Potreban je telefon s 64-bitnim ARM procesorom.</string>
+    <string name="system_local_server_status_not_installed">Nije instalirano</string>
+    <string name="system_local_server_status_stopped">Zaustavljeno</string>
+    <string name="system_local_server_status_starting">Pokretanje poslužitelja…</string>
+    <string name="system_local_server_status_running">Radi na %1$s</string>
+    <string name="system_local_server_step_downloading_system">Preuzimanje Debiana…</string>
+    <string name="system_local_server_step_unpacking_system">Raspakiravanje Debiana…</string>
+    <string name="system_local_server_step_downloading_opencode">Preuzimanje OpenCodea…</string>
+    <string name="system_local_server_step_installing_packages">Instaliranje Gita i drugih alata…</string>
+    <string name="system_local_server_error_download">Preuzimanje poslužitelja nije uspjelo. Provjerite vezu i pokušajte ponovno.</string>
+    <string name="system_local_server_error_storage">Nema dovoljno slobodnog prostora za instalaciju poslužitelja.</string>
+    <string name="system_local_server_error_packages">Instaliranje alata poslužitelja nije uspjelo.</string>
+    <string name="system_local_server_error_start">Pokretanje poslužitelja nije uspjelo.</string>
+    <string name="system_local_server_error_other">Instaliranje poslužitelja nije uspjelo.</string>
+    <string name="system_local_server_error_log_hint">Zapisnik pokazuje što je pošlo po zlu.</string>
+    <string name="system_local_server_install">Instaliraj</string>
+    <string name="system_local_server_start">Pokreni poslužitelj</string>
+    <string name="system_local_server_stop">Zaustavi poslužitelj</string>
+    <string name="system_local_server_connect">Poveži se</string>
+    <string name="system_local_server_try_again">Pokušaj ponovno</string>
+    <string name="system_local_server_show_log">Prikaži zapisnik</string>
+    <string name="system_local_server_hide_log">Sakrij zapisnik</string>
+    <string name="system_local_server_remove">Ukloni poslužitelj</string>
+    <string name="system_local_server_remove_title">Ukloniti poslužitelj?</string>
+    <string name="system_local_server_remove_message">Time se s ovog telefona brišu Debian, OpenCode i sve mape projekata u njemu.</string>
+    <string name="system_local_server_notification_title">OpenCode poslužitelj</string>
+    <string name="system_local_server_notification_installing">Instaliranje na ovaj telefon…</string>
+    <string name="system_local_server_notification_starting">Pokretanje…</string>
+    <string name="system_local_server_notification_running">Radi na %1$s</string>
+    <string name="system_local_server_notification_stop">Zaustavi</string>
+    <string name="system_local_server_china_mirrors">Koristi zrcala u Kini</string>
+    <string name="system_local_server_china_mirrors_note">Preuzima Debian, OpenCode i pakete sa zrcala u kontinentalnoj Kini. Svako se preuzimanje i dalje provjerava.</string>
+    <string name="system_local_server_storage_note">Dopustite poslužitelju da otvara mape u pohrani ovog telefona, poput Download ili vaših projekata.</string>
+    <string name="system_local_server_storage_on">Pohrana ovog telefona nalazi se na poslužitelju u /sdcard, a u njegovoj početnoj mapi u ~/sdcard.</string>
+    <string name="system_local_server_allow_storage">Dopusti pristup pohrani</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">Ažuriraj na OpenCode %1$s</string>
+    <string name="system_local_server_background_note">Android može zaustaviti poslužitelj dok je zaslon isključen. Dopustite OpenCodeu rad u pozadini kako bi poslužitelj nastavio raditi.</string>
+    <string name="system_local_server_allow_background">Dopusti u pozadini</string>
 </resources>

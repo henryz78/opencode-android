@@ -198,4 +198,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">Сесс сонгох</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">Энэ утсан дээрх сервер</string>
+    <string name="system_local_server_title">Энэ утсан дээр ажиллуулах</string>
+    <string name="system_local_server_explanation">OpenCode серверийг энэ утсан дээр жижиг Debian системд ажиллуулдаг тул компьютергүйгээр код бичих боломжтой. Загварууд өмнөх шигээ үйлчилгээ үзүүлэгчийн тань түлхүүрээр үүлэнд ажиллана.</string>
+    <string name="system_local_server_size_note">Ойролцоогоор 160 MB татаж, ойролцоогоор 1 GB сул зай шаардана.</string>
+    <string name="system_local_server_status_unsupported">Энэ утас серверийг ажиллуулж чадахгүй. 64 битийн ARM процессортой утас хэрэгтэй.</string>
+    <string name="system_local_server_status_not_installed">Суулгаагүй</string>
+    <string name="system_local_server_status_stopped">Зогсоосон</string>
+    <string name="system_local_server_status_starting">Серверийг эхлүүлж байна…</string>
+    <string name="system_local_server_status_running">%1$s дээр ажиллаж байна</string>
+    <string name="system_local_server_step_downloading_system">Debian татаж байна…</string>
+    <string name="system_local_server_step_unpacking_system">Debian задалж байна…</string>
+    <string name="system_local_server_step_downloading_opencode">OpenCode татаж байна…</string>
+    <string name="system_local_server_step_installing_packages">Git болон бусад хэрэгслийг суулгаж байна…</string>
+    <string name="system_local_server_error_download">Серверийг татаж чадсангүй. Холболтоо шалгаад дахин оролдоно уу.</string>
+    <string name="system_local_server_error_storage">Серверийг суулгахад хангалттай сул зай алга.</string>
+    <string name="system_local_server_error_packages">Серверийн хэрэгслийг суулгаж чадсангүй.</string>
+    <string name="system_local_server_error_start">Серверийг эхлүүлж чадсангүй.</string>
+    <string name="system_local_server_error_other">Серверийг суулгаж чадсангүй.</string>
+    <string name="system_local_server_error_log_hint">Юу буруу болсныг бүртгэлээс харж болно.</string>
+    <string name="system_local_server_install">Суулгах</string>
+    <string name="system_local_server_start">Сервер эхлүүлэх</string>
+    <string name="system_local_server_stop">Сервер зогсоох</string>
+    <string name="system_local_server_connect">Холбох</string>
+    <string name="system_local_server_try_again">Дахин оролдох</string>
+    <string name="system_local_server_show_log">Бүртгэл харуулах</string>
+    <string name="system_local_server_hide_log">Бүртгэл нуух</string>
+    <string name="system_local_server_remove">Серверийг устгах</string>
+    <string name="system_local_server_remove_title">Серверийг устгах уу?</string>
+    <string name="system_local_server_remove_message">Энэ нь утаснаас Debian, OpenCode болон доторх бүх төслийн хавтсыг устгана.</string>
+    <string name="system_local_server_notification_title">OpenCode сервер</string>
+    <string name="system_local_server_notification_installing">Энэ утсанд суулгаж байна…</string>
+    <string name="system_local_server_notification_starting">Эхлүүлж байна…</string>
+    <string name="system_local_server_notification_running">%1$s дээр ажиллаж байна</string>
+    <string name="system_local_server_notification_stop">Зогс</string>
+    <string name="system_local_server_china_mirrors">Хятад дахь толин серверийг ашиглах</string>
+    <string name="system_local_server_china_mirrors_note">Debian, OpenCode болон багцуудыг эх газрын Хятад дахь толин серверүүдээс татна. Татсан бүрийг шалгасаар байна.</string>
+    <string name="system_local_server_storage_note">Серверт энэ утасны санах ой дахь хавтсуудыг, жишээ нь Download эсвэл өөрийн төслүүдийг нээхийг зөвшөөрнө үү.</string>
+    <string name="system_local_server_storage_on">Энэ утасны санах ой сервер дээр /sdcard, гэрийн хавтсанд нь ~/sdcard дээр байрлана.</string>
+    <string name="system_local_server_allow_storage">Санах ойд хандахыг зөвшөөрөх</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">OpenCode %1$s руу шинэчлэх</string>
+    <string name="system_local_server_background_note">Дэлгэц унтарсан үед Android серверийг зогсоож болзошгүй. Үргэлжлүүлэн ажиллуулахын тулд OpenCode-ыг ард ажиллахыг зөвшөөрнө үү.</string>
+    <string name="system_local_server_allow_background">Ард ажиллахыг зөвшөөрөх</string>
 </resources>

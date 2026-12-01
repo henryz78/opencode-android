@@ -224,4 +224,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">Izberite sejo</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">Strežnik v tem telefonu</string>
+    <string name="system_local_server_title">Zaženi v tem telefonu</string>
+    <string name="system_local_server_explanation">Zažene strežnik OpenCode v tem telefonu, v majhnem sistemu Debian, tako da lahko programirate brez računalnika. Modeli še vedno tečejo v oblaku s ključem vašega ponudnika.</string>
+    <string name="system_local_server_size_note">Prenese približno 160 MB in potrebuje približno 1 GB prostega prostora.</string>
+    <string name="system_local_server_status_unsupported">Ta telefon ne more zagnati strežnika. Potreben je telefon s 64-bitnim procesorjem ARM.</string>
+    <string name="system_local_server_status_not_installed">Ni nameščeno</string>
+    <string name="system_local_server_status_stopped">Ustavljeno</string>
+    <string name="system_local_server_status_starting">Zaganjanje strežnika…</string>
+    <string name="system_local_server_status_running">Teče na %1$s</string>
+    <string name="system_local_server_step_downloading_system">Prenašanje Debiana…</string>
+    <string name="system_local_server_step_unpacking_system">Razpakiranje Debiana…</string>
+    <string name="system_local_server_step_downloading_opencode">Prenašanje OpenCode…</string>
+    <string name="system_local_server_step_installing_packages">Nameščanje Gita in drugih orodij…</string>
+    <string name="system_local_server_error_download">Strežnika ni bilo mogoče prenesti. Preverite povezavo in poskusite znova.</string>
+    <string name="system_local_server_error_storage">Za namestitev strežnika ni dovolj prostega prostora.</string>
+    <string name="system_local_server_error_packages">Orodij strežnika ni bilo mogoče namestiti.</string>
+    <string name="system_local_server_error_start">Strežnika ni bilo mogoče zagnati.</string>
+    <string name="system_local_server_error_other">Strežnika ni bilo mogoče namestiti.</string>
+    <string name="system_local_server_error_log_hint">Dnevnik pokaže, kaj je šlo narobe.</string>
+    <string name="system_local_server_install">Namesti</string>
+    <string name="system_local_server_start">Zaženi strežnik</string>
+    <string name="system_local_server_stop">Ustavi strežnik</string>
+    <string name="system_local_server_connect">Poveži</string>
+    <string name="system_local_server_try_again">Poskusi znova</string>
+    <string name="system_local_server_show_log">Pokaži dnevnik</string>
+    <string name="system_local_server_hide_log">Skrij dnevnik</string>
+    <string name="system_local_server_remove">Odstrani strežnik</string>
+    <string name="system_local_server_remove_title">Želite odstraniti strežnik?</string>
+    <string name="system_local_server_remove_message">S tem iz telefona izbrišete Debian, OpenCode in vse mape projektov v njem.</string>
+    <string name="system_local_server_notification_title">Strežnik OpenCode</string>
+    <string name="system_local_server_notification_installing">Nameščanje v ta telefon…</string>
+    <string name="system_local_server_notification_starting">Zaganjanje…</string>
+    <string name="system_local_server_notification_running">Teče na %1$s</string>
+    <string name="system_local_server_notification_stop">Ustavi</string>
+    <string name="system_local_server_china_mirrors">Uporabi zrcala na Kitajskem</string>
+    <string name="system_local_server_china_mirrors_note">Prenaša Debian, OpenCode in pakete z zrcal na celinski Kitajski. Vsak prenos se še vedno preveri.</string>
+    <string name="system_local_server_storage_note">Dovolite strežniku, da odpira mape v shrambi tega telefona, na primer Download ali vaše projekte.</string>
+    <string name="system_local_server_storage_on">Shramba tega telefona je na strežniku v /sdcard, v njegovi domači mapi pa v ~/sdcard.</string>
+    <string name="system_local_server_allow_storage">Dovoli dostop do shrambe</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">Posodobi na OpenCode %1$s</string>
+    <string name="system_local_server_background_note">Android lahko ustavi strežnik, ko je zaslon izklopljen. Dovolite, da OpenCode deluje v ozadju, da strežnik teče naprej.</string>
+    <string name="system_local_server_allow_background">Dovoli v ozadju</string>
 </resources>

@@ -185,4 +185,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">セッションを選択</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">このスマートフォンのサーバー</string>
+    <string name="system_local_server_title">このスマートフォンで実行</string>
+    <string name="system_local_server_explanation">このスマートフォン上の小さな Debian システムで OpenCode サーバーを実行するので、パソコンがなくてもコーディングできます。モデルはこれまでどおり、プロバイダーのキーを使ってクラウドで動作します。</string>
+    <string name="system_local_server_size_note">約 160 MB をダウンロードし、約 1 GB の空き容量が必要です。</string>
+    <string name="system_local_server_status_unsupported">このスマートフォンではサーバーを実行できません。64 ビット ARM プロセッサを搭載したスマートフォンが必要です。</string>
+    <string name="system_local_server_status_not_installed">未インストール</string>
+    <string name="system_local_server_status_stopped">停止中</string>
+    <string name="system_local_server_status_starting">サーバーを起動しています…</string>
+    <string name="system_local_server_status_running">%1$s で実行中</string>
+    <string name="system_local_server_step_downloading_system">Debian をダウンロードしています…</string>
+    <string name="system_local_server_step_unpacking_system">Debian を展開しています…</string>
+    <string name="system_local_server_step_downloading_opencode">OpenCode をダウンロードしています…</string>
+    <string name="system_local_server_step_installing_packages">Git などのツールをインストールしています…</string>
+    <string name="system_local_server_error_download">サーバーをダウンロードできませんでした。接続を確認して、もう一度お試しください。</string>
+    <string name="system_local_server_error_storage">サーバーをインストールするための空き容量が足りません。</string>
+    <string name="system_local_server_error_packages">サーバーのツールをインストールできませんでした。</string>
+    <string name="system_local_server_error_start">サーバーを起動できませんでした。</string>
+    <string name="system_local_server_error_other">サーバーをインストールできませんでした。</string>
+    <string name="system_local_server_error_log_hint">ログで問題の原因を確認できます。</string>
+    <string name="system_local_server_install">インストール</string>
+    <string name="system_local_server_start">サーバーを起動</string>
+    <string name="system_local_server_stop">サーバーを停止</string>
+    <string name="system_local_server_connect">接続</string>
+    <string name="system_local_server_try_again">もう一度試す</string>
+    <string name="system_local_server_show_log">ログを表示</string>
+    <string name="system_local_server_hide_log">ログを隠す</string>
+    <string name="system_local_server_remove">サーバーを削除</string>
+    <string name="system_local_server_remove_title">サーバーを削除しますか？</string>
+    <string name="system_local_server_remove_message">このスマートフォンから Debian、OpenCode、その中のすべてのプロジェクトフォルダが削除されます。</string>
+    <string name="system_local_server_notification_title">OpenCode サーバー</string>
+    <string name="system_local_server_notification_installing">このスマートフォンにインストールしています…</string>
+    <string name="system_local_server_notification_starting">起動しています…</string>
+    <string name="system_local_server_notification_running">%1$s で実行中</string>
+    <string name="system_local_server_notification_stop">停止</string>
+    <string name="system_local_server_china_mirrors">中国のミラーを使用</string>
+    <string name="system_local_server_china_mirrors_note">Debian、OpenCode、パッケージを中国本土のミラーからダウンロードします。ダウンロードはすべて引き続き検証されます。</string>
+    <string name="system_local_server_storage_note">このスマートフォンのストレージにあるフォルダ（Download や自分のプロジェクトなど）をサーバーが開けるようにします。</string>
+    <string name="system_local_server_storage_on">このスマートフォンのストレージは、サーバー上では /sdcard、ホームフォルダでは ~/sdcard にあります。</string>
+    <string name="system_local_server_allow_storage">ストレージへのアクセスを許可</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">OpenCode %1$s にアップデート</string>
+    <string name="system_local_server_background_note">画面がオフの間、Android がサーバーを停止することがあります。動作し続けるよう、OpenCode のバックグラウンド実行を許可してください。</string>
+    <string name="system_local_server_allow_background">バックグラウンドを許可</string>
 </resources>

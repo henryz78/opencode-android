@@ -185,4 +185,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">Pilih sesi</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">Pelayan pada telefon ini</string>
+    <string name="system_local_server_title">Jalankan pada telefon ini</string>
+    <string name="system_local_server_explanation">Menjalankan pelayan OpenCode pada telefon ini, dalam sistem Debian yang kecil, supaya anda boleh mengekod tanpa komputer. Model masih berjalan di awan dengan kunci pembekal anda.</string>
+    <string name="system_local_server_size_note">Memuat turun kira-kira 160 MB dan memerlukan kira-kira 1 GB storan kosong.</string>
+    <string name="system_local_server_status_unsupported">Telefon ini tidak dapat menjalankan pelayan. Telefon dengan pemproses ARM 64-bit diperlukan.</string>
+    <string name="system_local_server_status_not_installed">Belum dipasang</string>
+    <string name="system_local_server_status_stopped">Dihentikan</string>
+    <string name="system_local_server_status_starting">Memulakan pelayan…</string>
+    <string name="system_local_server_status_running">Berjalan di %1$s</string>
+    <string name="system_local_server_step_downloading_system">Memuat turun Debian…</string>
+    <string name="system_local_server_step_unpacking_system">Membuka bungkusan Debian…</string>
+    <string name="system_local_server_step_downloading_opencode">Memuat turun OpenCode…</string>
+    <string name="system_local_server_step_installing_packages">Memasang Git dan alatan lain…</string>
+    <string name="system_local_server_error_download">Tidak dapat memuat turun pelayan. Semak sambungan anda dan cuba lagi.</string>
+    <string name="system_local_server_error_storage">Storan kosong tidak mencukupi untuk memasang pelayan.</string>
+    <string name="system_local_server_error_packages">Tidak dapat memasang alatan pelayan.</string>
+    <string name="system_local_server_error_start">Tidak dapat memulakan pelayan.</string>
+    <string name="system_local_server_error_other">Tidak dapat memasang pelayan.</string>
+    <string name="system_local_server_error_log_hint">Log menunjukkan perkara yang tidak kena.</string>
+    <string name="system_local_server_install">Pasang</string>
+    <string name="system_local_server_start">Mulakan pelayan</string>
+    <string name="system_local_server_stop">Hentikan pelayan</string>
+    <string name="system_local_server_connect">Sambung</string>
+    <string name="system_local_server_try_again">Cuba lagi</string>
+    <string name="system_local_server_show_log">Tunjukkan log</string>
+    <string name="system_local_server_hide_log">Sembunyikan log</string>
+    <string name="system_local_server_remove">Alih keluar pelayan</string>
+    <string name="system_local_server_remove_title">Alih keluar pelayan?</string>
+    <string name="system_local_server_remove_message">Ini memadamkan Debian, OpenCode dan setiap folder projek di dalamnya daripada telefon ini.</string>
+    <string name="system_local_server_notification_title">Pelayan OpenCode</string>
+    <string name="system_local_server_notification_installing">Memasang pada telefon ini…</string>
+    <string name="system_local_server_notification_starting">Memulakan…</string>
+    <string name="system_local_server_notification_running">Berjalan di %1$s</string>
+    <string name="system_local_server_notification_stop">Henti</string>
+    <string name="system_local_server_china_mirrors">Gunakan cermin di China</string>
+    <string name="system_local_server_china_mirrors_note">Memuat turun Debian, OpenCode dan pakej daripada pelayan cermin di tanah besar China. Setiap muat turun masih disemak.</string>
+    <string name="system_local_server_storage_note">Benarkan pelayan membuka folder dalam storan telefon ini, seperti Download atau projek anda sendiri.</string>
+    <string name="system_local_server_storage_on">Storan telefon ini berada di /sdcard pada pelayan, dan di ~/sdcard dalam folder utamanya.</string>
+    <string name="system_local_server_allow_storage">Benarkan akses kepada storan</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">Kemas kini kepada OpenCode %1$s</string>
+    <string name="system_local_server_background_note">Android mungkin menghentikan pelayan semasa skrin dimatikan. Benarkan OpenCode berjalan di latar belakang supaya pelayan terus berjalan.</string>
+    <string name="system_local_server_allow_background">Benarkan di latar belakang</string>
 </resources>

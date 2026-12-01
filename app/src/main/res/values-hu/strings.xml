@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">Folytassa ott, ahol abbahagyta, vagy párosítson másik számítógépet.</string>
     <string name="app_connection_enter_manually">Kiszolgáló kézi megadása</string>
     <string name="app_connection_scan_pairing_code">Párosítási kód beolvasása</string>
+    <string name="app_connection_run_on_this_phone">Futtatás ezen a telefonon</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">A számítógépén nyissa meg az OpenCode-ot, majd a Beállítások → Párosítás menüt, vagy futtassa az opencode pair --remote parancsot egy terminálban. Ezután olvassa be a kódot ezzel az eszközzel: %1$s.</string>

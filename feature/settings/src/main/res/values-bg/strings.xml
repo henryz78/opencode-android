@@ -199,6 +199,7 @@
     <string name="settings_servers_edit_menu">Редактиране…</string>
     <string name="settings_servers_remove_menu">Премахване…</string>
     <string name="settings_servers_add_server">Добавете сървър</string>
+    <string name="settings_servers_run_on_this_phone">Стартиране на този телефон</string>
     <string name="settings_servers_scan_pairing_code">Сканиране на код за сдвояване</string>
     <string name="settings_servers_enter_address">Въведете адрес</string>
 

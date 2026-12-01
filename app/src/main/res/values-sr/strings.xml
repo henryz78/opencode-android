@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">Наставите где сте стали или упарите други рачунар.</string>
     <string name="app_connection_enter_manually">Унеси сервер ручно</string>
     <string name="app_connection_scan_pairing_code">Скенирај код за упаривање</string>
+    <string name="app_connection_run_on_this_phone">Покрени на овом телефону</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">На рачунару отворите OpenCode и идите на Подешавања → Упаривање или покрените opencode pair --remote у терминалу. Затим скенирајте код уређајем %1$s.</string>

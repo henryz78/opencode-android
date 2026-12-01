@@ -198,4 +198,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">Vali seanss</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">Server selles telefonis</string>
+    <string name="system_local_server_title">Käivita selles telefonis</string>
+    <string name="system_local_server_explanation">Käitab OpenCode’i serverit selles telefonis väikeses Debiani süsteemis, nii et saad programmeerida ilma arvutita. Mudelid töötavad endiselt pilves sinu teenusepakkuja võtmega.</string>
+    <string name="system_local_server_size_note">Laadib alla umbes 160 MB ja vajab umbes 1 GB vaba salvestusruumi.</string>
+    <string name="system_local_server_status_unsupported">See telefon ei saa serverit käitada. Vaja on 64-bitise ARM-protsessoriga telefoni.</string>
+    <string name="system_local_server_status_not_installed">Pole installitud</string>
+    <string name="system_local_server_status_stopped">Peatatud</string>
+    <string name="system_local_server_status_starting">Serveri käivitamine…</string>
+    <string name="system_local_server_status_running">Töötab aadressil %1$s</string>
+    <string name="system_local_server_step_downloading_system">Debiani allalaadimine…</string>
+    <string name="system_local_server_step_unpacking_system">Debiani lahtipakkimine…</string>
+    <string name="system_local_server_step_downloading_opencode">OpenCode’i allalaadimine…</string>
+    <string name="system_local_server_step_installing_packages">Giti ja teiste tööriistade installimine…</string>
+    <string name="system_local_server_error_download">Serverit ei õnnestunud alla laadida. Kontrolli ühendust ja proovi uuesti.</string>
+    <string name="system_local_server_error_storage">Serveri installimiseks pole piisavalt vaba salvestusruumi.</string>
+    <string name="system_local_server_error_packages">Serveri tööriistu ei õnnestunud installida.</string>
+    <string name="system_local_server_error_start">Serverit ei õnnestunud käivitada.</string>
+    <string name="system_local_server_error_other">Serverit ei õnnestunud installida.</string>
+    <string name="system_local_server_error_log_hint">Logist näed, mis valesti läks.</string>
+    <string name="system_local_server_install">Installi</string>
+    <string name="system_local_server_start">Käivita server</string>
+    <string name="system_local_server_stop">Peata server</string>
+    <string name="system_local_server_connect">Ühenda</string>
+    <string name="system_local_server_try_again">Proovi uuesti</string>
+    <string name="system_local_server_show_log">Näita logi</string>
+    <string name="system_local_server_hide_log">Peida logi</string>
+    <string name="system_local_server_remove">Eemalda server</string>
+    <string name="system_local_server_remove_title">Kas eemaldada server?</string>
+    <string name="system_local_server_remove_message">See kustutab telefonist Debiani, OpenCode’i ja kõik selles olevad projektikaustad.</string>
+    <string name="system_local_server_notification_title">OpenCode’i server</string>
+    <string name="system_local_server_notification_installing">Installimine sellesse telefoni…</string>
+    <string name="system_local_server_notification_starting">Käivitamine…</string>
+    <string name="system_local_server_notification_running">Töötab aadressil %1$s</string>
+    <string name="system_local_server_notification_stop">Peata</string>
+    <string name="system_local_server_china_mirrors">Kasuta Hiina peegelservereid</string>
+    <string name="system_local_server_china_mirrors_note">Laadib Debiani, OpenCode’i ja paketid alla Mandri-Hiina peegelserveritest. Iga allalaadimist kontrollitakse endiselt.</string>
+    <string name="system_local_server_storage_note">Luba serveril avada kaustu selle telefoni salvestusruumis, näiteks Download või sinu enda projektid.</string>
+    <string name="system_local_server_storage_on">Selle telefoni salvestusruum asub serveris kaustas /sdcard ja selle kodukaustas kaustas ~/sdcard.</string>
+    <string name="system_local_server_allow_storage">Luba juurdepääs salvestusruumile</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">Värskenda versioonile OpenCode %1$s</string>
+    <string name="system_local_server_background_note">Android võib serveri peatada, kui ekraan on väljas. Luba OpenCode’il taustal töötada, et server jätkaks tööd.</string>
+    <string name="system_local_server_allow_background">Luba taustal</string>
 </resources>

@@ -199,6 +199,7 @@
     <string name="settings_servers_edit_menu">Redakto…</string>
     <string name="settings_servers_remove_menu">Hiq…</string>
     <string name="settings_servers_add_server">Shto server</string>
+    <string name="settings_servers_run_on_this_phone">Ekzekuto në këtë telefon</string>
     <string name="settings_servers_scan_pairing_code">Skano kodin e çiftimit</string>
     <string name="settings_servers_enter_address">Shkruaj adresën</string>
 

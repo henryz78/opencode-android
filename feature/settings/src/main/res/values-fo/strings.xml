@@ -199,6 +199,7 @@
     <string name="settings_servers_edit_menu">Rætta…</string>
     <string name="settings_servers_remove_menu">Tak burtur…</string>
     <string name="settings_servers_add_server">Legg ambætara til</string>
+    <string name="settings_servers_run_on_this_phone">Koyr á hesi telefonini</string>
     <string name="settings_servers_scan_pairing_code">Skanna paringarkotu</string>
     <string name="settings_servers_enter_address">Skriva adressu</string>
 

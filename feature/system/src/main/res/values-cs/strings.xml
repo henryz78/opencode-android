@@ -224,4 +224,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">Vyberte relaci</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">Server v tomto telefonu</string>
+    <string name="system_local_server_title">Spustit v tomto telefonu</string>
+    <string name="system_local_server_explanation">Spustí server OpenCode v tomto telefonu v malém systému Debian, takže můžete programovat bez počítače. Modely dál běží v cloudu s klíčem vašeho poskytovatele.</string>
+    <string name="system_local_server_size_note">Stáhne asi 160 MB a potřebuje asi 1 GB volného místa.</string>
+    <string name="system_local_server_status_unsupported">Tento telefon nemůže spustit server. Je potřeba telefon s 64bitovým procesorem ARM.</string>
+    <string name="system_local_server_status_not_installed">Nenainstalováno</string>
+    <string name="system_local_server_status_stopped">Zastaveno</string>
+    <string name="system_local_server_status_starting">Spouštění serveru…</string>
+    <string name="system_local_server_status_running">Běží na %1$s</string>
+    <string name="system_local_server_step_downloading_system">Stahování Debianu…</string>
+    <string name="system_local_server_step_unpacking_system">Rozbalování Debianu…</string>
+    <string name="system_local_server_step_downloading_opencode">Stahování OpenCode…</string>
+    <string name="system_local_server_step_installing_packages">Instalace Gitu a dalších nástrojů…</string>
+    <string name="system_local_server_error_download">Server se nepodařilo stáhnout. Zkontrolujte připojení a zkuste to znovu.</string>
+    <string name="system_local_server_error_storage">Není dost volného místa pro instalaci serveru.</string>
+    <string name="system_local_server_error_packages">Nástroje serveru se nepodařilo nainstalovat.</string>
+    <string name="system_local_server_error_start">Server se nepodařilo spustit.</string>
+    <string name="system_local_server_error_other">Server se nepodařilo nainstalovat.</string>
+    <string name="system_local_server_error_log_hint">V protokolu uvidíte, co se pokazilo.</string>
+    <string name="system_local_server_install">Nainstalovat</string>
+    <string name="system_local_server_start">Spustit server</string>
+    <string name="system_local_server_stop">Zastavit server</string>
+    <string name="system_local_server_connect">Připojit</string>
+    <string name="system_local_server_try_again">Zkusit znovu</string>
+    <string name="system_local_server_show_log">Zobrazit protokol</string>
+    <string name="system_local_server_hide_log">Skrýt protokol</string>
+    <string name="system_local_server_remove">Odebrat server</string>
+    <string name="system_local_server_remove_title">Odebrat server?</string>
+    <string name="system_local_server_remove_message">Tím z telefonu smažete Debian, OpenCode a všechny složky projektů v něm.</string>
+    <string name="system_local_server_notification_title">Server OpenCode</string>
+    <string name="system_local_server_notification_installing">Instalace do tohoto telefonu…</string>
+    <string name="system_local_server_notification_starting">Spouštění…</string>
+    <string name="system_local_server_notification_running">Běží na %1$s</string>
+    <string name="system_local_server_notification_stop">Zastavit</string>
+    <string name="system_local_server_china_mirrors">Použít zrcadla v Číně</string>
+    <string name="system_local_server_china_mirrors_note">Stahuje Debian, OpenCode a balíčky ze zrcadel v pevninské Číně. Každé stažení se i tak kontroluje.</string>
+    <string name="system_local_server_storage_note">Povolte serveru otevírat složky v úložišti tohoto telefonu, například Download nebo vaše vlastní projekty.</string>
+    <string name="system_local_server_storage_on">Úložiště tohoto telefonu je na serveru v /sdcard a v jeho domovské složce v ~/sdcard.</string>
+    <string name="system_local_server_allow_storage">Povolit přístup k úložišti</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">Aktualizovat na OpenCode %1$s</string>
+    <string name="system_local_server_background_note">Android může server zastavit, když je obrazovka vypnutá. Povolte aplikaci OpenCode běžet na pozadí, aby server běžel dál.</string>
+    <string name="system_local_server_allow_background">Povolit na pozadí</string>
 </resources>

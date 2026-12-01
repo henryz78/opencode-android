@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">छोडेकै ठाउँबाट जारी राख्नुहोस् वा अर्को कम्प्युटर जोड्नुहोस्।</string>
     <string name="app_connection_enter_manually">सर्भर आफैँ प्रविष्ट गर्नुहोस्</string>
     <string name="app_connection_scan_pairing_code">जोड्ने कोड स्क्यान गर्नुहोस्</string>
+    <string name="app_connection_run_on_this_phone">यो फोनमा चलाउनुहोस्</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">आफ्नो कम्प्युटरमा OpenCode खोलेर सेटिङहरू → जोड्ने मा जानुहोस् वा टर्मिनलमा opencode pair --remote चलाउनुहोस्। त्यसपछि यो %1$s बाट कोड स्क्यान गर्नुहोस्।</string>

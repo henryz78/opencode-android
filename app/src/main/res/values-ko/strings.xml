@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">하던 작업을 이어가거나 다른 컴퓨터와 페어링하세요.</string>
     <string name="app_connection_enter_manually">서버 직접 입력</string>
     <string name="app_connection_scan_pairing_code">페어링 코드 스캔</string>
+    <string name="app_connection_run_on_this_phone">이 휴대전화에서 실행</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">컴퓨터에서 OpenCode를 열고 설정 → 페어링으로 이동하거나, 터미널에서 opencode pair --remote를 실행하세요. 그런 다음 이 %1$s 기기로 코드를 스캔하세요.</string>

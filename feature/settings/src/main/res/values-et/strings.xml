@@ -199,6 +199,7 @@
     <string name="settings_servers_edit_menu">Muuda…</string>
     <string name="settings_servers_remove_menu">Eemalda…</string>
     <string name="settings_servers_add_server">Lisa server</string>
+    <string name="settings_servers_run_on_this_phone">Käivita selles telefonis</string>
     <string name="settings_servers_scan_pairing_code">Skaneeri sidumiskood</string>
     <string name="settings_servers_enter_address">Sisesta aadress</string>
 

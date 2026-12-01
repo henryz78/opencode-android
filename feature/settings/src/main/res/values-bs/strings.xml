@@ -202,6 +202,7 @@
     <string name="settings_servers_edit_menu">Uredi…</string>
     <string name="settings_servers_remove_menu">Ukloni…</string>
     <string name="settings_servers_add_server">Dodaj server</string>
+    <string name="settings_servers_run_on_this_phone">Pokreni na ovom telefonu</string>
     <string name="settings_servers_scan_pairing_code">Skeniraj kod za uparivanje</string>
     <string name="settings_servers_enter_address">Unesi adresu</string>
 

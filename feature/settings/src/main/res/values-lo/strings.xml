@@ -196,6 +196,7 @@
     <string name="settings_servers_edit_menu">ແກ້ໄຂ…</string>
     <string name="settings_servers_remove_menu">ເອົາອອກ…</string>
     <string name="settings_servers_add_server">ເພີ່ມເຊີບເວີ</string>
+    <string name="settings_servers_run_on_this_phone">ແລ່ນໃນໂທລະສັບນີ້</string>
     <string name="settings_servers_scan_pairing_code">ສະແກນລະຫັດຈັບຄູ່</string>
     <string name="settings_servers_enter_address">ໃສ່ທີ່ຢູ່</string>
 

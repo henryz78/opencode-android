@@ -185,4 +185,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">ເລືອກເຊດຊັນ</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">ເຊີບເວີໃນໂທລະສັບນີ້</string>
+    <string name="system_local_server_title">ແລ່ນໃນໂທລະສັບນີ້</string>
+    <string name="system_local_server_explanation">ແລ່ນເຊີບເວີ OpenCode ໃນໂທລະສັບນີ້ ພາຍໃນລະບົບ Debian ຂະໜາດນ້ອຍ ເພື່ອໃຫ້ທ່ານຂຽນໂຄດໄດ້ໂດຍບໍ່ຕ້ອງໃຊ້ຄອມພິວເຕີ. ໂມເດວຍັງເຮັດວຽກຢູ່ໃນຄລາວດ້ວຍກະແຈຂອງຜູ້ໃຫ້ບໍລິການຂອງທ່ານ.</string>
+    <string name="system_local_server_size_note">ດາວໂຫຼດປະມານ 160 MB ແລະ ຕ້ອງການພື້ນທີ່ວ່າງປະມານ 1 GB.</string>
+    <string name="system_local_server_status_unsupported">ໂທລະສັບນີ້ແລ່ນເຊີບເວີບໍ່ໄດ້. ຕ້ອງການໂທລະສັບທີ່ມີໂປຣເຊສເຊີ ARM 64 ບິດ.</string>
+    <string name="system_local_server_status_not_installed">ຍັງບໍ່ໄດ້ຕິດຕັ້ງ</string>
+    <string name="system_local_server_status_stopped">ຢຸດແລ້ວ</string>
+    <string name="system_local_server_status_starting">ກຳລັງເລີ່ມເຊີບເວີ…</string>
+    <string name="system_local_server_status_running">ກຳລັງແລ່ນຢູ່ທີ່ %1$s</string>
+    <string name="system_local_server_step_downloading_system">ກຳລັງດາວໂຫຼດ Debian…</string>
+    <string name="system_local_server_step_unpacking_system">ກຳລັງແຕກໄຟລ໌ Debian…</string>
+    <string name="system_local_server_step_downloading_opencode">ກຳລັງດາວໂຫຼດ OpenCode…</string>
+    <string name="system_local_server_step_installing_packages">ກຳລັງຕິດຕັ້ງ Git ແລະ ເຄື່ອງມືອື່ນໆ…</string>
+    <string name="system_local_server_error_download">ດາວໂຫຼດເຊີບເວີບໍ່ໄດ້. ກວດເບິ່ງການເຊື່ອມຕໍ່ຂອງທ່ານແລ້ວລອງໃໝ່.</string>
+    <string name="system_local_server_error_storage">ພື້ນທີ່ວ່າງບໍ່ພໍສຳລັບຕິດຕັ້ງເຊີບເວີ.</string>
+    <string name="system_local_server_error_packages">ຕິດຕັ້ງເຄື່ອງມືຂອງເຊີບເວີບໍ່ໄດ້.</string>
+    <string name="system_local_server_error_start">ເລີ່ມເຊີບເວີບໍ່ໄດ້.</string>
+    <string name="system_local_server_error_other">ຕິດຕັ້ງເຊີບເວີບໍ່ໄດ້.</string>
+    <string name="system_local_server_error_log_hint">ບັນທຶກຈະສະແດງວ່າມີຫຍັງຜິດພາດ.</string>
+    <string name="system_local_server_install">ຕິດຕັ້ງ</string>
+    <string name="system_local_server_start">ເລີ່ມເຊີບເວີ</string>
+    <string name="system_local_server_stop">ຢຸດເຊີບເວີ</string>
+    <string name="system_local_server_connect">ເຊື່ອມຕໍ່</string>
+    <string name="system_local_server_try_again">ລອງໃໝ່</string>
+    <string name="system_local_server_show_log">ສະແດງບັນທຶກ</string>
+    <string name="system_local_server_hide_log">ເຊື່ອງບັນທຶກ</string>
+    <string name="system_local_server_remove">ເອົາເຊີບເວີອອກ</string>
+    <string name="system_local_server_remove_title">ເອົາເຊີບເວີອອກບໍ?</string>
+    <string name="system_local_server_remove_message">ການນີ້ຈະລຶບ Debian, OpenCode ແລະ ໂຟນເດີໂປຣເຈັກທັງໝົດພາຍໃນອອກຈາກໂທລະສັບນີ້.</string>
+    <string name="system_local_server_notification_title">ເຊີບເວີ OpenCode</string>
+    <string name="system_local_server_notification_installing">ກຳລັງຕິດຕັ້ງໃນໂທລະສັບນີ້…</string>
+    <string name="system_local_server_notification_starting">ກຳລັງເລີ່ມ…</string>
+    <string name="system_local_server_notification_running">ກຳລັງແລ່ນຢູ່ທີ່ %1$s</string>
+    <string name="system_local_server_notification_stop">ຢຸດ</string>
+    <string name="system_local_server_china_mirrors">ໃຊ້ມິເຣີໃນຈີນ</string>
+    <string name="system_local_server_china_mirrors_note">ດາວໂຫຼດ Debian, OpenCode ແລະ ແພັກເກດຈາກມິເຣີໃນຈີນແຜ່ນດິນໃຫຍ່. ທຸກການດາວໂຫຼດຍັງຖືກກວດສອບຢູ່.</string>
+    <string name="system_local_server_storage_note">ອະນຸຍາດໃຫ້ເຊີບເວີເປີດໂຟນເດີໃນບ່ອນຈັດເກັບຂອງໂທລະສັບນີ້ ເຊັ່ນ Download ຫຼື ໂປຣເຈັກຂອງທ່ານເອງ.</string>
+    <string name="system_local_server_storage_on">ບ່ອນຈັດເກັບຂອງໂທລະສັບນີ້ຢູ່ທີ່ /sdcard ໃນເຊີບເວີ ແລະ ຢູ່ທີ່ ~/sdcard ໃນໂຟນເດີຫຼັກຂອງມັນ.</string>
+    <string name="system_local_server_allow_storage">ອະນຸຍາດໃຫ້ເຂົ້າເຖິງບ່ອນຈັດເກັບ</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">ອັບເດດເປັນ OpenCode %1$s</string>
+    <string name="system_local_server_background_note">Android ອາດຢຸດເຊີບເວີໃນຂະນະທີ່ໜ້າຈໍປິດຢູ່. ອະນຸຍາດໃຫ້ OpenCode ເຮັດວຽກໃນພື້ນຫຼັງ ເພື່ອໃຫ້ເຊີບເວີເຮັດວຽກຕໍ່ໄປ.</string>
+    <string name="system_local_server_allow_background">ອະນຸຍາດໃນພື້ນຫຼັງ</string>
 </resources>

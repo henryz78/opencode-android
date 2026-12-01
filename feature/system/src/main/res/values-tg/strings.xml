@@ -198,4 +198,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">Сессияро интихоб кунед</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">Сервер дар ҳамин телефон</string>
+    <string name="system_local_server_title">Дар ҳамин телефон иҷро кардан</string>
+    <string name="system_local_server_explanation">Сервери OpenCode-ро дар ҳамин телефон дар системаи хурди Debian иҷро мекунад, то шумо бе компютер код нависед. Моделҳо мисли пештара дар абр бо калиди провайдери шумо кор мекунанд.</string>
+    <string name="system_local_server_size_note">Тақрибан 160 MB зеркашӣ мекунад ва тақрибан 1 GB ҷои холӣ лозим аст.</string>
+    <string name="system_local_server_status_unsupported">Ин телефон серверро иҷро карда наметавонад. Телефоне бо протсессори 64-битаи ARM лозим аст.</string>
+    <string name="system_local_server_status_not_installed">Насб нашудааст</string>
+    <string name="system_local_server_status_stopped">Қатъ шуд</string>
+    <string name="system_local_server_status_starting">Сервер оғоз мешавад…</string>
+    <string name="system_local_server_status_running">Дар %1$s кор мекунад</string>
+    <string name="system_local_server_step_downloading_system">Debian зеркашӣ мешавад…</string>
+    <string name="system_local_server_step_unpacking_system">Debian кушода мешавад…</string>
+    <string name="system_local_server_step_downloading_opencode">OpenCode зеркашӣ мешавад…</string>
+    <string name="system_local_server_step_installing_packages">Git ва дигар абзорҳо насб мешаванд…</string>
+    <string name="system_local_server_error_download">Серверро зеркашӣ кардан нашуд. Пайвастро санҷед ва аз нав кӯшиш кунед.</string>
+    <string name="system_local_server_error_storage">Барои насб кардани сервер ҷои холӣ кофӣ нест.</string>
+    <string name="system_local_server_error_packages">Абзорҳои серверро насб кардан нашуд.</string>
+    <string name="system_local_server_error_start">Серверро оғоз кардан нашуд.</string>
+    <string name="system_local_server_error_other">Серверро насб кардан нашуд.</string>
+    <string name="system_local_server_error_log_hint">Дар маҷалла дидан мумкин аст, ки чӣ хато шуд.</string>
+    <string name="system_local_server_install">Насб кардан</string>
+    <string name="system_local_server_start">Оғози сервер</string>
+    <string name="system_local_server_stop">Қатъи сервер</string>
+    <string name="system_local_server_connect">Пайваст кунед</string>
+    <string name="system_local_server_try_again">Аз нав кӯшиш кунед</string>
+    <string name="system_local_server_show_log">Нишон додани маҷалла</string>
+    <string name="system_local_server_hide_log">Пинҳон кардани маҷалла</string>
+    <string name="system_local_server_remove">Хориҷ кардани сервер</string>
+    <string name="system_local_server_remove_title">Сервер хориҷ карда шавад?</string>
+    <string name="system_local_server_remove_message">Ин амал Debian, OpenCode ва ҳамаи ҷузвдонҳои лоиҳаҳои дохили онро аз телефон нест мекунад.</string>
+    <string name="system_local_server_notification_title">Сервери OpenCode</string>
+    <string name="system_local_server_notification_installing">Дар ҳамин телефон насб мешавад…</string>
+    <string name="system_local_server_notification_starting">Оғоз мешавад…</string>
+    <string name="system_local_server_notification_running">Дар %1$s кор мекунад</string>
+    <string name="system_local_server_notification_stop">Қатъ кардан</string>
+    <string name="system_local_server_china_mirrors">Истифодаи оинаҳо дар Чин</string>
+    <string name="system_local_server_china_mirrors_note">Debian, OpenCode ва бастаҳоро аз серверҳои оинавӣ дар Чини материкӣ зеркашӣ мекунад. Ҳар як зеркашӣ ба ҳар ҳол санҷида мешавад.</string>
+    <string name="system_local_server_storage_note">Ба сервер иҷозат диҳед, ки ҷузвдонҳоро дар хотираи ин телефон кушояд, масалан Download ё лоиҳаҳои худатон.</string>
+    <string name="system_local_server_storage_on">Хотираи ин телефон дар сервер дар /sdcard ва дар ҷузвдони хонагии он дар ~/sdcard ҷойгир аст.</string>
+    <string name="system_local_server_allow_storage">Иҷозати дастрасӣ ба хотира</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">Навсозӣ то OpenCode %1$s</string>
+    <string name="system_local_server_background_note">Вақте ки экран хомӯш аст, Android метавонад серверро қатъ кунад. Ба OpenCode иҷозат диҳед, ки дар замина кор кунад, то сервер кор карданро давом диҳад.</string>
+    <string name="system_local_server_allow_background">Иҷозат дар замина</string>
 </resources>

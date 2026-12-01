@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">Vazhdo aty ku e le ose çifto një kompjuter tjetër.</string>
     <string name="app_connection_enter_manually">Shto një server manualisht</string>
     <string name="app_connection_scan_pairing_code">Skano kodin e çiftimit</string>
+    <string name="app_connection_run_on_this_phone">Ekzekuto në këtë telefon</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">Në kompjuter, hap OpenCode dhe shko te Cilësimet → Çiftimi, ose ekzekuto opencode pair --remote në një terminal. Pastaj skano kodin me këtë %1$s.</string>

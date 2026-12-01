@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">Tiếp tục từ chỗ đã dừng hoặc ghép cặp với máy tính khác.</string>
     <string name="app_connection_enter_manually">Nhập máy chủ thủ công</string>
     <string name="app_connection_scan_pairing_code">Quét mã ghép cặp</string>
+    <string name="app_connection_run_on_this_phone">Chạy trên điện thoại này</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">Trên máy tính, mở OpenCode rồi vào Cài đặt → Ghép cặp, hoặc chạy opencode pair --remote trong terminal. Sau đó dùng %1$s này để quét mã.</string>

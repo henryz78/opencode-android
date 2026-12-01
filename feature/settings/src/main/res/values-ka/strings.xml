@@ -199,6 +199,7 @@
     <string name="settings_servers_edit_menu">რედაქტირება…</string>
     <string name="settings_servers_remove_menu">წაშლა…</string>
     <string name="settings_servers_add_server">სერვერის დამატება</string>
+    <string name="settings_servers_run_on_this_phone">ამ ტელეფონზე გაშვება</string>
     <string name="settings_servers_scan_pairing_code">დაწყვილების კოდის სკანირება</string>
     <string name="settings_servers_enter_address">მისამართის შეყვანა</string>
 

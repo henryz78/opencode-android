@@ -185,4 +185,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">ལཱ་ཡུན་གདམ་ཁ་རྐྱབས།</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">འགྲུལ་འཕྲིན་འདི་གུ་ཡོད་པའི་སར་བར།</string>
+    <string name="system_local_server_title">འགྲུལ་འཕྲིན་འདི་གུ་གཡོག་བཀོལ།</string>
+    <string name="system_local_server_explanation">OpenCode སར་བར་འདི་ འགྲུལ་འཕྲིན་འདི་གུ་ Debian རིམ་ལུགས་ཆུང་ཀུ་ཅིག་ནང་ གཡོག་བཀོལཝ་ཨིན་ དེ་འབདཝ་ལས་ གློག་རིག་མེད་རུང་ ཀོཌ་འབྲི་ཚུགས། དཔེ་གཞི་ཚུ་ ད་ལྟོ་ཡང་ ཁྱོད་ཀྱི་བྱིན་མི་གི་ལྡེ་མིག་གིས་ སྤྲིན་ནང་ལཱ་འབདཝ་ཨིན།</string>
+    <string name="system_local_server_size_note">MB 160 དེ་ཅིག་ ཕབ་ལེན་འབདཝ་ཨིནམ་དང་ GB 1 དེ་ཅིག་གི་ བང་མཛོད་སྟོངམ་ དགོཔ་ཨིན།</string>
+    <string name="system_local_server_status_unsupported">འགྲུལ་འཕྲིན་འདི་གིས་ སར་བར་གཡོག་བཀོལ་མི་ཚུགས། བིཊ་ 64 ARM ལས་སྣོན་འཕྲུལ་ཆས་ཡོད་པའི་ འགྲུལ་འཕྲིན་དགོ།</string>
+    <string name="system_local_server_status_not_installed">གཞི་བཙུགས་མ་འབད་བས།</string>
+    <string name="system_local_server_status_stopped">བཀག་ཡོདཔ།</string>
+    <string name="system_local_server_status_starting">སར་བར་འགོ་བཙུགས་དོ…</string>
+    <string name="system_local_server_status_running">%1$s ནང་ལཱ་འབད་དོ།</string>
+    <string name="system_local_server_step_downloading_system">Debian ཕབ་ལེན་འབད་དོ…</string>
+    <string name="system_local_server_step_unpacking_system">Debian ཁ་ཕྱེ་དོ…</string>
+    <string name="system_local_server_step_downloading_opencode">OpenCode ཕབ་ལེན་འབད་དོ…</string>
+    <string name="system_local_server_step_installing_packages">Git དང་ ལག་ཆས་གཞན་ཚུ་ གཞི་བཙུགས་འབད་དོ…</string>
+    <string name="system_local_server_error_download">སར་བར་ཕབ་ལེན་འབད་མ་ཚུགས། ཁྱོད་ཀྱི་མཐུད་ལམ་ཞིབ་དཔྱད་འབད་ཞིནམ་ལས་ ལོག་སྟེ་འབད་རྩོལ་བསྐྱེད།</string>
+    <string name="system_local_server_error_storage">སར་བར་གཞི་བཙུགས་འབད་ནིའི་དོན་ལུ་ བང་མཛོད་སྟོངམ་ལངམ་མེད།</string>
+    <string name="system_local_server_error_packages">སར་བར་གྱི་ལག་ཆས་ཚུ་ གཞི་བཙུགས་འབད་མ་ཚུགས།</string>
+    <string name="system_local_server_error_start">སར་བར་འགོ་བཙུགས་མ་ཚུགས།</string>
+    <string name="system_local_server_error_other">སར་བར་གཞི་བཙུགས་འབད་མ་ཚུགས།</string>
+    <string name="system_local_server_error_log_hint">ག་ཅི་འཛོལ་ཡི་ག་ཟེར་ དྲན་ཐོ་ནང་མཐོང་།</string>
+    <string name="system_local_server_install">གཞི་བཙུགས།</string>
+    <string name="system_local_server_start">སར་བར་འགོ་བཙུགས།</string>
+    <string name="system_local_server_stop">སར་བར་བཀག</string>
+    <string name="system_local_server_connect">མཐུད།</string>
+    <string name="system_local_server_try_again">བསྐྱར་དུ་ཚོད་ལྟ་</string>
+    <string name="system_local_server_show_log">དྲན་ཐོ་སྟོན།</string>
+    <string name="system_local_server_hide_log">དྲན་ཐོ་སྦ།</string>
+    <string name="system_local_server_remove">སར་བར་རྩ་བསྐྲད་གཏང་།</string>
+    <string name="system_local_server_remove_title">སར་བར་རྩ་བསྐྲད་གཏང་ནི་ཨིན་ན?</string>
+    <string name="system_local_server_remove_message">འདི་གིས་ འགྲུལ་འཕྲིན་འདི་ནང་ལས་ Debian དང་ OpenCode དེ་ལས་ དེའི་ནང་གི་ ལས་འགུལ་སྣོད་འཛིན་ཆ་མཉམ་ བཏོན་གཏངམ་ཨིན།</string>
+    <string name="system_local_server_notification_title">OpenCode སར་བར།</string>
+    <string name="system_local_server_notification_installing">འགྲུལ་འཕྲིན་འདི་གུ་ གཞི་བཙུགས་འབད་དོ…</string>
+    <string name="system_local_server_notification_starting">འགོ་བཙུགས་དོ…</string>
+    <string name="system_local_server_notification_running">%1$s ནང་ལཱ་འབད་དོ།</string>
+    <string name="system_local_server_notification_stop">བཀག་པ</string>
+    <string name="system_local_server_china_mirrors">རྒྱ་ནག་ནང་གི་ མེ་ལོང་སར་བར་ལག་ལེན་འཐབ།</string>
+    <string name="system_local_server_china_mirrors_note">Debian དང་ OpenCode དེ་ལས་ ཐུམ་སྒྲིལ་ཚུ་ རྒྱ་ནག་ས་གཞི་ཆེན་པོའི་ མེ་ལོང་སར་བར་ལས་ ཕབ་ལེན་འབདཝ་ཨིན། ཕབ་ལེན་རེ་རེ་ ད་ལྟོ་ཡང་ ཞིབ་དཔྱད་འབདཝ་ཨིན།</string>
+    <string name="system_local_server_storage_note">སར་བར་འདི་ལུ་ འགྲུལ་འཕྲིན་འདི་གི་བང་མཛོད་ནང་གི་ སྣོད་འཛིན་ཚུ་ དཔེར་ན་ Download ཡང་ན་ ཁྱོད་རའི་ལས་འགུལ་ཚུ་ ཁ་ཕྱེ་བཅུག</string>
+    <string name="system_local_server_storage_on">འགྲུལ་འཕྲིན་འདི་གི་བང་མཛོད་འདི་ སར་བར་གུ་ /sdcard ནང་ དེའི་ཁྱིམ་གྱི་སྣོད་འཛིན་ནང་ ~/sdcard ནང་ཡོདཔ་ཨིན།</string>
+    <string name="system_local_server_allow_storage">བང་མཛོད་ལུ་ འཛུལ་སྤྱོད་འབད་བཅུག</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">OpenCode %1$s ལུ་ དུས་མཐུན་བཟོ།</string>
+    <string name="system_local_server_background_note">གསལ་གཞི་བསྡམས་ཡོད་པའི་སྐབས་ Android གིས་ སར་བར་བཀག་འོང་། སར་བར་མཐུད་དེ་ལཱ་འབད་ནིའི་དོན་ལུ་ OpenCode རྒྱབ་གཞི་ནང་ གཡོག་བཀོལ་བཅུག</string>
+    <string name="system_local_server_allow_background">རྒྱབ་གཞི་ནང་ ཆོག་ཐམ་བྱིན།</string>
 </resources>

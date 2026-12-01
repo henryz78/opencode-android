@@ -198,4 +198,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">Sessiýa saýlaň</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">Bu telefondaky serwer</string>
+    <string name="system_local_server_title">Bu telefonda işlet</string>
+    <string name="system_local_server_explanation">OpenCode serwerini bu telefonda kiçi Debian ulgamynda işledýär, şeýlelikde kompýutersiz kod ýazyp bilersiňiz. Modeller öňküsi ýaly bulutda üpjün edijiňiziň açary bilen işleýär.</string>
+    <string name="system_local_server_size_note">Takmynan 160 MB ýükleýär we takmynan 1 GB boş ýer gerek.</string>
+    <string name="system_local_server_status_unsupported">Bu telefon serweri işledip bilmeýär. 64 bitli ARM prosessorly telefon gerek.</string>
+    <string name="system_local_server_status_not_installed">Gurnalmadyk</string>
+    <string name="system_local_server_status_stopped">Saklandy</string>
+    <string name="system_local_server_status_starting">Serwer işe girizilýär…</string>
+    <string name="system_local_server_status_running">%1$s salgysynda işleýär</string>
+    <string name="system_local_server_step_downloading_system">Debian ýüklenýär…</string>
+    <string name="system_local_server_step_unpacking_system">Debian açylýar…</string>
+    <string name="system_local_server_step_downloading_opencode">OpenCode ýüklenýär…</string>
+    <string name="system_local_server_step_installing_packages">Git we beýleki gurallar gurnalýar…</string>
+    <string name="system_local_server_error_download">Serweri ýükläp bolmady. Baglanyşygyňyzy barlaň we täzeden synanyşyň.</string>
+    <string name="system_local_server_error_storage">Serweri gurnamak üçin ýeterlik boş ýer ýok.</string>
+    <string name="system_local_server_error_packages">Serweriň gurallaryny gurnap bolmady.</string>
+    <string name="system_local_server_error_start">Serweri işe girizip bolmady.</string>
+    <string name="system_local_server_error_other">Serweri gurnap bolmady.</string>
+    <string name="system_local_server_error_log_hint">Näme ýalňyş gidendigini žurnalda görüp bilersiňiz.</string>
+    <string name="system_local_server_install">Gurna</string>
+    <string name="system_local_server_start">Serweri işe gir</string>
+    <string name="system_local_server_stop">Serweri sakla</string>
+    <string name="system_local_server_connect">Birikdiriň</string>
+    <string name="system_local_server_try_again">Täzeden synanyş</string>
+    <string name="system_local_server_show_log">Žurnaly görkez</string>
+    <string name="system_local_server_hide_log">Žurnaly gizle</string>
+    <string name="system_local_server_remove">Serweri aýyr</string>
+    <string name="system_local_server_remove_title">Serwer aýrylsynmy?</string>
+    <string name="system_local_server_remove_message">Bu telefondan Debiany, OpenCode-y we onuň içindäki ähli taslama bukjalaryny pozýar.</string>
+    <string name="system_local_server_notification_title">OpenCode serweri</string>
+    <string name="system_local_server_notification_installing">Bu telefona gurnalýar…</string>
+    <string name="system_local_server_notification_starting">Işe girizilýär…</string>
+    <string name="system_local_server_notification_running">%1$s salgysynda işleýär</string>
+    <string name="system_local_server_notification_stop">Sakla</string>
+    <string name="system_local_server_china_mirrors">Hytaýdaky aýna serwerleri ulan</string>
+    <string name="system_local_server_china_mirrors_note">Debiany, OpenCode-y we paketleri materik Hytaýdaky aýna serwerlerden ýükleýär. Her ýükleme ýene-de barlanýar.</string>
+    <string name="system_local_server_storage_note">Serwere bu telefonyň ýadyndaky bukjalary, mysal üçin, Download-y ýa-da öz taslamalaryňyzy açmaga rugsat beriň.</string>
+    <string name="system_local_server_storage_on">Bu telefonyň ýady serwerde /sdcard, onuň öý bukjasynda bolsa ~/sdcard ýerleşýär.</string>
+    <string name="system_local_server_allow_storage">Ýada girmäge rugsat ber</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">OpenCode %1$s wersiýasyna täzele</string>
+    <string name="system_local_server_background_note">Ekran öçük wagty Android serweri saklap biler. Işlemegini dowam etdirmek üçin OpenCode-a fonda işlemäge rugsat beriň.</string>
+    <string name="system_local_server_allow_background">Fonda rugsat ber</string>
 </resources>

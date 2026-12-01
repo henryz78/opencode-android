@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">නැවැත්වූ තැනින් දිගටම කරගෙන යන්න, නැත්නම් වෙනත් පරිගණකයක් යුගල කරන්න.</string>
     <string name="app_connection_enter_manually">සේවාදායකයක් අතින් ඇතුළත් කරන්න</string>
     <string name="app_connection_scan_pairing_code">යුගල කිරීමේ කේතය පරිලෝකනය කරන්න</string>
+    <string name="app_connection_run_on_this_phone">මෙම දුරකථනයේ ධාවනය කරන්න</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">ඔබේ පරිගණකයේ OpenCode විවෘත කර සැකසීම් → යුගල කිරීම වෙත යන්න, නැත්නම් පර්යන්තයක opencode pair --remote ධාවනය කරන්න. ඉන්පසු මෙම %1$s එකෙන් කේතය පරිලෝකනය කරන්න.</string>

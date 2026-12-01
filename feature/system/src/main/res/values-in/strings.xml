@@ -185,4 +185,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">Pilih sesi</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">Server di ponsel ini</string>
+    <string name="system_local_server_title">Jalankan di ponsel ini</string>
+    <string name="system_local_server_explanation">Menjalankan server OpenCode di ponsel ini, dalam sistem Debian kecil, sehingga Anda bisa coding tanpa komputer. Model tetap berjalan di cloud dengan kunci penyedia Anda.</string>
+    <string name="system_local_server_size_note">Mengunduh sekitar 160 MB dan memerlukan sekitar 1 GB ruang penyimpanan kosong.</string>
+    <string name="system_local_server_status_unsupported">Ponsel ini tidak dapat menjalankan server. Diperlukan ponsel dengan prosesor ARM 64-bit.</string>
+    <string name="system_local_server_status_not_installed">Belum diinstal</string>
+    <string name="system_local_server_status_stopped">Dihentikan</string>
+    <string name="system_local_server_status_starting">Memulai server…</string>
+    <string name="system_local_server_status_running">Berjalan di %1$s</string>
+    <string name="system_local_server_step_downloading_system">Mengunduh Debian…</string>
+    <string name="system_local_server_step_unpacking_system">Mengekstrak Debian…</string>
+    <string name="system_local_server_step_downloading_opencode">Mengunduh OpenCode…</string>
+    <string name="system_local_server_step_installing_packages">Menginstal Git dan alat lainnya…</string>
+    <string name="system_local_server_error_download">Tidak dapat mengunduh server. Periksa koneksi Anda, lalu coba lagi.</string>
+    <string name="system_local_server_error_storage">Ruang penyimpanan kosong tidak cukup untuk menginstal server.</string>
+    <string name="system_local_server_error_packages">Tidak dapat menginstal alat server.</string>
+    <string name="system_local_server_error_start">Tidak dapat memulai server.</string>
+    <string name="system_local_server_error_other">Tidak dapat menginstal server.</string>
+    <string name="system_local_server_error_log_hint">Log menunjukkan apa yang salah.</string>
+    <string name="system_local_server_install">Instal</string>
+    <string name="system_local_server_start">Mulai server</string>
+    <string name="system_local_server_stop">Hentikan server</string>
+    <string name="system_local_server_connect">Hubungkan</string>
+    <string name="system_local_server_try_again">Coba lagi</string>
+    <string name="system_local_server_show_log">Tampilkan log</string>
+    <string name="system_local_server_hide_log">Sembunyikan log</string>
+    <string name="system_local_server_remove">Hapus server</string>
+    <string name="system_local_server_remove_title">Hapus server?</string>
+    <string name="system_local_server_remove_message">Tindakan ini menghapus Debian, OpenCode, dan semua folder proyek di dalamnya dari ponsel ini.</string>
+    <string name="system_local_server_notification_title">Server OpenCode</string>
+    <string name="system_local_server_notification_installing">Menginstal di ponsel ini…</string>
+    <string name="system_local_server_notification_starting">Memulai…</string>
+    <string name="system_local_server_notification_running">Berjalan di %1$s</string>
+    <string name="system_local_server_notification_stop">Hentikan</string>
+    <string name="system_local_server_china_mirrors">Gunakan mirror di Tiongkok</string>
+    <string name="system_local_server_china_mirrors_note">Mengunduh Debian, OpenCode, dan paket dari mirror di Tiongkok daratan. Setiap unduhan tetap diperiksa.</string>
+    <string name="system_local_server_storage_note">Izinkan server membuka folder di penyimpanan ponsel ini, seperti Download atau proyek Anda sendiri.</string>
+    <string name="system_local_server_storage_on">Penyimpanan ponsel ini ada di /sdcard pada server, dan di ~/sdcard di folder home-nya.</string>
+    <string name="system_local_server_allow_storage">Izinkan akses ke penyimpanan</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">Perbarui ke OpenCode %1$s</string>
+    <string name="system_local_server_background_note">Android dapat menghentikan server saat layar mati. Izinkan OpenCode berjalan di latar belakang agar server tetap berjalan.</string>
+    <string name="system_local_server_allow_background">Izinkan di latar belakang</string>
 </resources>

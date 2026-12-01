@@ -202,6 +202,7 @@
     <string name="settings_servers_edit_menu">Editează…</string>
     <string name="settings_servers_remove_menu">Elimină…</string>
     <string name="settings_servers_add_server">Adaugă server</string>
+    <string name="settings_servers_run_on_this_phone">Rulează pe acest telefon</string>
     <string name="settings_servers_scan_pairing_code">Scanează codul de asociere</string>
     <string name="settings_servers_enter_address">Introdu adresa</string>
 

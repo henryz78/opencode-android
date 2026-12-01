@@ -199,6 +199,7 @@
     <string name="settings_servers_edit_menu">አርትዕ…</string>
     <string name="settings_servers_remove_menu">አስወግድ…</string>
     <string name="settings_servers_add_server">አገልጋይ አክል</string>
+    <string name="settings_servers_run_on_this_phone">በዚህ ስልክ ላይ አሂድ</string>
     <string name="settings_servers_scan_pairing_code">የማጣመሪያ ኮድ ይቃኙ</string>
     <string name="settings_servers_enter_address">አድራሻ አስገባ</string>
 

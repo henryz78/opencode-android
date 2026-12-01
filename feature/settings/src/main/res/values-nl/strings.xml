@@ -199,6 +199,7 @@
     <string name="settings_servers_edit_menu">Bewerken…</string>
     <string name="settings_servers_remove_menu">Verwijderen…</string>
     <string name="settings_servers_add_server">Server toevoegen</string>
+    <string name="settings_servers_run_on_this_phone">Op deze telefoon uitvoeren</string>
     <string name="settings_servers_scan_pairing_code">Koppelcode scannen</string>
     <string name="settings_servers_enter_address">Adres invoeren</string>
 

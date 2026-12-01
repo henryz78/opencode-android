@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">Continuă de unde ai rămas sau asociază alt computer.</string>
     <string name="app_connection_enter_manually">Introdu un server manual</string>
     <string name="app_connection_scan_pairing_code">Scanează codul de asociere</string>
+    <string name="app_connection_run_on_this_phone">Rulează pe acest telefon</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">Pe computer, deschide OpenCode și mergi la Setări → Asociere sau rulează opencode pair --remote într-un terminal. Apoi scanează codul cu acest %1$s.</string>

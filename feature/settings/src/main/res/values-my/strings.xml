@@ -196,6 +196,7 @@
     <string name="settings_servers_edit_menu">တည်းဖြတ်ပါ…</string>
     <string name="settings_servers_remove_menu">ဖယ်ရှားပါ…</string>
     <string name="settings_servers_add_server">ဆာဗာထည့်ပါ။</string>
+    <string name="settings_servers_run_on_this_phone">ဤဖုန်းတွင် လုပ်ဆောင်ရန်</string>
     <string name="settings_servers_scan_pairing_code">တွဲချိတ်ကုဒ်ကို စကင်ဖတ်ပါ</string>
     <string name="settings_servers_enter_address">လိပ်စာ ရိုက်ထည့်ပါ</string>
 

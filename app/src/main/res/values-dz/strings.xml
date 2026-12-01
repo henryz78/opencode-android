@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">བཞག་ས་ལས་འཕྲོ་མཐུད་ ཡང་ན་གློག་རིག་གཞན་ཅིག་དང་ཆ་སྒྲིག་འབད།</string>
     <string name="app_connection_enter_manually">སར་བར་ལག་ཐོག་ལས་བཙུགས།</string>
     <string name="app_connection_scan_pairing_code">ཆ་སྒྲིག་ཨང་རྟགས་པར་བཤུས།</string>
+    <string name="app_connection_run_on_this_phone">འགྲུལ་འཕྲིན་འདི་གུ་གཡོག་བཀོལ།</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">ཁྱོད་རའི་གློག་རིག་ནང་ OpenCode ཁ་ཕྱེ་སྟེ་ སྒྲིག་སྟངས་ཚུ། → ཆ་སྒྲིག་ ནང་འགྱོ་ ཡང་ན་ ཊར་མི་ནཱལ་ནང་ opencode pair --remote གཡོག་བཀོལ། དེ་ལས་ %1$s འདི་གིས་ཨང་རྟགས་པར་བཤུས།</string>

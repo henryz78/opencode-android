@@ -185,4 +185,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">세션 선택</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">이 휴대전화의 서버</string>
+    <string name="system_local_server_title">이 휴대전화에서 실행</string>
+    <string name="system_local_server_explanation">이 휴대전화의 작은 Debian 시스템에서 OpenCode 서버를 실행하므로 컴퓨터 없이도 코딩할 수 있습니다. 모델은 계속 클라우드에서 제공업체의 키로 실행됩니다.</string>
+    <string name="system_local_server_size_note">약 160MB를 다운로드하며 약 1GB의 여유 저장 공간이 필요합니다.</string>
+    <string name="system_local_server_status_unsupported">이 휴대전화에서는 서버를 실행할 수 없습니다. 64비트 ARM 프로세서가 탑재된 휴대전화가 필요합니다.</string>
+    <string name="system_local_server_status_not_installed">설치되지 않음</string>
+    <string name="system_local_server_status_stopped">중지됨</string>
+    <string name="system_local_server_status_starting">서버를 시작하는 중…</string>
+    <string name="system_local_server_status_running">%1$s에서 실행 중</string>
+    <string name="system_local_server_step_downloading_system">Debian 다운로드 중…</string>
+    <string name="system_local_server_step_unpacking_system">Debian 압축 해제 중…</string>
+    <string name="system_local_server_step_downloading_opencode">OpenCode 다운로드 중…</string>
+    <string name="system_local_server_step_installing_packages">Git 및 기타 도구 설치 중…</string>
+    <string name="system_local_server_error_download">서버를 다운로드할 수 없습니다. 연결을 확인하고 다시 시도하세요.</string>
+    <string name="system_local_server_error_storage">서버를 설치할 여유 저장 공간이 부족합니다.</string>
+    <string name="system_local_server_error_packages">서버의 도구를 설치할 수 없습니다.</string>
+    <string name="system_local_server_error_start">서버를 시작할 수 없습니다.</string>
+    <string name="system_local_server_error_other">서버를 설치할 수 없습니다.</string>
+    <string name="system_local_server_error_log_hint">로그에서 무엇이 잘못되었는지 확인할 수 있습니다.</string>
+    <string name="system_local_server_install">설치</string>
+    <string name="system_local_server_start">서버 시작</string>
+    <string name="system_local_server_stop">서버 중지</string>
+    <string name="system_local_server_connect">연결</string>
+    <string name="system_local_server_try_again">다시 시도</string>
+    <string name="system_local_server_show_log">로그 보기</string>
+    <string name="system_local_server_hide_log">로그 숨기기</string>
+    <string name="system_local_server_remove">서버 제거</string>
+    <string name="system_local_server_remove_title">서버를 제거할까요?</string>
+    <string name="system_local_server_remove_message">이 휴대전화에서 Debian, OpenCode 및 그 안의 모든 프로젝트 폴더가 삭제됩니다.</string>
+    <string name="system_local_server_notification_title">OpenCode 서버</string>
+    <string name="system_local_server_notification_installing">이 휴대전화에 설치 중…</string>
+    <string name="system_local_server_notification_starting">시작 중…</string>
+    <string name="system_local_server_notification_running">%1$s에서 실행 중</string>
+    <string name="system_local_server_notification_stop">중지</string>
+    <string name="system_local_server_china_mirrors">중국 미러 사용</string>
+    <string name="system_local_server_china_mirrors_note">Debian, OpenCode 및 패키지를 중국 본토의 미러에서 다운로드합니다. 모든 다운로드는 여전히 검증됩니다.</string>
+    <string name="system_local_server_storage_note">서버가 이 휴대전화 저장소의 폴더(예: Download 또는 내 프로젝트)를 열 수 있도록 허용하세요.</string>
+    <string name="system_local_server_storage_on">이 휴대전화의 저장소는 서버의 /sdcard와 홈 폴더의 ~/sdcard에 있습니다.</string>
+    <string name="system_local_server_allow_storage">저장소 접근 허용</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">OpenCode %1$s(으)로 업데이트</string>
+    <string name="system_local_server_background_note">화면이 꺼져 있는 동안 Android가 서버를 중지할 수 있습니다. 계속 실행되도록 OpenCode의 백그라운드 실행을 허용하세요.</string>
+    <string name="system_local_server_allow_background">백그라운드 허용</string>
 </resources>

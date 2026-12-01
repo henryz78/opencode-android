@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">განაგრძეთ იქიდან, სადაც შეჩერდით, ან დააწყვილეთ სხვა კომპიუტერი.</string>
     <string name="app_connection_enter_manually">სერვერის ხელით შეყვანა</string>
     <string name="app_connection_scan_pairing_code">დაწყვილების კოდის სკანირება</string>
+    <string name="app_connection_run_on_this_phone">ამ ტელეფონზე გაშვება</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">კომპიუტერზე გახსენით OpenCode და გადადით პარამეტრები → დაწყვილება, ან ტერმინალში გაუშვით opencode pair --remote. შემდეგ დაასკანირეთ კოდი ამ %1$s-ით.</string>

@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">Halt fram, har tú slepti, ella para eina aðra teldu.</string>
     <string name="app_connection_enter_manually">Skriva ambætara inn sjálv/ur</string>
     <string name="app_connection_scan_pairing_code">Skanna paringarkotu</string>
+    <string name="app_connection_run_on_this_phone">Koyr á hesi telefonini</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">Opna OpenCode á telduni og far til Innstillingar → Paring, ella koyr opencode pair --remote í eini farstøð. Skanna síðani kotuna við hesum %1$s.</string>

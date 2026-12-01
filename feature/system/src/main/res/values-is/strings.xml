@@ -198,4 +198,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">Veldu setu</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">Netþjónn í þessum síma</string>
+    <string name="system_local_server_title">Keyra í þessum síma</string>
+    <string name="system_local_server_explanation">Keyrir OpenCode-netþjóninn í þessum síma, í litlu Debian-kerfi, svo þú getir forritað án tölvu. Líkönin keyra áfram í skýinu með lykli þjónustuveitunnar þinnar.</string>
+    <string name="system_local_server_size_note">Sækir um 160 MB og þarf um 1 GB af lausu geymsluplássi.</string>
+    <string name="system_local_server_status_unsupported">Þessi sími getur ekki keyrt netþjóninn. Það þarf síma með 64 bita ARM-örgjörva.</string>
+    <string name="system_local_server_status_not_installed">Ekki uppsett</string>
+    <string name="system_local_server_status_stopped">Stöðvaður</string>
+    <string name="system_local_server_status_starting">Ræsir netþjóninn…</string>
+    <string name="system_local_server_status_running">Keyrir á %1$s</string>
+    <string name="system_local_server_step_downloading_system">Sækir Debian…</string>
+    <string name="system_local_server_step_unpacking_system">Afþjappar Debian…</string>
+    <string name="system_local_server_step_downloading_opencode">Sækir OpenCode…</string>
+    <string name="system_local_server_step_installing_packages">Setur upp Git og önnur verkfæri…</string>
+    <string name="system_local_server_error_download">Ekki tókst að sækja netþjóninn. Athugaðu tenginguna og reyndu aftur.</string>
+    <string name="system_local_server_error_storage">Ekki er nægt laust geymslupláss til að setja upp netþjóninn.</string>
+    <string name="system_local_server_error_packages">Ekki tókst að setja upp verkfæri netþjónsins.</string>
+    <string name="system_local_server_error_start">Ekki tókst að ræsa netþjóninn.</string>
+    <string name="system_local_server_error_other">Ekki tókst að setja upp netþjóninn.</string>
+    <string name="system_local_server_error_log_hint">Í annálnum sést hvað fór úrskeiðis.</string>
+    <string name="system_local_server_install">Setja upp</string>
+    <string name="system_local_server_start">Ræsa netþjón</string>
+    <string name="system_local_server_stop">Stöðva netþjón</string>
+    <string name="system_local_server_connect">Tengjast</string>
+    <string name="system_local_server_try_again">Reyndu aftur</string>
+    <string name="system_local_server_show_log">Sýna annál</string>
+    <string name="system_local_server_hide_log">Fela annál</string>
+    <string name="system_local_server_remove">Fjarlægja netþjón</string>
+    <string name="system_local_server_remove_title">Fjarlægja netþjóninn?</string>
+    <string name="system_local_server_remove_message">Þetta eyðir Debian, OpenCode og öllum verkefnamöppum í honum úr símanum.</string>
+    <string name="system_local_server_notification_title">OpenCode-netþjónn</string>
+    <string name="system_local_server_notification_installing">Setur upp í þessum síma…</string>
+    <string name="system_local_server_notification_starting">Ræsir…</string>
+    <string name="system_local_server_notification_running">Keyrir á %1$s</string>
+    <string name="system_local_server_notification_stop">Stöðva</string>
+    <string name="system_local_server_china_mirrors">Nota spegla í Kína</string>
+    <string name="system_local_server_china_mirrors_note">Sækir Debian, OpenCode og pakka frá speglum á meginlandi Kína. Hvert niðurhal er samt athugað.</string>
+    <string name="system_local_server_storage_note">Leyfðu netþjóninum að opna möppur í geymslu símans, eins og Download eða þín eigin verkefni.</string>
+    <string name="system_local_server_storage_on">Geymsla símans er í /sdcard á netþjóninum og í ~/sdcard í heimamöppu hans.</string>
+    <string name="system_local_server_allow_storage">Leyfa aðgang að geymslu</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">Uppfæra í OpenCode %1$s</string>
+    <string name="system_local_server_background_note">Android getur stöðvað netþjóninn á meðan slökkt er á skjánum. Leyfðu OpenCode að keyra í bakgrunni svo hann haldi áfram.</string>
+    <string name="system_local_server_allow_background">Leyfa í bakgrunni</string>
 </resources>

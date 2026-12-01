@@ -196,6 +196,7 @@
     <string name="settings_servers_edit_menu">Sunting…</string>
     <string name="settings_servers_remove_menu">Hapus…</string>
     <string name="settings_servers_add_server">Tambah server</string>
+    <string name="settings_servers_run_on_this_phone">Jalankan di ponsel ini</string>
     <string name="settings_servers_scan_pairing_code">Pindai kode pemasangan</string>
     <string name="settings_servers_enter_address">Masukkan alamat</string>
 

@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">Продължете оттам, докъдето стигнахте, или сдвоете друг компютър.</string>
     <string name="app_connection_enter_manually">Ръчно въвеждане на сървър</string>
     <string name="app_connection_scan_pairing_code">Сканиране на код за сдвояване</string>
+    <string name="app_connection_run_on_this_phone">Стартиране на този телефон</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">На компютъра отворете OpenCode и отидете в Настройки → Сдвояване или изпълнете opencode pair --remote в терминал. След това сканирайте кода с този %1$s.</string>
