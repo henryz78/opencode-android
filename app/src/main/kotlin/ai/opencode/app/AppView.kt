@@ -15,6 +15,7 @@ import ai.opencode.core.motion.MotionRole
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.sharing.ExperimentalFeature
 import ai.opencode.core.sharing.shared
+import ai.opencode.core.store.PresentationAction
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
 import ai.opencode.core.store.rememberScope
@@ -43,6 +44,9 @@ import ai.opencode.feature.settings.onboarding.WelcomeFeature
 import ai.opencode.feature.settings.onboarding.WelcomeView
 import ai.opencode.feature.settings.servers.PairingScannerView
 import ai.opencode.feature.system.clienttools.ClientToolsFeature
+import ai.opencode.feature.system.localserver.LocalServerClient
+import ai.opencode.feature.system.localserver.LocalServerFeature
+import ai.opencode.feature.system.localserver.LocalServerSheet
 import ai.opencode.feature.transcript.TranscriptMediaProviders
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.clienttools.ClientTool
@@ -167,6 +171,7 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
     val hasHome by store.observe { it.home != null }
     val isEditingServer by store.observe { it.isEditingServer }
     val isScanning by store.observe { it.isScanningPairingCode }
+    val isRunningLocalServer by store.observe { it.localServer != null }
     val hasSavedServers by store.observe { it.savedServers.value.isNotEmpty() }
     val welcomePreview by remember { shared(ExperimentalFeature.welcomePreview.key).flow }.collectAsState()
     val showsWelcome = !hasSavedServers && ExperimentalFeature.welcomePreview.isActive(welcomePreview)
@@ -200,6 +205,7 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
             // Over Home too: the drawer adds and edits servers without leaving it.
             if (isEditingServer) ServerFormSheet(store)
             if (isScanning) PairingScannerPresenter(store)
+            if (isRunningLocalServer) LocalServerPresenter(store)
             AppAlerts(store)
         }
         }
@@ -315,7 +321,17 @@ private val COLUMN_WIDTH = 520.dp
 private fun PairingActionsButtons(store: StoreOf<AppFeature.State, AppFeature.Action>) {
     val progress by store.observe { it.connectionProgressLabel }
     val colors = OpenCodeTheme.colors
+    val runsLocally = remember { dependency(LocalServerClient).isSupported() }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (runsLocally) {
+            PairingActionButton(
+                onClick = { store.send(AppFeature.Action.LocalServerTapped) },
+                enabled = progress == null,
+                container = OpenCodeSurfaces.neutralFill,
+                content = colors.text,
+                border = OpenCodeSurfaces.border,
+            ) { Text(stringResource(R.string.app_connection_run_on_this_phone), style = PairingActionLabel, textAlign = TextAlign.Center) }
+        }
         PairingActionButton(
             onClick = { store.send(AppFeature.Action.AddServerTapped) },
             container = OpenCodeSurfaces.neutralFill,
@@ -1017,6 +1033,15 @@ private fun HeaderFields(
  * CameraX + ZXing scanner, full screen, with its own no-camera / access-off / paste fallbacks.
  * Back dismisses it like Cancel.
  */
+@Composable
+private fun LocalServerPresenter(store: StoreOf<AppFeature.State, AppFeature.Action>) {
+    val sheet = store.rememberScope<AppFeature.State, AppFeature.Action, LocalServerFeature.State, LocalServerFeature.Action>(
+        state = { it.localServer ?: LocalServerFeature.State() },
+        action = { AppFeature.Action.LocalServer(PresentationAction.Presented(it)) },
+    )
+    LocalServerSheet(sheet, onDismiss = { store.send(AppFeature.Action.LocalServer(PresentationAction.Dismiss)) })
+}
+
 @Composable
 private fun PairingScannerPresenter(store: StoreOf<AppFeature.State, AppFeature.Action>) {
     Dialog(

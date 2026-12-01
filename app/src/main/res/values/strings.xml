@@ -16,6 +16,7 @@
     <string name="app_connection_intro_returning">Pick up where you left off, or pair another computer.</string>
     <string name="app_connection_enter_manually">Enter a Server Manually</string>
     <string name="app_connection_scan_pairing_code">Scan Pairing Code</string>
+    <string name="app_connection_run_on_this_phone">Run on This Phone</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">On your computer, open OpenCode and go to Settings → Pairing, or run opencode pair --remote in a terminal. Then scan the code with this %1$s.</string>

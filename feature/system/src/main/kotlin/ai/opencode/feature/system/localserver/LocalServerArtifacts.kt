@@ -1,0 +1,47 @@
+package ai.opencode.feature.system.localserver
+
+/**
+ * What the on-device server downloads, pinned by digest: a download that doesn't match is
+ * discarded. Several URLs serve the same bytes; they're tried in order.
+ */
+data class LocalServerArtifact(
+    val name: String,
+    val urls: List<String>,
+    /** `MessageDigest` algorithm: `SHA-256` or `SHA-512`. */
+    val algorithm: String,
+    /** The expected digest, lowercase hex. */
+    val digest: String,
+    val size: Long,
+)
+
+object LocalServerArtifacts {
+    /** Debian 13 (trixie) slim for arm64, from Debian's own docker-debian-artifacts build. */
+    val debianRootfs = LocalServerArtifact(
+        name = "debian-trixie-slim-arm64.tar.gz",
+        urls = listOf(
+            "https://raw.githubusercontent.com/debuerreotype/docker-debian-artifacts/" +
+                "657d5664bd8e7d6833fa48225b8110774cc17666/trixie/slim/oci/blobs/rootfs.tar.gz",
+        ),
+        algorithm = "SHA-256",
+        digest = "48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6",
+        size = 30_198_034,
+    )
+
+    const val OPENCODE_VERSION = "2.4.3"
+
+    /** The OpenCode 2 CLI for linux-arm64 (glibc), as npm publishes it. */
+    val opencode = LocalServerArtifact(
+        name = "opencode-cli-linux-arm64-$OPENCODE_VERSION.tgz",
+        urls = listOf(
+            "https://registry.npmjs.org/@opencode/cli-linux-arm64/-/cli-linux-arm64-$OPENCODE_VERSION.tgz",
+            "https://registry.npmmirror.com/@opencode/cli-linux-arm64/-/cli-linux-arm64-$OPENCODE_VERSION.tgz",
+        ),
+        algorithm = "SHA-512",
+        // npm's integrity `sha512-oDzDRdet9y+pKrhp…` as hex.
+        digest = "a03cc345d7adf72fa92ab8692a96cbc418228e8db54269eb5f28f9169919602ae709afef53526af5d543243a57d62820338be7d1345bc14bc4e02ce5c7081c80",
+        size = 127_961_794,
+    )
+
+    /** Debian packages opencode's tools expect: git, ripgrep, TLS roots and a few basics. */
+    val aptPackages = listOf("ca-certificates", "git", "ripgrep", "curl", "procps", "less", "openssh-client", "xz-utils")
+}

@@ -198,4 +198,40 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">Choose Session</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">Server on This Phone</string>
+    <string name="system_local_server_title">Run on This Phone</string>
+    <string name="system_local_server_explanation">Runs the OpenCode server on this phone, in a small Debian system, so you can code without a computer. Models still run in the cloud with your provider’s key.</string>
+    <string name="system_local_server_size_note">Downloads about 160 MB and needs about 1 GB of free storage.</string>
+    <string name="system_local_server_status_unsupported">This phone or build can’t run the server. It needs a 64-bit ARM phone and a sideloaded build.</string>
+    <string name="system_local_server_status_not_installed">Not Installed</string>
+    <string name="system_local_server_status_stopped">Stopped</string>
+    <string name="system_local_server_status_starting">Starting the Server…</string>
+    <string name="system_local_server_status_running">Running at %1$s</string>
+    <string name="system_local_server_step_downloading_system">Downloading Debian…</string>
+    <string name="system_local_server_step_unpacking_system">Unpacking Debian…</string>
+    <string name="system_local_server_step_downloading_opencode">Downloading OpenCode…</string>
+    <string name="system_local_server_step_installing_packages">Installing Git and Other Tools…</string>
+    <string name="system_local_server_error_download">Couldn’t download the server. Check your connection and try again.</string>
+    <string name="system_local_server_error_storage">There isn’t enough free storage to install the server.</string>
+    <string name="system_local_server_error_packages">Couldn’t install the server’s tools.</string>
+    <string name="system_local_server_error_start">Couldn’t start the server.</string>
+    <string name="system_local_server_error_other">Couldn’t install the server.</string>
+    <string name="system_local_server_error_log_hint">The log shows what went wrong.</string>
+    <string name="system_local_server_install">Install</string>
+    <string name="system_local_server_start">Start Server</string>
+    <string name="system_local_server_stop">Stop Server</string>
+    <string name="system_local_server_connect">Connect</string>
+    <string name="system_local_server_try_again">Try Again</string>
+    <string name="system_local_server_show_log">Show Log</string>
+    <string name="system_local_server_hide_log">Hide Log</string>
+    <string name="system_local_server_remove">Remove Server</string>
+    <string name="system_local_server_remove_title">Remove the Server?</string>
+    <string name="system_local_server_remove_message">This deletes Debian, OpenCode and every project folder inside it from this phone.</string>
+    <string name="system_local_server_notification_title">OpenCode Server</string>
+    <string name="system_local_server_notification_installing">Installing on this phone…</string>
+    <string name="system_local_server_notification_starting">Starting…</string>
+    <string name="system_local_server_notification_running">Running at %1$s</string>
+    <string name="system_local_server_notification_stop">Stop</string>
 </resources>

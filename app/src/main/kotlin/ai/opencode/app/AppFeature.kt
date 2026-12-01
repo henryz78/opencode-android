@@ -19,6 +19,7 @@ import ai.opencode.core.store.Reducer
 import ai.opencode.core.store.cancellable
 import ai.opencode.core.store.combine
 import ai.opencode.core.store.ifLet
+import ai.opencode.feature.system.localserver.LocalServerFeature
 import ai.opencode.core.store.onChange
 import ai.opencode.core.store.scope
 import ai.opencode.core.strings.localized
@@ -122,6 +123,8 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         /** The pairing code's own addresses, preferred over the others (`OpenCodeServer.preferredURLs`). */
         val preferredURLs: List<String> = emptyList(),
         val isScanningPairingCode: Boolean = false,
+        /** Run on This Phone's sheet (debug builds). */
+        val localServer: LocalServerFeature.State? = null,
         val pendingPairing: PendingPairing? = null,
         val ignoredPendingPairingCount: Int = 0,
         val pairingError: String? = null,
@@ -236,7 +239,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
          * must not appear beneath it (the drawer, a client tool's consent card).
          */
         val presentsOverApp: Boolean
-            get() = isEditingServer || isScanningPairingCode || pendingPairing != null || pairingError != null ||
+            get() = isEditingServer || isScanningPairingCode || localServer != null || pendingPairing != null || pairingError != null ||
                 shareError != null || notificationError != null || systemActionError != null
 
         /** A call that is connecting or connected keeps the screen on, but only in the foreground. */
@@ -481,6 +484,8 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         data object ShareErrorDismissed : Action
         data object ConnectButtonTapped : Action
         data object AddServerTapped : Action
+        data object LocalServerTapped : Action
+        data class LocalServer(val action: PresentationAction<LocalServerFeature.Action>) : Action
         data class EditServerTapped(val server: OpenCodeServer) : Action
         data object CancelEditingTapped : Action
         data class ServerTapped(val server: OpenCodeServer) : Action
@@ -511,7 +516,17 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
 
     internal enum class CancelID { Health, Home, Notification, SystemActions, SystemSession, SwitchTimeout }
 
-    private val core = Reducer<State, Action> { state, action -> reduceCore(state, action) }
+    private val core: Reducer<State, Action> = ifLet(
+        id = LocalServerSlot,
+        parent = Reducer { state, action -> reduceCore(state, action) },
+        state = { it.localServer },
+        setState = { s, c -> s.copy(localServer = c) },
+        action = { (it as? Action.LocalServer)?.action },
+        embed = { Action.LocalServer(it) },
+        child = LocalServerFeature(),
+    )
+
+    private object LocalServerSlot
 
     /** `.ifLet(\.home, action: \.home)` (plain optional: Home runs first on its own actions). */
     private val body: Reducer<State, Action> = ifLet(
@@ -638,6 +653,17 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         Action.ShareErrorDismissed -> Reduced(state.copy(shareError = null))
         Action.ConnectButtonTapped -> connectButtonTapped(state)
         Action.AddServerTapped -> cancelConnection(beginNewServer(state))
+        Action.LocalServerTapped -> Reduced(
+            state.copy(localServer = LocalServerFeature.State()),
+            Effect.send(Action.LocalServer(PresentationAction.Presented(LocalServerFeature.Action.Task))),
+        )
+        is Action.LocalServer -> {
+            val delegate = ((action.action as? PresentationAction.Presented)?.action as? LocalServerFeature.Action.Delegate)?.action
+            when (delegate) {
+                is LocalServerFeature.DelegateAction.Connect -> selectServer(delegate.server, state.copy(localServer = null))
+                null -> Reduced(state)
+            }
+        }
         is Action.EditServerTapped -> {
             val cancelled = cancelConnection(state)
             Reduced(
