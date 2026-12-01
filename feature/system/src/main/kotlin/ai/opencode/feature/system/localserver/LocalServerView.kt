@@ -21,6 +21,10 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -30,6 +34,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -55,6 +60,7 @@ fun LocalServerSheet(store: StoreOf<LocalServerFeature.State, LocalServerFeature
     val installedVersion by store.observe { it.installedVersion }
     val update by store.observe { it.update }
     val storage by store.observe { it.hasStorageAccess }
+    val chinaMirrors by store.observe { it.usesChinaMirrors }
     LifecycleResumeEffect(Unit) {
         store.send(LocalServerFeature.Action.Resumed)
         onPauseOrDispose {}
@@ -87,6 +93,29 @@ fun LocalServerSheet(store: StoreOf<LocalServerFeature.State, LocalServerFeature
                     onClick = { store.send(LocalServerFeature.Action.UpdateTapped) },
                     modifier = Modifier.fillMaxWidth(),
                 )
+            }
+            if (status != LocalServerStatus.Unsupported) {
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .toggleable(
+                            value = chinaMirrors,
+                            role = Role.Switch,
+                            onValueChange = { store.send(LocalServerFeature.Action.ChinaMirrorsToggled(it)) },
+                        )
+                        .heightIn(min = 48.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(Modifier.weight(1f).padding(end = 12.dp)) {
+                        Text(stringResource(R.string.system_local_server_china_mirrors), style = OpenCodeTextStyles.body)
+                        Text(
+                            stringResource(R.string.system_local_server_china_mirrors_note),
+                            style = OpenCodeTextStyles.footnote,
+                            color = OpenCodeTheme.colors.secondaryText,
+                        )
+                    }
+                    Switch(checked = chinaMirrors, onCheckedChange = null)
+                }
             }
             if (status != LocalServerStatus.Unsupported) {
                 Text(

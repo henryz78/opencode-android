@@ -69,7 +69,10 @@ No iOS counterpart: iOS can't run another program, and Android can only without 
 - `localserver/ProotCommand.kt`: the PRoot command line (`-0 --link2symlink --kill-on-exit`, /dev, /proc, /sys bound, fake /proc files Android hides) and environment (`PROOT_LOADER`, `PROOT_TMP_DIR`).
 - `localserver/LocalServerService.kt`: `specialUse` foreground service while it installs or runs, with Stop; holds a partial wake lock and a low-latency Wi-Fi lock meanwhile. The sheet offers Allow in Background (`ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`) while battery optimization still applies, since Doze ignores the wake lock otherwise.
 - Also opened from Settings › Servers › Run on This Phone (`SettingsDelegate.RunOnThisPhone` → `HomeFeature.DelegateAction.LocalServerRequested`). The server ends with the app's process: `LocalServerClient.ensureRunning` starts it again before `AppFeature` connects to it, at launch with a restored Home, and on returning to the foreground.
-- Tests: `localserver/LocalServerTests.kt` (5; `unpacksTheDebianRootfs` runs only with `LOCAL_SERVER_ROOTFS` set to the downloaded archive).
+- Update: the sheet shows the installed OpenCode version and offers the newest 2.x from npm's `latest` (`LocalServerRuntime.availableUpdate`/`update`, checked against npm's SHA-512 integrity, swapped in beside the old binary). An install older than the build's pinned version is brought up to it; a newer one is kept.
+- Storage: Allow Access to Storage (`MANAGE_EXTERNAL_STORAGE`, debug manifest) binds `/storage` and the shared storage at `/sdcard` (`~/sdcard` links there); a running server restarts to pick it up.
+- Use Mirrors in China (on by default in China's time zones): the rootfs by digest from Docker registry mirrors (`docker.1ms.run`, `docker.m.daocloud.io`, via the registry's anonymous token flow), npmmirror first, apt from Tsinghua TUNA (`debian.sources` rewritten). Every download is still checked against its digest.
+- Tests: `localserver/LocalServerTests.kt` (9; `unpacksTheDebianRootfs` runs only with `LOCAL_SERVER_ROOTFS` set to the downloaded archive).
 
 ## Moved to other areas, and what they wire
 

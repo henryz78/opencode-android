@@ -19,17 +19,38 @@ data class LocalServerArtifact(
 data class OpenCodeRelease(val version: String, val digest: String, val size: Long)
 
 object LocalServerArtifacts {
-    /** Debian 13 (trixie) slim for arm64, from Debian's own docker-debian-artifacts build. */
+    private const val DEBIAN_ROOTFS_SHA256 = "48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6"
+
+    /**
+     * Debian 13 (trixie) slim for arm64, from Debian's own docker-debian-artifacts build. The same
+     * bytes are the `debian:trixie-slim` image layer, so Docker registries (and their mirrors in
+     * China) serve it by digest too.
+     */
     val debianRootfs = LocalServerArtifact(
         name = "debian-trixie-slim-arm64.tar.gz",
         urls = listOf(
             "https://raw.githubusercontent.com/debuerreotype/docker-debian-artifacts/" +
                 "657d5664bd8e7d6833fa48225b8110774cc17666/trixie/slim/oci/blobs/rootfs.tar.gz",
+            "https://registry-1.docker.io/v2/library/debian/blobs/sha256:$DEBIAN_ROOTFS_SHA256",
+            "https://docker.1ms.run/v2/library/debian/blobs/sha256:$DEBIAN_ROOTFS_SHA256",
         ),
         algorithm = "SHA-256",
-        digest = "48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6",
+        digest = DEBIAN_ROOTFS_SHA256,
         size = 30_198_034,
     )
+
+    /** Registry mirrors reachable from China, tried before the others with China mirrors on. */
+    private val chinaRegistryMirrors = listOf("https://docker.1ms.run", "https://docker.m.daocloud.io")
+
+    fun debianRootfs(chinaMirrors: Boolean): LocalServerArtifact {
+        if (!chinaMirrors) return debianRootfs
+        val mirrored = chinaRegistryMirrors.map { "$it/v2/library/debian/blobs/sha256:$DEBIAN_ROOTFS_SHA256" }
+        return debianRootfs.copy(urls = (mirrored + debianRootfs.urls).distinct())
+    }
+
+    /** Debian's archive in China (Tsinghua TUNA). Plain HTTP like deb.debian.org: apt checks signatures. */
+    const val CHINA_APT_MIRROR = "http://mirrors.tuna.tsinghua.edu.cn"
+    const val DEBIAN_APT = "http://deb.debian.org"
 
     const val OPENCODE_VERSION = "2.4.3"
 
@@ -46,16 +67,21 @@ object LocalServerArtifacts {
     /** Only OpenCode 2 speaks the API this app uses. */
     const val OPENCODE_MAJOR = 2
 
-    fun opencode(version: String, digest: String, size: Long) = LocalServerArtifact(
+    private fun registries(chinaMirrors: Boolean) = if (chinaMirrors) npmRegistries.reversed() else npmRegistries
+
+    fun opencode(version: String, digest: String, size: Long, chinaMirrors: Boolean = false) = LocalServerArtifact(
         name = "opencode-cli-linux-arm64-$version.tgz",
-        urls = npmRegistries.map { "$it/@opencode/cli-linux-arm64/-/cli-linux-arm64-$version.tgz" },
+        urls = registries(chinaMirrors).map { "$it/@opencode/cli-linux-arm64/-/cli-linux-arm64-$version.tgz" },
         algorithm = "SHA-512",
         digest = digest,
         size = size,
     )
 
     /** npm's `latest` for the package: its version, integrity and (on npmmirror) size. */
-    val opencodeLatestURLs: List<String> get() = npmRegistries.map { "$it/@opencode/cli-linux-arm64/latest" }
+    fun opencodeLatestURLs(chinaMirrors: Boolean): List<String> = registries(chinaMirrors).map { "$it/@opencode/cli-linux-arm64/latest" }
+
+    /** Time zones where the mirrors in China are the default. */
+    val chinaTimeZones = setOf("Asia/Shanghai", "Asia/Chongqing", "Asia/Chungking", "Asia/Harbin", "Asia/Urumqi", "Asia/Kashgar", "PRC")
 
     /** Orders versions like `2.10.1` numerically; pre-release suffixes are ignored. */
     fun compareVersions(a: String, b: String): Int {

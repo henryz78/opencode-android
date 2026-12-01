@@ -27,6 +27,7 @@ class LocalServerFeature : Reducer<LocalServerFeature.State, LocalServerFeature.
         val connectedServerID: String? = null,
         /** The server sees the phone's storage at /sdcard. */
         val hasStorageAccess: Boolean = false,
+        val usesChinaMirrors: Boolean = false,
         val installedVersion: String? = null,
         /** A newer OpenCode 2 on npm, checked when the sheet opens. */
         val update: OpenCodeRelease? = null,
@@ -42,6 +43,7 @@ class LocalServerFeature : Reducer<LocalServerFeature.State, LocalServerFeature.
         data object Resumed : Action
         data object AllowBackgroundTapped : Action
         data object AllowStorageTapped : Action
+        data class ChinaMirrorsToggled(val isOn: Boolean) : Action
         data class VersionLoaded(val installed: String?, val update: OpenCodeRelease?) : Action
         data object UpdateTapped : Action
         data class StatusChanged(val status: LocalServerStatus) : Action
@@ -72,10 +74,22 @@ class LocalServerFeature : Reducer<LocalServerFeature.State, LocalServerFeature.
                 // Just granted: a running server picks it up by starting again.
                 Reduced(next, if (storage && !state.hasStorageAccess) Effect.run { client.restartForStorage() } else Effect.none())
             }
+            is Action.ChinaMirrorsToggled -> {
+                if (action.isOn == state.usesChinaMirrors) return Reduced(state)
+                val haptics = dependency(HapticsClient)
+                Reduced(
+                    state.copy(usesChinaMirrors = action.isOn),
+                    Effect.run { haptics.play(Haptic.selection); client.setUsesChinaMirrors(action.isOn) },
+                )
+            }
             Action.AllowStorageTapped -> Reduced(state, command(Haptic.tap) { client.requestStorageAccess() })
             Action.AllowBackgroundTapped -> Reduced(state, command(Haptic.tap) { client.requestBackgroundExemption() })
             Action.Task -> Reduced(
-                state.copy(isBackgroundRestricted = client.isBackgroundRestricted(), hasStorageAccess = client.hasStorageAccess()),
+                state.copy(
+                    isBackgroundRestricted = client.isBackgroundRestricted(),
+                    hasStorageAccess = client.hasStorageAccess(),
+                    usesChinaMirrors = client.usesChinaMirrors(),
+                ),
                 Effect.merge(
                     Effect.run<Action> { send -> client.status().collect { send(Action.StatusChanged(it)) } }
                         .cancellable(CancelID.Status, cancelInFlight = true),

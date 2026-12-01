@@ -113,6 +113,19 @@ class LocalServerTests {
     }
 
     @Test
+    fun chinaMirrorsComeFirstAndKeepTheSameDigest() {
+        val default = LocalServerArtifacts.debianRootfs(chinaMirrors = false)
+        val china = LocalServerArtifacts.debianRootfs(chinaMirrors = true)
+
+        assertTrue(default.urls.first().startsWith("https://raw.githubusercontent.com/"))
+        assertTrue(china.urls.first().startsWith("https://docker.1ms.run/v2/library/debian/blobs/sha256:"))
+        assertTrue(china.urls.containsAll(default.urls))
+        assertEquals(default.digest, china.digest)
+        assertTrue(LocalServerArtifacts.opencode("2.4.3", "x", 0, chinaMirrors = true).urls.first().startsWith("https://registry.npmmirror.com/"))
+        assertTrue(LocalServerArtifacts.opencodeLatestURLs(chinaMirrors = false).first().startsWith("https://registry.npmjs.org/"))
+    }
+
+    @Test
     fun versionsCompareNumericallyAndIntegrityDecodesToHex() {
         assertTrue(LocalServerArtifacts.compareVersions("2.10.0", "2.9.9") > 0)
         assertTrue(LocalServerArtifacts.compareVersions("2.4.3", "2.4.3") == 0)

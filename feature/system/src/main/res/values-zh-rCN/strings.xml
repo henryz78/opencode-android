@@ -221,6 +221,8 @@
     <string name="system_local_server_notification_starting">正在启动…</string>
     <string name="system_local_server_notification_running">运行于 %1$s</string>
     <string name="system_local_server_notification_stop">停止</string>
+    <string name="system_local_server_china_mirrors">使用国内镜像</string>
+    <string name="system_local_server_china_mirrors_note">从中国大陆的镜像下载 Debian、OpenCode 和软件包，每个下载仍会校验。</string>
     <string name="system_local_server_storage_note">允许服务器打开手机存储里的文件夹，比如“下载”或你自己的项目。</string>
     <string name="system_local_server_storage_on">在服务器上，手机存储位于 /sdcard，主目录里的 ~/sdcard 也指向它。</string>
     <string name="system_local_server_allow_storage">允许访问存储</string>

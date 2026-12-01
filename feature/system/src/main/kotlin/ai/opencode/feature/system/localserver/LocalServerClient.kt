@@ -50,6 +50,9 @@ class LocalServerClient(
     val requestStorageAccess: () -> Unit = {},
     /** Restarts a running server that started before storage access was granted. */
     val restartForStorage: () -> Unit = {},
+    /** Downloads and apt prefer mirrors in China (Docker registry mirrors, npmmirror, Tsinghua). */
+    val usesChinaMirrors: () -> Boolean = { false },
+    val setUsesChinaMirrors: (Boolean) -> Unit = {},
     /** The installed opencode's version, or null. */
     val installedVersion: suspend () -> String? = { null },
     /** A newer OpenCode 2 on npm, or null (none, or offline). */
@@ -98,6 +101,8 @@ class LocalServerClient(
                     }
                 },
                 restartForStorage = runtime::restartForStorage,
+                usesChinaMirrors = { runtime.usesChinaMirrors },
+                setUsesChinaMirrors = { runtime.usesChinaMirrors = it },
                 installedVersion = { withContext(Dispatchers.IO) { runtime.installedVersion() } },
                 availableUpdate = { runtime.availableUpdate() },
                 update = { release ->

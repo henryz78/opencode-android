@@ -234,6 +234,8 @@
     <string name="system_local_server_notification_starting">Starting…</string>
     <string name="system_local_server_notification_running">Running at %1$s</string>
     <string name="system_local_server_notification_stop">Stop</string>
+    <string name="system_local_server_china_mirrors">Use Mirrors in China</string>
+    <string name="system_local_server_china_mirrors_note">Downloads Debian, OpenCode and packages from mirrors in mainland China. Every download is still checked.</string>
     <string name="system_local_server_storage_note">Let the server open folders in this phone’s storage, like Download or your own projects.</string>
     <string name="system_local_server_storage_on">This phone’s storage is at /sdcard on the server, and ~/sdcard in its home folder.</string>
     <string name="system_local_server_allow_storage">Allow Access to Storage</string>

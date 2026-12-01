@@ -127,6 +127,21 @@ internal class LocalServerRuntime(private val context: Context) {
         }
     }
 
+    private val mirrorsFile: File get() = File(context.filesDir, "local-server-mirrors")
+
+    /** Downloads and apt prefer mirrors in China. Defaults to on in China's time zones until the user chooses. */
+    var usesChinaMirrors: Boolean
+        get() = try {
+            mirrorsFile.takeIf { it.isFile }?.readText()?.trim()?.let { it == "china" }
+        } catch (_: IOException) {
+            null
+        } ?: (java.util.TimeZone.getDefault().id in LocalServerArtifacts.chinaTimeZones)
+        set(value) {
+            try { mirrorsFile.writeText(if (value) "china" else "default") } catch (_: IOException) {}
+            // apt reads its sources at the next install or update; rewrite them now if Debian is there.
+            if (paths.rootfs.isDirectory) try { writeAptSources(value) } catch (_: IOException) {}
+        }
+
     /** The app may read and write all of the phone's shared storage ("All files access"). */
     val hasStorageAccess: Boolean get() = Environment.isExternalStorageManager()
 
@@ -214,7 +229,7 @@ internal class LocalServerRuntime(private val context: Context) {
     /** The newest OpenCode 2 on npm when it's newer than the installed one, or null (also offline). */
     suspend fun availableUpdate(): OpenCodeRelease? = withContext(Dispatchers.IO) {
         val installed = installedVersion() ?: return@withContext null
-        for (url in LocalServerArtifacts.opencodeLatestURLs) {
+        for (url in LocalServerArtifacts.opencodeLatestURLs(usesChinaMirrors)) {
             val release = try { fetchRelease(url) } catch (_: IOException) { null } catch (_: IllegalArgumentException) { null }
                 ?: continue
             val major = release.version.substringBefore('.').toIntOrNull()
@@ -229,7 +244,7 @@ internal class LocalServerRuntime(private val context: Context) {
         launch(LocalServerStatus.Installing(LocalServerInstallStep.downloadingOpenCode, 0f), whileRunning = true) {
             val wasRunning = process?.isAlive == true || _status.value is LocalServerStatus.Running
             paths.installLog.writeText("")
-            val artifact = LocalServerArtifacts.opencode(release.version, release.digest, release.size)
+            val artifact = LocalServerArtifacts.opencode(release.version, release.digest, release.size, usesChinaMirrors)
             try {
                 val archive = download(artifact, LocalServerInstallStep.downloadingOpenCode)
                 stopProcess()
@@ -277,7 +292,7 @@ internal class LocalServerRuntime(private val context: Context) {
             val state = readState()
             if (state.getProperty(KEY_ROOTFS) != LocalServerArtifacts.debianRootfs.digest || !paths.rootfs.isDirectory) {
                 requireSpace(REQUIRED_FREE_BYTES)
-                val archive = download(LocalServerArtifacts.debianRootfs, LocalServerInstallStep.downloadingSystem)
+                val archive = download(LocalServerArtifacts.debianRootfs(usesChinaMirrors), LocalServerInstallStep.downloadingSystem)
                 unpackRootfs(archive)
                 state.setProperty(KEY_ROOTFS, LocalServerArtifacts.debianRootfs.digest)
                 state.remove(KEY_OPENCODE)
@@ -290,7 +305,11 @@ internal class LocalServerRuntime(private val context: Context) {
             if (installedOpenCode == null || !paths.opencode.isFile ||
                 LocalServerArtifacts.compareVersions(installedOpenCode, LocalServerArtifacts.OPENCODE_VERSION) < 0
             ) {
-                val archive = download(LocalServerArtifacts.opencode, LocalServerInstallStep.downloadingOpenCode)
+                val pinned = LocalServerArtifacts.opencode
+                val archive = download(
+                    LocalServerArtifacts.opencode(LocalServerArtifacts.OPENCODE_VERSION, pinned.digest, pinned.size, usesChinaMirrors),
+                    LocalServerInstallStep.downloadingOpenCode,
+                )
                 unpackOpenCode(archive)
                 state.setProperty(KEY_OPENCODE, LocalServerArtifacts.OPENCODE_VERSION)
                 writeState(state)
@@ -355,6 +374,8 @@ internal class LocalServerRuntime(private val context: Context) {
     private suspend fun fetch(url: String, file: File, size: Long, progress: (Long) -> Unit) = withContext(Dispatchers.IO) {
         var target = URL(url)
         var hops = 0
+        val origin = target.host
+        var bearer: String? = null
         while (true) {
             val existing = if (file.length() in 1 until size) file.length() else 0L
             val connection = target.openConnection(Proxy.NO_PROXY) as HttpURLConnection
@@ -362,8 +383,15 @@ internal class LocalServerRuntime(private val context: Context) {
             connection.connectTimeout = 20_000
             connection.readTimeout = 60_000
             if (existing > 0) connection.setRequestProperty("Range", "bytes=$existing-")
+            // Only to the registry itself: its redirect to a CDN carries its own signature.
+            if (bearer != null && target.host == origin) connection.setRequestProperty("Authorization", "Bearer $bearer")
             try {
                 val code = connection.responseCode
+                if (code == HttpURLConnection.HTTP_UNAUTHORIZED && bearer == null) {
+                    // A Docker registry: an anonymous pull token from the realm it names, then again.
+                    bearer = registryToken(connection.getHeaderField("WWW-Authenticate")) ?: throw IOException("HTTP 401")
+                    continue
+                }
                 if (code in REDIRECTS) {
                     val location = connection.getHeaderField("Location") ?: throw IOException("redirect without Location")
                     target = URL(target, location)
@@ -411,6 +439,29 @@ internal class LocalServerRuntime(private val context: Context) {
         if (!paths.rootfsPartial.renameTo(paths.rootfs)) throw IOException("couldn't move the unpacked system into place")
     }
 
+    /** An anonymous token for `Bearer realm="…",service="…",scope="…"`, or null. */
+    private fun registryToken(challenge: String?): String? {
+        if (challenge == null || !challenge.startsWith("Bearer", ignoreCase = true)) return null
+        val fields = Regex("""(\w+)="([^"]*)"""").findAll(challenge).associate { it.groupValues[1] to it.groupValues[2] }
+        val realm = fields["realm"]?.takeIf { it.startsWith("https://") } ?: return null
+        val query = buildList {
+            fields["service"]?.let { add("service=" + java.net.URLEncoder.encode(it, "UTF-8")) }
+            add("scope=" + java.net.URLEncoder.encode(fields["scope"] ?: "repository:library/debian:pull", "UTF-8"))
+        }.joinToString("&")
+        val connection = URL("$realm?$query").openConnection(Proxy.NO_PROXY) as HttpURLConnection
+        connection.connectTimeout = 15_000
+        connection.readTimeout = 15_000
+        return try {
+            if (connection.responseCode != 200) return null
+            val json = Json.parseToJsonElement(connection.inputStream.use { it.readBytes().toString(Charsets.UTF_8) }).jsonObject
+            (json["token"] ?: json["access_token"])?.jsonPrimitive?.content
+        } catch (_: IllegalArgumentException) {
+            null
+        } finally {
+            connection.disconnect()
+        }
+    }
+
     /** Unpacks next to the current binary, then swaps it in, so a failed update leaves the old one. */
     private fun unpackOpenCode(archive: File) {
         val bin = paths.opencode.parentFile!!
@@ -433,6 +484,7 @@ internal class LocalServerRuntime(private val context: Context) {
         etc.mkdirs()
         File(etc, "resolv.conf").apply { delete(); writeText(dnsServers().joinToString("") { "nameserver $it\n" }) }
         File(etc, "hosts").writeText("127.0.0.1 localhost\n::1 localhost ip6-localhost ip6-loopback\n")
+        writeAptSources(usesChinaMirrors)
         File(paths.rootfs, "root/projects").mkdirs()
         val storageLink = File(paths.rootfs, "root/sdcard").toPath()
         if (!Files.exists(storageLink, java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
@@ -443,6 +495,17 @@ internal class LocalServerRuntime(private val context: Context) {
         paths.shm.mkdirs()
         paths.fakeProc.mkdirs()
         for ((name, text) in ProotCommand.fakeProcContents(Runtime.getRuntime().availableProcessors())) File(paths.fakeProc, name).writeText(text)
+    }
+
+    /** Points Debian's sources at deb.debian.org or the mirror in China. */
+    private fun writeAptSources(chinaMirrors: Boolean) {
+        val sources = File(paths.rootfs, "etc/apt/sources.list.d/debian.sources")
+        if (!sources.isFile) return
+        val text = sources.readText()
+        val (from, to) = if (chinaMirrors) LocalServerArtifacts.DEBIAN_APT to LocalServerArtifacts.CHINA_APT_MIRROR
+        else LocalServerArtifacts.CHINA_APT_MIRROR to LocalServerArtifacts.DEBIAN_APT
+        val rewritten = text.replace("URIs: $from/", "URIs: $to/")
+        if (rewritten != text) sources.writeText(rewritten)
     }
 
     private fun dnsServers(): List<String> {
