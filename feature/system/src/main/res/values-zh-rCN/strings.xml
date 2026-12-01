@@ -185,4 +185,49 @@
 
     <!-- Widget configuration -->
     <string name="system_widget_choose_session_title">选择会话</string>
+
+    <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
+    <string name="system_channel_local_server">本机服务器</string>
+    <string name="system_local_server_title">在本机运行</string>
+    <string name="system_local_server_explanation">在这台手机上的一个小型 Debian 系统里运行 OpenCode 服务器，不用电脑也能写代码。模型仍在云端运行，使用你的服务商密钥。</string>
+    <string name="system_local_server_size_note">需要下载约 160 MB，并需要约 1 GB 可用存储空间。</string>
+    <string name="system_local_server_status_unsupported">这台手机或这个版本无法运行服务器。需要 64 位 ARM 手机和侧载安装的版本。</string>
+    <string name="system_local_server_status_not_installed">未安装</string>
+    <string name="system_local_server_status_stopped">已停止</string>
+    <string name="system_local_server_status_starting">正在启动服务器…</string>
+    <string name="system_local_server_status_running">运行于 %1$s</string>
+    <string name="system_local_server_step_downloading_system">正在下载 Debian…</string>
+    <string name="system_local_server_step_unpacking_system">正在解压 Debian…</string>
+    <string name="system_local_server_step_downloading_opencode">正在下载 OpenCode…</string>
+    <string name="system_local_server_step_installing_packages">正在安装 Git 等工具…</string>
+    <string name="system_local_server_error_download">无法下载服务器。请检查网络连接后重试。</string>
+    <string name="system_local_server_error_storage">可用存储空间不足，无法安装服务器。</string>
+    <string name="system_local_server_error_packages">无法安装服务器所需的工具。</string>
+    <string name="system_local_server_error_start">无法启动服务器。</string>
+    <string name="system_local_server_error_other">无法安装服务器。</string>
+    <string name="system_local_server_error_log_hint">日志里有出错的原因。</string>
+    <string name="system_local_server_install">安装</string>
+    <string name="system_local_server_start">启动服务器</string>
+    <string name="system_local_server_stop">停止服务器</string>
+    <string name="system_local_server_connect">连接</string>
+    <string name="system_local_server_try_again">重试</string>
+    <string name="system_local_server_show_log">显示日志</string>
+    <string name="system_local_server_hide_log">隐藏日志</string>
+    <string name="system_local_server_remove">移除服务器</string>
+    <string name="system_local_server_remove_title">要移除服务器吗？</string>
+    <string name="system_local_server_remove_message">这会从手机上删除 Debian、OpenCode 以及其中的所有项目文件夹。</string>
+    <string name="system_local_server_notification_title">OpenCode 服务器</string>
+    <string name="system_local_server_notification_installing">正在安装到本机…</string>
+    <string name="system_local_server_notification_starting">正在启动…</string>
+    <string name="system_local_server_notification_running">运行于 %1$s</string>
+    <string name="system_local_server_notification_stop">停止</string>
+    <string name="system_local_server_china_mirrors">使用国内镜像</string>
+    <string name="system_local_server_china_mirrors_note">从中国大陆的镜像下载 Debian、OpenCode 和软件包，每个下载仍会校验。</string>
+    <string name="system_local_server_storage_note">允许服务器打开手机存储里的文件夹，比如“下载”或你自己的项目。</string>
+    <string name="system_local_server_storage_on">在服务器上，手机存储位于 /sdcard，主目录里的 ~/sdcard 也指向它。</string>
+    <string name="system_local_server_allow_storage">允许访问存储</string>
+    <string name="system_local_server_version">OpenCode %1$s</string>
+    <string name="system_local_server_update">更新到 OpenCode %1$s</string>
+    <string name="system_local_server_background_note">锁屏后 Android 可能会停止服务器。允许 OpenCode 在后台运行可以让它保持运行。</string>
+    <string name="system_local_server_allow_background">允许后台运行</string>
 </resources>

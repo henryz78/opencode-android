@@ -19,6 +19,8 @@ import ai.opencode.core.store.Reducer
 import ai.opencode.core.store.cancellable
 import ai.opencode.core.store.combine
 import ai.opencode.core.store.ifLet
+import ai.opencode.feature.system.localserver.LocalServerClient
+import ai.opencode.feature.system.localserver.LocalServerFeature
 import ai.opencode.core.store.onChange
 import ai.opencode.core.store.scope
 import ai.opencode.core.strings.localized
@@ -122,6 +124,8 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         /** The pairing code's own addresses, preferred over the others (`OpenCodeServer.preferredURLs`). */
         val preferredURLs: List<String> = emptyList(),
         val isScanningPairingCode: Boolean = false,
+        /** Run on This Phone's sheet (debug builds). */
+        val localServer: LocalServerFeature.State? = null,
         val pendingPairing: PendingPairing? = null,
         val ignoredPendingPairingCount: Int = 0,
         val pairingError: String? = null,
@@ -236,7 +240,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
          * must not appear beneath it (the drawer, a client tool's consent card).
          */
         val presentsOverApp: Boolean
-            get() = isEditingServer || isScanningPairingCode || pendingPairing != null || pairingError != null ||
+            get() = isEditingServer || isScanningPairingCode || localServer != null || pendingPairing != null || pairingError != null ||
                 shareError != null || notificationError != null || systemActionError != null
 
         /** A call that is connecting or connected keeps the screen on, but only in the foreground. */
@@ -481,6 +485,9 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         data object ShareErrorDismissed : Action
         data object ConnectButtonTapped : Action
         data object AddServerTapped : Action
+        data object LocalServerTapped : Action
+        data class LocalServerCredentialsChanged(val server: OpenCodeServer) : Action
+        data class LocalServer(val action: PresentationAction<LocalServerFeature.Action>) : Action
         data class EditServerTapped(val server: OpenCodeServer) : Action
         data object CancelEditingTapped : Action
         data class ServerTapped(val server: OpenCodeServer) : Action
@@ -511,7 +518,31 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
 
     internal enum class CancelID { Health, Home, Notification, SystemActions, SystemSession, SwitchTimeout }
 
-    private val core = Reducer<State, Action> { state, action -> reduceCore(state, action) }
+    private val core: Reducer<State, Action> = ifLet(
+        id = LocalServerSlot,
+        parent = Reducer { state, action -> reduceCore(state, action) },
+        state = { it.localServer },
+        setState = { s, c -> s.copy(localServer = c) },
+        action = { (it as? Action.LocalServer)?.action },
+        embed = { Action.LocalServer(it) },
+        child = LocalServerFeature(),
+    )
+
+    private object LocalServerSlot
+
+    /** Starts this phone's server again if [server] is it, and reconnects when its address or password moved on. */
+    private fun ensureLocalServer(server: OpenCodeServer): Effect<Action> {
+        val localServer = dependency(LocalServerClient)
+        return Effect.run { send ->
+            val current = localServer.ensureRunning(server) ?: return@run
+            if (current.url != server.url || current.password != server.password) send(Action.LocalServerCredentialsChanged(current))
+        }
+    }
+
+    private fun presentLocalServer(state: State): Reduced<State, Action> = Reduced(
+        state.copy(localServer = LocalServerFeature.State(connectedServerID = state.home?.server?.persistenceID)),
+        Effect.send(Action.LocalServer(PresentationAction.Presented(LocalServerFeature.Action.Task))),
+    )
 
     /** `.ifLet(\.home, action: \.home)` (plain optional: Home runs first on its own actions). */
     private val body: Reducer<State, Action> = ifLet(
@@ -595,14 +626,22 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             if (dependency(ExperimentalFeatures).isEnabled(ExperimentalFeature.soundEffects)) dependency(SoundEffectsClient).prepare()
             // Restored home owns revalidation; never replace its cached list with setup.
             val saved = state.savedServer.value
-            if (state.connection != State.Connection.Idle || state.home != null) Reduced(state)
+            if (state.connection != State.Connection.Idle || state.home != null) {
+                // A restored Home reconnects by itself once this phone's server, if it's that one, runs again.
+                val server = state.home?.server ?: saved
+                Reduced(state, if (server == null) Effect.none() else ensureLocalServer(server))
+            }
             else if (saved != null) connect(state.load(saved))
             // With no last-used server, wait for a scan or an explicit selection.
             else Reduced(state)
         }
         is Action.ForegroundChanged -> {
             if (state.isInForeground != action.isInForeground) AppLog.app.info { if (action.isInForeground) "Foreground" else "Background" }
-            Reduced(state.copy(isInForeground = action.isInForeground))
+            val next = state.copy(isInForeground = action.isInForeground)
+            // Home reconnects on its own once this phone's server, if that's the one, is back.
+            val server = state.home?.server
+            if (!action.isInForeground || state.isInForeground || server == null) Reduced(next)
+            else Reduced(next, ensureLocalServer(server))
         }
         is Action.ServerURLChanged -> serverEdited(state, state.copy(serverURL = action.value))
         is Action.UsernameChanged -> serverEdited(state, state.copy(username = action.value))
@@ -638,6 +677,25 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         Action.ShareErrorDismissed -> Reduced(state.copy(shareError = null))
         Action.ConnectButtonTapped -> connectButtonTapped(state)
         Action.AddServerTapped -> cancelConnection(beginNewServer(state))
+        Action.LocalServerTapped -> presentLocalServer(state)
+        // Saved with an older address or password than this phone's server has now: connect again with these.
+        is Action.LocalServerCredentialsChanged -> selectServer(action.server, state)
+        is Action.LocalServer -> {
+            val delegate = ((action.action as? PresentationAction.Presented)?.action as? LocalServerFeature.Action.Delegate)?.action
+            when (delegate) {
+                is LocalServerFeature.DelegateAction.Connect -> {
+                    val next = state.copy(localServer = null)
+                    val home = next.home
+                    when {
+                        home == null -> selectServer(delegate.server, next)
+                        // Opened from Settings while already on it: nothing to switch.
+                        home.server.persistenceID == delegate.server.persistenceID -> Reduced(next)
+                        else -> switchServer(delegate.server, next)
+                    }
+                }
+                null -> Reduced(state)
+            }
+        }
         is Action.EditServerTapped -> {
             val cancelled = cancelConnection(state)
             Reduced(
@@ -770,6 +828,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         is HomeFeature.DelegateAction.ServerRemovalConfirmed -> Reduced(state, confirmRemoval(action.server, state))
         HomeFeature.DelegateAction.PairServerRequested -> Reduced(beginScanningPairingCode(state))
         HomeFeature.DelegateAction.AddServerRequested -> Reduced(beginNewServer(state))
+        HomeFeature.DelegateAction.LocalServerRequested -> presentLocalServer(state)
     }
 
     // MARK: Notifications and system actions
@@ -1113,11 +1172,15 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         if (!keepingHome) next = next.withoutHome()
         val link = dependency(ServerLinkClient)
         val localNetwork = dependency(LocalNetworkPermission)
+        val localServer = dependency(LocalServerClient)
         val health = Effect.run<Action> { send ->
             // Android 17 asks on the first local network connection.
             if (localNetwork.blocks(attempt.server)) localNetwork.request()
+            // This phone's own server ends with the app's process; start it again first, and use
+            // the password it runs with, which a reinstall may have changed.
+            val target = localServer.ensureRunning(attempt.server) ?: attempt.server
             val result = try {
-                Result.success(link.probe(attempt.server))
+                Result.success(link.probe(target))
             } catch (error: OpenCodeClientError) {
                 Result.failure(error)
             }

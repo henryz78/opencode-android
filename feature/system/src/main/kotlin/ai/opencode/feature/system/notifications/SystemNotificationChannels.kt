@@ -26,6 +26,8 @@ object SystemNotificationChannels {
     const val PUSH_FAILED = "push-failed"
     /** The share sheet's “sent” and “continue” notices. */
     const val SHARE = "share"
+    /** The server running on this phone (experimental). */
+    const val LOCAL_SERVER = "local-server"
 
     fun ensure(context: Context) {
         val manager = context.getSystemService(NotificationManager::class.java) ?: return
@@ -51,6 +53,9 @@ object SystemNotificationChannels {
                 NotificationChannel(PUSH_FINISHED, context.getString(R.string.system_channel_push_finished), NotificationManager.IMPORTANCE_DEFAULT),
                 NotificationChannel(PUSH_FAILED, context.getString(R.string.system_channel_push_failed), NotificationManager.IMPORTANCE_HIGH),
                 NotificationChannel(SHARE, context.getString(R.string.system_channel_shared_items), NotificationManager.IMPORTANCE_DEFAULT).apply {
+                    setShowBadge(false)
+                },
+                NotificationChannel(LOCAL_SERVER, context.getString(R.string.system_channel_local_server), NotificationManager.IMPORTANCE_LOW).apply {
                     setShowBadge(false)
                 },
             ),

@@ -165,6 +165,8 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         data class EditServer(val server: OpenCodeServer) : SettingsDelegate
         data object PairServer : SettingsDelegate
         data object AddServer : SettingsDelegate
+        /** Run on This Phone's sheet (debug builds). */
+        data object RunOnThisPhone : SettingsDelegate
         data class RemoveServer(val server: OpenCodeServer) : SettingsDelegate
         /** Notifications opened, or the app came back to it. */
         data object NotificationSettingsRequested : SettingsDelegate

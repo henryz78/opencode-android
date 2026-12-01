@@ -7,6 +7,8 @@ import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.R as CoreR
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.core.dependencies.dependency
+import ai.opencode.feature.system.localserver.LocalServerClient
 import ai.opencode.feature.settings.ConnectionStatus
 import ai.opencode.feature.settings.R
 import ai.opencode.feature.settings.SettingsButtonRow
@@ -87,6 +89,7 @@ fun SettingsServersSection(
     offersEditCurrent: Boolean = true,
 ) {
     val savedServers by remember { shared(ServerSharedKeys.savedServers).flow }.collectAsState()
+    val runsLocally = remember { dependency(LocalServerClient).isSupported() }
     var renaming by remember { mutableStateOf<OpenCodeServer?>(null) }
     var nameDraft by remember { mutableStateOf("") }
     var removing by remember { mutableStateOf<OpenCodeServer?>(null) }
@@ -116,6 +119,14 @@ fun SettingsServersSection(
                 stringResource(R.string.settings_servers_edit_server, current.friendlyName),
                 onClick = { send(SettingsDelegate.EditServer(current)) },
                 symbol = SFSymbol.ExclamationmarkTriangle,
+            )
+        }
+        if (runsLocally) {
+            SettingsDivider()
+            SettingsButtonRow(
+                stringResource(R.string.settings_servers_run_on_this_phone),
+                onClick = { send(SettingsDelegate.RunOnThisPhone) },
+                symbol = SFSymbol.Terminal,
             )
         }
         SettingsDivider()

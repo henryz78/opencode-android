@@ -56,6 +56,14 @@ android {
     }
 }
 
+// The on-device server execs PRoot from nativeLibraryDir, which holds files only when native
+// libraries are extracted at install. Debug builds alone ship PRoot (:feature:system's src/debug).
+androidComponents {
+    onVariants(selector().withBuildType("debug")) { variant ->
+        variant.packaging.jniLibs.useLegacyPackaging.set(true)
+    }
+}
+
 dependencies {
     implementation(project(":core"))
     implementation(project(":server"))

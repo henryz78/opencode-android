@@ -14,6 +14,7 @@
     <string name="app_connection_intro_returning">继续上次的会话，或配对另一台电脑。</string>
     <string name="app_connection_enter_manually">手动输入服务器</string>
     <string name="app_connection_scan_pairing_code">扫描配对码</string>
+    <string name="app_connection_run_on_this_phone">在本机运行</string>
 
     <!-- Setup steps -->
     <string name="app_setup_instructions">在电脑上打开 OpenCode，前往设置 → 配对，或在终端运行 opencode pair --remote。然后用此%1$s扫码。</string>

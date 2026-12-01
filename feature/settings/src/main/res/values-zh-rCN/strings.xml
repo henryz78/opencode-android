@@ -196,6 +196,7 @@
     <string name="settings_servers_edit_menu">编辑…</string>
     <string name="settings_servers_remove_menu">移除…</string>
     <string name="settings_servers_add_server">添加服务器</string>
+    <string name="settings_servers_run_on_this_phone">在本机运行</string>
     <string name="settings_servers_scan_pairing_code">扫描配对码</string>
     <string name="settings_servers_enter_address">输入地址</string>
 

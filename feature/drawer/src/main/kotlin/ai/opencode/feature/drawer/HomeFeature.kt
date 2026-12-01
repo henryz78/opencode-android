@@ -631,6 +631,8 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data object PairServerRequested : DelegateAction
         /** Opens the form for a server entered by address. */
         data object AddServerRequested : DelegateAction
+        /** Opens Run on This Phone (debug builds). */
+        data object LocalServerRequested : DelegateAction
     }
 
     sealed interface Action {

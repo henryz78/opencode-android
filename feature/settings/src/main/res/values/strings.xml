@@ -208,6 +208,7 @@
     <string name="settings_servers_edit_menu">Edit…</string>
     <string name="settings_servers_remove_menu">Remove…</string>
     <string name="settings_servers_add_server">Add Server</string>
+    <string name="settings_servers_run_on_this_phone">Run on This Phone</string>
     <string name="settings_servers_scan_pairing_code">Scan Pairing Code</string>
     <string name="settings_servers_enter_address">Enter Address</string>
 

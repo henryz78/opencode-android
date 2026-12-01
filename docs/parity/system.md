@@ -60,6 +60,20 @@ The relay (`anomalyco/opencode-notify-relay`) mints the callback from `POST /v2/
 
 FCM needs the Firebase app's `google_app_id`, `gcm_defaultSenderId`, `google_api_key` and `project_id` string resources in `:app`; without them `SessionNotifications.isAvailable` is false and nothing is registered. `firebase_messaging_auto_init_enabled` stays false: the token is fetched only when notifications are enabled.
 
+## Run on This Phone (Android-only)
+
+No iOS counterpart: iOS can't run another program, and Android can only without root through PRoot. Debug builds only (sideloaded, the `dev-latest` APK), never Google Play: Play forbids apps that download executable code, so the PRoot binaries (`src/debug/jniLibs/arm64-v8a`, built by `scripts/build-proot.sh` from pinned termux/proot and talloc sources, licences in `src/debug/assets/licenses`) and `LocalServerService` (`src/debug/AndroidManifest.xml`) are in the debug source set, and `:app` extracts native libraries for debug only. The connection screen's Run on This Phone (`:app`, `AppFeature.Action.LocalServerTapped`) opens `localserver/LocalServerView.kt` (`LocalServerFeature`), shown only when `LocalServerClient.isSupported` (arm64 and PRoot present).
+
+- `localserver/LocalServerArtifacts.kt`: what it downloads, pinned by digest: Debian 13 slim arm64 (Debian's docker-debian-artifacts at a fixed commit, SHA-256) and `@opencode/cli-linux-arm64` (OpenCode 2, npm, SHA-512, npmmirror as a second source); the apt packages.
+- `localserver/LocalServerRuntime.kt`: download (resumed, verified), unpack (`TarExtractor`), `/etc/resolv.conf` from the active network's DNS, `apt-get install` inside PRoot, then `opencode serve --hostname 127.0.0.1 --port 4096…` with a random password (Basic `opencode:<password>`, as `opencode serve` reads `OPENCODE_PASSWORD`), ready once `/api/info` answers. Removal deletes the tree without following symlinks.
+- `localserver/ProotCommand.kt`: the PRoot command line (`-0 --link2symlink --kill-on-exit`, /dev, /proc, /sys bound, fake /proc files Android hides) and environment (`PROOT_LOADER`, `PROOT_TMP_DIR`).
+- `localserver/LocalServerService.kt`: `specialUse` foreground service while it installs or runs, with Stop; holds a partial wake lock and a low-latency Wi-Fi lock meanwhile. The sheet offers Allow in Background (`ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`) while battery optimization still applies, since Doze ignores the wake lock otherwise.
+- Also opened from Settings › Servers › Run on This Phone (`SettingsDelegate.RunOnThisPhone` → `HomeFeature.DelegateAction.LocalServerRequested`). The server ends with the app's process: `LocalServerClient.ensureRunning` starts it again before `AppFeature` connects to it, at launch with a restored Home, and on returning to the foreground.
+- Update: the sheet shows the installed OpenCode version and offers the newest 2.x from npm's `latest` (`LocalServerRuntime.availableUpdate`/`update`, checked against npm's SHA-512 integrity, swapped in beside the old binary). An install older than the build's pinned version is brought up to it; a newer one is kept.
+- Storage: Allow Access to Storage (`MANAGE_EXTERNAL_STORAGE`, debug manifest) binds `/storage` and the shared storage at `/sdcard` (`~/sdcard` links there); a running server restarts to pick it up.
+- Use Mirrors in China (on by default in China's time zones): the rootfs by digest from Docker registry mirrors (`docker.1ms.run`, `docker.m.daocloud.io`, via the registry's anonymous token flow), npmmirror first, apt from Tsinghua TUNA (`debian.sources` rewritten). Every download is still checked against its digest.
+- Tests: `localserver/LocalServerTests.kt` (9; `unpacksTheDebianRootfs` runs only with `LOCAL_SERVER_ROOTFS` set to the downloaded archive).
+
 ## Moved to other areas, and what they wire
 
 - `AttachmentFileType`, `ComposerStagedFile`, `ComposerFileStaging` (iOS `Composer/AttachmentFileType.swift`, `System/Share/ComposerFileStaging.swift`) live in `:core` `ai.opencode.core.files` so both composer and the share target can use them.
