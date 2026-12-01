@@ -9,6 +9,18 @@
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
     <!-- Ask OpenCode hides other apps' overlays while its Send shows (setHideOverlayWindows). -->
     <uses-permission android:name="android.permission.HIDE_OVERLAY_WINDOWS" />
+    <!-- Run on This Phone: the OpenCode server in Debian under PRoot (jniLibs). Keep the CPU and
+         Wi-Fi awake with the screen off while it runs, ask to leave battery optimization (Doze
+         ignores the wake lock otherwise), and let it see shared storage at /sdcard once allowed. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission
+        android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage" />
 
     <!-- The assistant AppActionActivity.isVerifiedAssistant checks the signature of. -->
     <queries>
@@ -16,6 +28,16 @@
     </queries>
 
     <application>
+        <!-- Run on This Phone's server, while it installs or runs. -->
+        <service
+            android:name=".localserver.LocalServerService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Runs the OpenCode coding agent server on this phone while it installs or the user keeps it running." />
+        </service>
+
         <!-- Static shortcuts (New Session), App Actions capabilities and direct-share targets
              attach to the launcher activity, which :app declares. -->
         <activity

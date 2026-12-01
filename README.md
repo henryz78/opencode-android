@@ -41,6 +41,8 @@ To install from a computer instead: `adb install -r opencode-android.apk`.
 ```sh
 scripts/check.sh                 # assemble, lint and unit tests for every module (what CI runs)
 ./gradlew :app:assembleDebug     # app/build/outputs/apk/debug/app-debug.apk
+./gradlew :app:assembleSideload  # release-optimized, debug-signed, for your own phone:
+                                 # app/build/outputs/apk/sideload/app-sideload.apk
 ```
 
 Needs JDK 17 and the Android SDK with platform 37.

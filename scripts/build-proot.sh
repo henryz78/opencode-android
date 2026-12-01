@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Builds PRoot and its loader for Android arm64 from pinned sources, for the on-device server
-# ("Run on This Phone", debug builds only). The outputs are ELF executables named lib*.so so the
+# ("Run on This Phone"). The outputs are ELF executables named lib*.so so the
 # installer extracts them to the app's read-only nativeLibraryDir, the one place an app targeting
 # API 29+ may exec from.
 #   ANDROID_NDK_HOME=~/Library/Android/sdk/ndk/<version> scripts/build-proot.sh
-# Writes feature/system/src/debug/jniLibs/arm64-v8a/{libproot.so,libproot_loader.so} and the
-# licence texts under feature/system/src/debug/assets/licenses/.
+# Writes feature/system/src/main/jniLibs/arm64-v8a/{libproot.so,libproot_loader.so} and the
+# licence texts under feature/system/src/main/assets/licenses/.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 repo=$(pwd)
@@ -115,11 +115,11 @@ print("const ssize_t offset_to_pokedata_workaround=%d;" % (symbols["pokedata_wor
 ' > proot/src/loader/loader-info.c
 make "${make_args[@]}" -j4 proot
 
-out="$repo/feature/system/src/debug/jniLibs/arm64-v8a"
+out="$repo/feature/system/src/main/jniLibs/arm64-v8a"
 mkdir -p "$out"
 "$tc/llvm-strip" -o "$out/libproot.so" proot/src/proot
 "$tc/llvm-strip" -o "$out/libproot_loader.so" proot/src/loader/loader
-licenses="$repo/feature/system/src/debug/assets/licenses"
+licenses="$repo/feature/system/src/main/assets/licenses"
 mkdir -p "$licenses"
 cp proot/COPYING "$licenses/PRoot-GPL-2.0.txt"
 cp "talloc-$TALLOC_VERSION/LICENSE" "$licenses/talloc-LGPL-3.0.txt"

@@ -10,6 +10,8 @@ val appLanguages = listOf(
     "sv", "tg", "th", "tk", "tr", "uk", "uz", "vi", "zh-rCN", "zh-rTW",
 )
 
+val sideloadKeystore: String? = providers.environmentVariable("OC_SIDELOAD_KEYSTORE").orNull
+
 android {
     namespace = "ai.opencode.app"
     defaultConfig {
@@ -23,6 +25,16 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     // The release bundle is built unsigned; release.yml signs it with the Play upload key.
+    signingConfigs {
+        if (sideloadKeystore != null) {
+            create("sideload") {
+                storeFile = file(sideloadKeystore)
+                storePassword = providers.environmentVariable("OC_SIDELOAD_KEYSTORE_PASSWORD").orNull
+                keyAlias = providers.environmentVariable("OC_SIDELOAD_KEY_ALIAS").orNull
+                keyPassword = providers.environmentVariable("OC_SIDELOAD_KEY_PASSWORD").orNull
+            }
+        }
+    }
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
@@ -34,6 +46,15 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+        // For your own phone: release's R8 build, signed with the debug key (or the keystore in
+        // OC_SIDELOAD_KEYSTORE) so it installs directly, beside the Play and debug builds.
+        create("sideload") {
+            initWith(getByName("release"))
+            matchingFallbacks += "release"
+            applicationIdSuffix = ".sideload"
+            versionNameSuffix = "-sideload"
+            signingConfig = signingConfigs.getByName(if (sideloadKeystore != null) "sideload" else "debug")
         }
         create("benchmark") {
             initWith(getByName("release"))
@@ -47,20 +68,19 @@ android {
     buildFeatures {
         buildConfig = true
     }
+    // Run on This Phone execs PRoot from nativeLibraryDir, which holds files only when native
+    // libraries are extracted at install.
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
     androidResources {
         // Library (Material, AndroidX) translations are kept only for the app's own languages, so
         // their labels, e.g. a sheet's "Drag handle", never read in a language the app isn't in.
         localeFilters += appLanguages
         // Android's per-app language setting lists the languages that have a values-xx folder.
         generateLocaleConfig = true
-    }
-}
-
-// The on-device server execs PRoot from nativeLibraryDir, which holds files only when native
-// libraries are extracted at install. Debug builds alone ship PRoot (:feature:system's src/debug).
-androidComponents {
-    onVariants(selector().withBuildType("debug")) { variant ->
-        variant.packaging.jniLibs.useLegacyPackaging.set(true)
     }
 }
 
