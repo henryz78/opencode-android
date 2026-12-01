@@ -44,6 +44,12 @@ class LocalServerClient(
     val isBackgroundRestricted: () -> Boolean = { false },
     /** Asks Android to let the app run unrestricted in the background. */
     val requestBackgroundExemption: () -> Unit = {},
+    /** The installed opencode's version, or null. */
+    val installedVersion: suspend () -> String? = { null },
+    /** A newer OpenCode 2 on npm, or null (none, or offline). */
+    val availableUpdate: suspend () -> OpenCodeRelease? = { null },
+    /** Replaces opencode with the release, keeping Debian and the sessions. */
+    val update: (OpenCodeRelease) -> Unit = {},
 ) {
     companion object Key : DependencyKey<LocalServerClient> {
         internal val runtime: LocalServerRuntime by lazy { LocalServerRuntime(dependency(AppContext)) }
@@ -74,6 +80,12 @@ class LocalServerClient(
                     } catch (_: ActivityNotFoundException) {
                         context.startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                     }
+                },
+                installedVersion = { withContext(Dispatchers.IO) { runtime.installedVersion() } },
+                availableUpdate = { runtime.availableUpdate() },
+                update = { release ->
+                    runtime.update(release)
+                    LocalServerService.keepAlive(context)
                 },
                 ensureRunning = { server ->
                     if (withContext(Dispatchers.IO) { runtime.owns(server) }) {

@@ -52,6 +52,8 @@ fun LocalServerSheet(store: StoreOf<LocalServerFeature.State, LocalServerFeature
     val confirmingRemoval by store.observe { it.isConfirmingRemoval }
     val backgroundRestricted by store.observe { it.isBackgroundRestricted }
     val connected by store.observe { it.isConnected }
+    val installedVersion by store.observe { it.installedVersion }
+    val update by store.observe { it.update }
     LifecycleResumeEffect(Unit) {
         store.send(LocalServerFeature.Action.Resumed)
         onPauseOrDispose {}
@@ -74,6 +76,17 @@ fun LocalServerSheet(store: StoreOf<LocalServerFeature.State, LocalServerFeature
             Text(stringResource(R.string.system_local_server_explanation), style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.secondaryText)
             StatusSection(status)
             Actions(status, connected, store::send)
+            installedVersion?.let {
+                Text(stringResource(R.string.system_local_server_version, it), style = OpenCodeTextStyles.footnote, color = OpenCodeTheme.colors.secondaryText)
+            }
+            val release = update
+            if (release != null && status.isInstalled && status != LocalServerStatus.Starting) {
+                OpenCodeSecondaryButton(
+                    text = stringResource(R.string.system_local_server_update, release.version),
+                    onClick = { store.send(LocalServerFeature.Action.UpdateTapped) },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
             if (backgroundRestricted && status != LocalServerStatus.Unsupported) {
                 Text(
                     stringResource(R.string.system_local_server_background_note),

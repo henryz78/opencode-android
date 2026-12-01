@@ -100,6 +100,20 @@ class LocalServerTests {
         assertEquals("secret", environment["OPENCODE_PASSWORD"])
     }
 
+    @Test
+    fun versionsCompareNumericallyAndIntegrityDecodesToHex() {
+        assertTrue(LocalServerArtifacts.compareVersions("2.10.0", "2.9.9") > 0)
+        assertTrue(LocalServerArtifacts.compareVersions("2.4.3", "2.4.3") == 0)
+        assertTrue(LocalServerArtifacts.compareVersions("2.4", "2.4.1") < 0)
+        assertEquals(
+            LocalServerArtifacts.opencode.digest,
+            LocalServerArtifacts.sha512Hex(
+                "sha512-oDzDRdet9y+pKrhpKpbLxBgijo21QmnrXyj5FpkZYCrnCa/vU1Jq9dVDJDpX1iggM4vn0TRbwUvE4CzlxwgcgA==",
+            ),
+        )
+        assertEquals(null, LocalServerArtifacts.sha512Hex("sha1-abc"))
+    }
+
     /** Opt-in: unpacks the real Debian rootfs given in LOCAL_SERVER_ROOTFS (see LocalServerArtifacts). */
     @Test
     fun unpacksTheDebianRootfs() {

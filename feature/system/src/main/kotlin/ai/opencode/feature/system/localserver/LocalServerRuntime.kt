@@ -26,6 +26,10 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.longOrNull
 import java.io.File
 import java.io.FilterInputStream
 import java.io.IOException
@@ -164,8 +168,8 @@ internal class LocalServerRuntime(private val context: Context) {
         }
     }
 
-    private fun launch(first: LocalServerStatus, work: suspend () -> Unit) {
-        if (!isSupported || job?.isActive == true || process?.isAlive == true) return
+    private fun launch(first: LocalServerStatus, whileRunning: Boolean = false, work: suspend () -> Unit) {
+        if (!isSupported || job?.isActive == true || (!whileRunning && process?.isAlive == true)) return
         _status.value = first
         job = scope.launch {
             mutex.withLock {
@@ -185,8 +189,70 @@ internal class LocalServerRuntime(private val context: Context) {
     private fun isInstalled(): Boolean {
         val state = readState()
         return paths.rootfs.isDirectory && paths.opencode.isFile &&
-            state.getProperty(KEY_OPENCODE) == LocalServerArtifacts.OPENCODE_VERSION &&
+            state.getProperty(KEY_OPENCODE) != null &&
             state.getProperty(KEY_PACKAGES) == LocalServerArtifacts.aptPackages.joinToString(",")
+    }
+
+    /** The installed opencode's version, or null. */
+    fun installedVersion(): String? = readState().getProperty(KEY_OPENCODE)?.takeIf { paths.opencode.isFile }
+
+    /** The newest OpenCode 2 on npm when it's newer than the installed one, or null (also offline). */
+    suspend fun availableUpdate(): OpenCodeRelease? = withContext(Dispatchers.IO) {
+        val installed = installedVersion() ?: return@withContext null
+        for (url in LocalServerArtifacts.opencodeLatestURLs) {
+            val release = try { fetchRelease(url) } catch (_: IOException) { null } catch (_: IllegalArgumentException) { null }
+                ?: continue
+            val major = release.version.substringBefore('.').toIntOrNull()
+            if (major != LocalServerArtifacts.OPENCODE_MAJOR) return@withContext null
+            return@withContext release.takeIf { LocalServerArtifacts.compareVersions(it.version, installed) > 0 }
+        }
+        null
+    }
+
+    /** Replaces opencode with [release], keeping Debian and the sessions, and starts it again if it was running. */
+    fun update(release: OpenCodeRelease) {
+        launch(LocalServerStatus.Installing(LocalServerInstallStep.downloadingOpenCode, 0f), whileRunning = true) {
+            val wasRunning = process?.isAlive == true || _status.value is LocalServerStatus.Running
+            paths.installLog.writeText("")
+            val artifact = LocalServerArtifacts.opencode(release.version, release.digest, release.size)
+            try {
+                val archive = download(artifact, LocalServerInstallStep.downloadingOpenCode)
+                stopProcess()
+                _status.value = LocalServerStatus.Installing(LocalServerInstallStep.downloadingOpenCode, null)
+                unpackOpenCode(archive)
+                val state = readState()
+                state.setProperty(KEY_OPENCODE, release.version)
+                writeState(state)
+                archive.delete()
+                AppLog.app.notice("Local server updated to opencode ${release.version}")
+            } catch (error: IOException) {
+                note(paths.installLog, "Failed: ${error.javaClass.simpleName}: ${error.message}")
+                AppLog.app.error("Local server update failed: ${error.javaClass.simpleName}")
+                _status.value = LocalServerStatus.Failed((error as? InstallFailure)?.failure ?: LocalServerFailure.download, installed = isInstalled())
+                return@launch
+            }
+            _status.value = LocalServerStatus.Stopped
+            if (wasRunning && !stoppedByUser.exists()) startNow()
+        }
+    }
+
+    private fun fetchRelease(url: String): OpenCodeRelease? {
+        val connection = URL(url).openConnection(Proxy.NO_PROXY) as HttpURLConnection
+        connection.connectTimeout = 10_000
+        connection.readTimeout = 20_000
+        connection.setRequestProperty("Accept", "application/json")
+        try {
+            if (connection.responseCode != 200) return null
+            val text = connection.inputStream.use { it.readBytes().toString(Charsets.UTF_8) }
+            val json = Json.parseToJsonElement(text).jsonObject
+            val version = json["version"]?.jsonPrimitive?.content ?: return null
+            val dist = json["dist"]?.jsonObject ?: return null
+            val digest = dist["integrity"]?.jsonPrimitive?.content?.let(LocalServerArtifacts::sha512Hex) ?: return null
+            val size = dist["size"]?.jsonPrimitive?.longOrNull ?: 0L
+            return OpenCodeRelease(version, digest, size)
+        } finally {
+            connection.disconnect()
+        }
     }
 
     private suspend fun installNow() {
@@ -205,7 +271,10 @@ internal class LocalServerRuntime(private val context: Context) {
                 archive.delete()
             }
             configureRootfs()
-            if (state.getProperty(KEY_OPENCODE) != LocalServerArtifacts.OPENCODE_VERSION || !paths.opencode.isFile) {
+            val installedOpenCode = state.getProperty(KEY_OPENCODE)
+            if (installedOpenCode == null || !paths.opencode.isFile ||
+                LocalServerArtifacts.compareVersions(installedOpenCode, LocalServerArtifacts.OPENCODE_VERSION) < 0
+            ) {
                 val archive = download(LocalServerArtifacts.opencode, LocalServerInstallStep.downloadingOpenCode)
                 unpackOpenCode(archive)
                 state.setProperty(KEY_OPENCODE, LocalServerArtifacts.OPENCODE_VERSION)
@@ -223,7 +292,7 @@ internal class LocalServerRuntime(private val context: Context) {
                 writeState(state)
             }
             _status.value = LocalServerStatus.Stopped
-            AppLog.app.notice("Local server installed (opencode ${LocalServerArtifacts.OPENCODE_VERSION})")
+            AppLog.app.notice("Local server installed (opencode ${state.getProperty(KEY_OPENCODE)})")
         } catch (failure: InstallFailure) {
             note(paths.installLog, "Failed: ${failure.message}")
             AppLog.app.error("Local server install failed: ${failure.failure}")
@@ -244,18 +313,23 @@ internal class LocalServerRuntime(private val context: Context) {
     private suspend fun download(artifact: LocalServerArtifact, step: LocalServerInstallStep): File {
         paths.downloads.mkdirs()
         val file = File(paths.downloads, artifact.name)
-        if (file.length() == artifact.size && digest(file, artifact.algorithm) == artifact.digest) return file
+        val known = artifact.size > 0
+        fun complete() = (!known || file.length() == artifact.size) && file.isFile && digest(file, artifact.algorithm) == artifact.digest
+        fun fraction(done: Long) = if (known) done.toFloat() / artifact.size else null
+        if (complete()) return file
+        // Without a size, a partial copy can't be told from a whole one.
+        if (!known) file.delete()
         for (url in artifact.urls) {
             currentCoroutineContextEnsureActive()
-            _status.value = LocalServerStatus.Installing(step, file.length().toFloat() / artifact.size)
+            _status.value = LocalServerStatus.Installing(step, fraction(file.length()))
             note(paths.installLog, "Downloading ${artifact.name} from ${URL(url).host}")
             try {
-                fetch(url, file, artifact.size) { done -> _status.value = LocalServerStatus.Installing(step, done.toFloat() / artifact.size) }
+                fetch(url, file, if (known) artifact.size else Long.MAX_VALUE) { done -> _status.value = LocalServerStatus.Installing(step, fraction(done)) }
             } catch (error: IOException) {
                 note(paths.installLog, "${URL(url).host}: ${error.javaClass.simpleName}: ${error.message}")
                 continue
             }
-            if (file.length() == artifact.size && digest(file, artifact.algorithm) == artifact.digest) return file
+            if (complete()) return file
             note(paths.installLog, "${artifact.name} from ${URL(url).host} didn't match its digest")
             file.delete()
         }
@@ -322,14 +396,20 @@ internal class LocalServerRuntime(private val context: Context) {
         if (!paths.rootfsPartial.renameTo(paths.rootfs)) throw IOException("couldn't move the unpacked system into place")
     }
 
+    /** Unpacks next to the current binary, then swaps it in, so a failed update leaves the old one. */
     private fun unpackOpenCode(archive: File) {
         val bin = paths.opencode.parentFile!!
-        bin.mkdirs()
+        val staging = File(bin, ".opencode-new")
+        deleteTree(staging.toPath())
+        staging.mkdirs()
         GZIPInputStream(archive.inputStream().buffered(1 shl 16), 1 shl 16).use {
-            TarExtractor(bin, stripComponents = 2, include = { path -> path == "opencode" }).extract(it)
+            TarExtractor(staging, stripComponents = 2, include = { path -> path == "opencode" }).extract(it)
         }
-        if (!paths.opencode.isFile) throw IOException("the package had no bin/opencode")
-        paths.opencode.setExecutable(true, false)
+        val unpacked = File(staging, "opencode")
+        if (!unpacked.isFile) throw IOException("the package had no bin/opencode")
+        unpacked.setExecutable(true, false)
+        Files.move(unpacked.toPath(), paths.opencode.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+        deleteTree(staging.toPath())
     }
 
     /** Name resolution, the home folder, and the scratch directories PRoot binds. */

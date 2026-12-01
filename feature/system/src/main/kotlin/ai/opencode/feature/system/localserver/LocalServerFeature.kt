@@ -25,6 +25,9 @@ class LocalServerFeature : Reducer<LocalServerFeature.State, LocalServerFeature.
         val isBackgroundRestricted: Boolean = false,
         /** The server the app is on now (opened from Settings), so Connect isn't offered for it. */
         val connectedServerID: String? = null,
+        val installedVersion: String? = null,
+        /** A newer OpenCode 2 on npm, checked when the sheet opens. */
+        val update: OpenCodeRelease? = null,
     ) {
         val isConnected: Boolean
             get() = (status as? LocalServerStatus.Running)?.server?.persistenceID?.let { it == connectedServerID } == true
@@ -36,6 +39,8 @@ class LocalServerFeature : Reducer<LocalServerFeature.State, LocalServerFeature.
         /** The sheet is in front again (back from Android's battery dialog, say). */
         data object Resumed : Action
         data object AllowBackgroundTapped : Action
+        data class VersionLoaded(val installed: String?, val update: OpenCodeRelease?) : Action
+        data object UpdateTapped : Action
         data class StatusChanged(val status: LocalServerStatus) : Action
         data object InstallTapped : Action
         data object StartTapped : Action
@@ -53,7 +58,7 @@ class LocalServerFeature : Reducer<LocalServerFeature.State, LocalServerFeature.
         data class Connect(val server: OpenCodeServer) : DelegateAction
     }
 
-    private enum class CancelID { Status, Log }
+    private enum class CancelID { Status, Log, Version }
 
     override fun reduce(state: State, action: Action): Reduced<State, Action> {
         val client = dependency(LocalServerClient)
@@ -62,9 +67,23 @@ class LocalServerFeature : Reducer<LocalServerFeature.State, LocalServerFeature.
             Action.AllowBackgroundTapped -> Reduced(state, command(Haptic.tap) { client.requestBackgroundExemption() })
             Action.Task -> Reduced(
                 state.copy(isBackgroundRestricted = client.isBackgroundRestricted()),
-                Effect.run<Action> { send -> client.status().collect { send(Action.StatusChanged(it)) } }
-                    .cancellable(CancelID.Status, cancelInFlight = true),
+                Effect.merge(
+                    Effect.run<Action> { send -> client.status().collect { send(Action.StatusChanged(it)) } }
+                        .cancellable(CancelID.Status, cancelInFlight = true),
+                    loadVersion(client, checkForUpdate = true),
+                ),
             )
+            is Action.VersionLoaded -> {
+                val installed = action.installed
+                // Kept only while it's still newer than what's installed.
+                val update = (action.update ?: state.update)
+                    ?.takeIf { installed != null && LocalServerArtifacts.compareVersions(it.version, installed) > 0 }
+                Reduced(state.copy(installedVersion = installed, update = update))
+            }
+            Action.UpdateTapped -> {
+                val release = state.update ?: return Reduced(state)
+                Reduced(state.copy(update = null), command(Haptic.confirm) { client.update(release) })
+            }
             is Action.StatusChanged -> {
                 if (action.status == state.status) return Reduced(state)
                 val becameRunning = action.status is LocalServerStatus.Running && state.status !is LocalServerStatus.Running
@@ -74,7 +93,9 @@ class LocalServerFeature : Reducer<LocalServerFeature.State, LocalServerFeature.
                     action.status is LocalServerStatus.Failed && state.status !is LocalServerStatus.Failed -> Effect.run { haptics.play(Haptic.error) }
                     else -> Effect.none()
                 }
-                Reduced(state.copy(status = action.status), effect)
+                // Installed, updated or removed: the version shown follows.
+                val settled = action.status == LocalServerStatus.Stopped || action.status == LocalServerStatus.NotInstalled || action.status is LocalServerStatus.Running
+                Reduced(state.copy(status = action.status), if (settled) Effect.merge(effect, loadVersion(client, checkForUpdate = false)) else effect)
             }
             Action.InstallTapped -> Reduced(state, command(Haptic.confirm) { client.install() })
             Action.StartTapped -> Reduced(state, command(Haptic.confirm) { client.start() })
@@ -102,6 +123,12 @@ class LocalServerFeature : Reducer<LocalServerFeature.State, LocalServerFeature.
             is Action.Delegate -> Reduced(state)
         }
     }
+
+    private fun loadVersion(client: LocalServerClient, checkForUpdate: Boolean): Effect<Action> = Effect.run<Action> { send ->
+        val installed = client.installedVersion()
+        send(Action.VersionLoaded(installed, null))
+        if (checkForUpdate && installed != null) client.availableUpdate()?.let { send(Action.VersionLoaded(installed, it)) }
+    }.cancellable(CancelID.Version, cancelInFlight = !checkForUpdate)
 
     private fun command(haptic: Haptic, run: () -> Unit): Effect<Action> {
         val haptics = dependency(HapticsClient)

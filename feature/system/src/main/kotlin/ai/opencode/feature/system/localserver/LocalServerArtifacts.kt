@@ -11,8 +11,12 @@ data class LocalServerArtifact(
     val algorithm: String,
     /** The expected digest, lowercase hex. */
     val digest: String,
+    /** In bytes; 0 when the source doesn't say. */
     val size: Long,
 )
+
+/** An opencode release on npm: its version, SHA-512 (hex) and size (0 when unknown). */
+data class OpenCodeRelease(val version: String, val digest: String, val size: Long)
 
 object LocalServerArtifacts {
     /** Debian 13 (trixie) slim for arm64, from Debian's own docker-debian-artifacts build. */
@@ -29,18 +33,48 @@ object LocalServerArtifacts {
 
     const val OPENCODE_VERSION = "2.4.3"
 
-    /** The OpenCode 2 CLI for linux-arm64 (glibc), as npm publishes it. */
-    val opencode = LocalServerArtifact(
-        name = "opencode-cli-linux-arm64-$OPENCODE_VERSION.tgz",
-        urls = listOf(
-            "https://registry.npmjs.org/@opencode/cli-linux-arm64/-/cli-linux-arm64-$OPENCODE_VERSION.tgz",
-            "https://registry.npmmirror.com/@opencode/cli-linux-arm64/-/cli-linux-arm64-$OPENCODE_VERSION.tgz",
-        ),
-        algorithm = "SHA-512",
+    private val npmRegistries = listOf("https://registry.npmjs.org", "https://registry.npmmirror.com")
+
+    /** The OpenCode 2 CLI for linux-arm64 (glibc), as npm publishes it: the version this build installs. */
+    val opencode = opencode(
+        OPENCODE_VERSION,
         // npm's integrity `sha512-oDzDRdet9y+pKrhp…` as hex.
         digest = "a03cc345d7adf72fa92ab8692a96cbc418228e8db54269eb5f28f9169919602ae709afef53526af5d543243a57d62820338be7d1345bc14bc4e02ce5c7081c80",
         size = 127_961_794,
     )
+
+    /** Only OpenCode 2 speaks the API this app uses. */
+    const val OPENCODE_MAJOR = 2
+
+    fun opencode(version: String, digest: String, size: Long) = LocalServerArtifact(
+        name = "opencode-cli-linux-arm64-$version.tgz",
+        urls = npmRegistries.map { "$it/@opencode/cli-linux-arm64/-/cli-linux-arm64-$version.tgz" },
+        algorithm = "SHA-512",
+        digest = digest,
+        size = size,
+    )
+
+    /** npm's `latest` for the package: its version, integrity and (on npmmirror) size. */
+    val opencodeLatestURLs: List<String> get() = npmRegistries.map { "$it/@opencode/cli-linux-arm64/latest" }
+
+    /** Orders versions like `2.10.1` numerically; pre-release suffixes are ignored. */
+    fun compareVersions(a: String, b: String): Int {
+        fun parts(version: String) = version.substringBefore('-').split('.').map { it.toIntOrNull() ?: 0 }
+        val left = parts(a)
+        val right = parts(b)
+        for (i in 0 until maxOf(left.size, right.size)) {
+            val compared = left.getOrElse(i) { 0 }.compareTo(right.getOrElse(i) { 0 })
+            if (compared != 0) return compared
+        }
+        return 0
+    }
+
+    /** npm's `sha512-<base64>` integrity as lowercase hex, or null for another algorithm. */
+    fun sha512Hex(integrity: String): String? {
+        val encoded = integrity.split(' ').firstOrNull { it.startsWith("sha512-") }?.removePrefix("sha512-") ?: return null
+        val bytes = try { java.util.Base64.getDecoder().decode(encoded) } catch (_: IllegalArgumentException) { return null }
+        return bytes.joinToString("") { "%02x".format(it) }
+    }
 
     /** Debian packages opencode's tools expect: git, ripgrep, TLS roots and a few basics. */
     val aptPackages = listOf("ca-certificates", "git", "ripgrep", "curl", "procps", "less", "openssh-client", "xz-utils")
