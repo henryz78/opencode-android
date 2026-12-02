@@ -1,6 +1,7 @@
 package ai.opencode.feature.system.localserver
 
 import ai.opencode.core.testing.TestIsolationRule
+import ai.opencode.server.OpenCodeServer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -137,6 +138,35 @@ class LocalServerTests {
             ),
         )
         assertEquals(null, LocalServerArtifacts.sha512Hex("sha1-abc"))
+    }
+
+    @Test
+    fun aFailedUpdateKeepsARunningServerRunning() {
+        val running = LocalServerStatus.Running(OpenCodeServer(url = "http://127.0.0.1:4096", username = "opencode", password = "secret"))
+        fun after(before: LocalServerStatus, alive: Boolean) =
+            LocalServerStatus.afterFailedUpdate(before, alive, LocalServerFailure.download, installed = true)
+        val failed = LocalServerStatus.Failed(LocalServerFailure.download, installed = true)
+
+        val stillRunning = after(running, alive = true)
+        assertEquals(running.copy(updateFailure = LocalServerFailure.download), stillRunning)
+        assertTrue(stillRunning.isBusy)
+        // Stopped for the update, or not running before it.
+        assertEquals(failed, after(running, alive = false))
+        assertEquals(failed, after(LocalServerStatus.Stopped, alive = false))
+    }
+
+    @Test
+    fun aFailedUpdateIsOfferedAgainUntilItsVersionIsInstalled() {
+        val feature = LocalServerFeature()
+        val release = OpenCodeRelease("2.4.4", "digest", 0)
+        val offered = LocalServerFeature.State(installedVersion = "2.4.3", update = release)
+
+        val tapped = feature.reduce(offered, LocalServerFeature.Action.UpdateTapped).state
+        val failed = feature.reduce(tapped, LocalServerFeature.Action.VersionLoaded("2.4.3", null)).state
+        val updated = feature.reduce(failed, LocalServerFeature.Action.VersionLoaded("2.4.4", null)).state
+
+        assertEquals(release, failed.update)
+        assertEquals(null, updated.update)
     }
 
     /** Opt-in: unpacks the real Debian rootfs given in LOCAL_SERVER_ROOTFS (see LocalServerArtifacts). */

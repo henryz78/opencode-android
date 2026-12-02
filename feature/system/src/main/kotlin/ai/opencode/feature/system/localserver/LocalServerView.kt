@@ -208,19 +208,23 @@ private fun statusText(status: LocalServerStatus): String = when (status) {
     LocalServerStatus.Stopped -> stringResource(R.string.system_local_server_status_stopped)
     LocalServerStatus.Starting -> stringResource(R.string.system_local_server_status_starting)
     is LocalServerStatus.Running -> stringResource(R.string.system_local_server_status_running, status.server.host)
-    is LocalServerStatus.Failed -> when (status.failure) {
-        LocalServerFailure.download -> stringResource(R.string.system_local_server_error_download)
-        LocalServerFailure.storage -> stringResource(R.string.system_local_server_error_storage)
-        LocalServerFailure.packages -> stringResource(R.string.system_local_server_error_packages)
-        LocalServerFailure.start -> stringResource(R.string.system_local_server_error_start)
-        LocalServerFailure.other -> stringResource(R.string.system_local_server_error_other)
-    }
+    is LocalServerStatus.Failed -> failureText(status.failure)
+}
+
+@Composable
+private fun failureText(failure: LocalServerFailure): String = when (failure) {
+    LocalServerFailure.download -> stringResource(R.string.system_local_server_error_download)
+    LocalServerFailure.storage -> stringResource(R.string.system_local_server_error_storage)
+    LocalServerFailure.packages -> stringResource(R.string.system_local_server_error_packages)
+    LocalServerFailure.start -> stringResource(R.string.system_local_server_error_start)
+    LocalServerFailure.other -> stringResource(R.string.system_local_server_error_other)
 }
 
 @Composable
 private fun statusDetail(status: LocalServerStatus): String? = when (status) {
     LocalServerStatus.NotInstalled -> stringResource(R.string.system_local_server_size_note)
     is LocalServerStatus.Failed -> stringResource(R.string.system_local_server_error_log_hint)
+    is LocalServerStatus.Running -> status.updateFailure?.let { failureText(it) }
     else -> null
 }
 

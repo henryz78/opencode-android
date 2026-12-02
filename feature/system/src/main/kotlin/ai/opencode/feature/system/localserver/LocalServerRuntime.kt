@@ -241,11 +241,12 @@ internal class LocalServerRuntime(private val context: Context) {
 
     /** Replaces opencode with [release], keeping Debian and the sessions, and starts it again if it was running. */
     fun update(release: OpenCodeRelease) {
+        val before = _status.value
         launch(LocalServerStatus.Installing(LocalServerInstallStep.downloadingOpenCode, 0f), whileRunning = true) {
             val wasRunning = process?.isAlive == true || _status.value is LocalServerStatus.Running
-            paths.installLog.writeText("")
             val artifact = LocalServerArtifacts.opencode(release.version, release.digest, release.size, usesChinaMirrors)
             try {
+                paths.installLog.writeText("")
                 val archive = download(artifact, LocalServerInstallStep.downloadingOpenCode)
                 stopProcess()
                 _status.value = LocalServerStatus.Installing(LocalServerInstallStep.downloadingOpenCode, null)
@@ -258,7 +259,12 @@ internal class LocalServerRuntime(private val context: Context) {
             } catch (error: IOException) {
                 note(paths.installLog, "Failed: ${error.javaClass.simpleName}: ${error.message}")
                 AppLog.app.error("Local server update failed: ${error.javaClass.simpleName}")
-                _status.value = LocalServerStatus.Failed((error as? InstallFailure)?.failure ?: LocalServerFailure.download, installed = isInstalled())
+                _status.value = LocalServerStatus.afterFailedUpdate(
+                    before,
+                    serverIsAlive = process?.isAlive == true,
+                    failure = (error as? InstallFailure)?.failure ?: LocalServerFailure.download,
+                    installed = isInstalled(),
+                )
                 return@launch
             }
             _status.value = LocalServerStatus.Stopped

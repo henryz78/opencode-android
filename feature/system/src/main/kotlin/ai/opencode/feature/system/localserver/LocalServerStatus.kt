@@ -16,7 +16,8 @@ sealed interface LocalServerStatus {
 
     data object Starting : LocalServerStatus
 
-    data class Running(val server: OpenCodeServer) : LocalServerStatus
+    /** [updateFailure]: the last update failed before the server was stopped for it. */
+    data class Running(val server: OpenCodeServer, val updateFailure: LocalServerFailure? = null) : LocalServerStatus
 
     data class Failed(val failure: LocalServerFailure, val installed: Boolean) : LocalServerStatus
 
@@ -29,6 +30,17 @@ sealed interface LocalServerStatus {
 
     /** Work the foreground service keeps the process alive for. */
     val isBusy: Boolean get() = this is Installing || this == Starting || this is Running
+
+    companion object {
+        /** A server the update never stopped is still running: it keeps Stop and the foreground service. */
+        fun afterFailedUpdate(
+            before: LocalServerStatus,
+            serverIsAlive: Boolean,
+            failure: LocalServerFailure,
+            installed: Boolean,
+        ): LocalServerStatus =
+            if (before is Running && serverIsAlive) before.copy(updateFailure = failure) else Failed(failure, installed)
+    }
 }
 
 enum class LocalServerInstallStep { downloadingSystem, unpackingSystem, downloadingOpenCode, installingPackages }

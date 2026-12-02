@@ -105,14 +105,16 @@ class LocalServerFeature : Reducer<LocalServerFeature.State, LocalServerFeature.
             }
             Action.UpdateTapped -> {
                 val release = state.update ?: return Reduced(state)
-                Reduced(state.copy(update = null), command(Haptic.confirm) { client.update(release) })
+                // Kept so a failed update can be tried again; VersionLoaded drops it once installed.
+                Reduced(state, command(Haptic.confirm) { client.update(release) })
             }
             is Action.StatusChanged -> {
                 if (action.status == state.status) return Reduced(state)
                 val becameRunning = action.status is LocalServerStatus.Running && state.status !is LocalServerStatus.Running
+                val updateFailed = (action.status as? LocalServerStatus.Running)?.updateFailure != null
                 val haptics = dependency(HapticsClient)
                 val effect: Effect<Action> = when {
-                    becameRunning -> Effect.run { haptics.play(Haptic.success) }
+                    becameRunning -> Effect.run { haptics.play(if (updateFailed) Haptic.error else Haptic.success) }
                     action.status is LocalServerStatus.Failed && state.status !is LocalServerStatus.Failed -> Effect.run { haptics.play(Haptic.error) }
                     else -> Effect.none()
                 }

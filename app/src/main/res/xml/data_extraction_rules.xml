@@ -6,6 +6,8 @@
   (filesDir/support: composer-state.json, ComposerAttachments/, snapshots) and Documents
   (filesDir/documents) stay on this phone. Preferences (iOS UserDefaults) are backed up;
   keychain items already live in noBackupFilesDir.
+  Run on This Phone's Debian (local-server/) is over the cloud backup quota, and a backup drops
+  its symlinks, so a copy wouldn't run; its password stays with it.
 -->
 <data-extraction-rules>
     <cloud-backup>
@@ -13,11 +15,15 @@
         <exclude domain="file" path="support/ComposerAttachments/" />
         <exclude domain="file" path="support/" />
         <exclude domain="file" path="documents/" />
+        <exclude domain="file" path="local-server/" />
+        <exclude domain="file" path="local-server-password" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="file" path="support/composer-state.json" />
         <exclude domain="file" path="support/ComposerAttachments/" />
         <exclude domain="file" path="support/" />
         <exclude domain="file" path="documents/" />
+        <exclude domain="file" path="local-server/" />
+        <exclude domain="file" path="local-server-password" />
     </device-transfer>
 </data-extraction-rules>
