@@ -314,4 +314,14 @@
     <string name="session_media_loading_earlier">Բեռնվում է…</string>
     <string name="session_media_earlier_failed">Չհաջողվեց բեռնել նախորդ հաղորդագրությունները։ Ստուգեք կապը և կրկին փորձեք։</string>
     <string name="session_media_earlier_nothing_new">Հենց բեռնված հաղորդագրություններում նոր ոչինչ չկա։ Նախորդներում կարող է ավելին լինել։</string>
+    <string name="session_terminal">Տերմինալ</string>
+    <string name="session_terminal_paste">Տեղադրել</string>
+    <string name="session_terminal_connecting">Միացում…</string>
+    <string name="session_terminal_reconnecting">Վերամիացում…</string>
+    <string name="session_terminal_failed">Չհաջողվեց բացել տերմինալը։</string>
+    <string name="session_terminal_ended">Գործընթացն ավարտվեց</string>
+    <string name="session_terminal_key_left">Ձախ</string>
+    <string name="session_terminal_key_up">Վեր</string>
+    <string name="session_terminal_key_down">Վար</string>
+    <string name="session_terminal_key_right">Աջ</string>
 </resources>

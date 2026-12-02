@@ -334,4 +334,14 @@
     <string name="session_media_loading_earlier">Načítava sa…</string>
     <string name="session_media_earlier_failed">Starší výstup sa nepodarilo načítať. Skontrolujte pripojenie a skúste znova.</string>
     <string name="session_media_earlier_nothing_new">Medzi práve načítanými správami nie je nič nové. Staršie môžu obsahovať viac.</string>
+    <string name="session_terminal">Terminál</string>
+    <string name="session_terminal_paste">Prilepiť</string>
+    <string name="session_terminal_connecting">Pripája sa…</string>
+    <string name="session_terminal_reconnecting">Znova sa pripája…</string>
+    <string name="session_terminal_failed">Terminál sa nepodarilo otvoriť.</string>
+    <string name="session_terminal_ended">Proces sa skončil</string>
+    <string name="session_terminal_key_left">Doľava</string>
+    <string name="session_terminal_key_up">Nahor</string>
+    <string name="session_terminal_key_down">Nadol</string>
+    <string name="session_terminal_key_right">Doprava</string>
 </resources>

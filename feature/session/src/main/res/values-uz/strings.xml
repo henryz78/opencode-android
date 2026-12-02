@@ -314,4 +314,14 @@
     <string name="session_media_loading_earlier">Yuklanmoqda…</string>
     <string name="session_media_earlier_failed">Oldingi xabarlarni yuklab bo‘lmadi. Ulanishni tekshirib, qayta urinib ko‘ring.</string>
     <string name="session_media_earlier_nothing_new">Hozir yuklangan xabarlarda yangilik yo‘q. Oldingilarida bo‘lishi mumkin.</string>
+    <string name="session_terminal">Terminal</string>
+    <string name="session_terminal_paste">Qo‘yish</string>
+    <string name="session_terminal_connecting">Ulanmoqda…</string>
+    <string name="session_terminal_reconnecting">Qayta ulanmoqda…</string>
+    <string name="session_terminal_failed">Terminalni ochib bo‘lmadi.</string>
+    <string name="session_terminal_ended">Jarayon tugadi</string>
+    <string name="session_terminal_key_left">Chap</string>
+    <string name="session_terminal_key_up">Yuqoriga</string>
+    <string name="session_terminal_key_down">Pastga</string>
+    <string name="session_terminal_key_right">O‘ng</string>
 </resources>

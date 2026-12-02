@@ -324,4 +324,14 @@
     <string name="session_media_loading_earlier">Notiek ielāde…</string>
     <string name="session_media_earlier_failed">Neizdevās ielādēt iepriekšējās ziņas. Pārbaudi savienojumu un mēģini vēlreiz.</string>
     <string name="session_media_earlier_nothing_new">Tikko ielādētajās ziņās nekā jauna nav. Iepriekšējās var saturēt vairāk.</string>
+    <string name="session_terminal">Terminālis</string>
+    <string name="session_terminal_paste">Ielīmēt</string>
+    <string name="session_terminal_connecting">Notiek savienošana…</string>
+    <string name="session_terminal_reconnecting">Notiek atkārtota savienošana…</string>
+    <string name="session_terminal_failed">Neizdevās atvērt termināli.</string>
+    <string name="session_terminal_ended">Process pabeigts</string>
+    <string name="session_terminal_key_left">Pa kreisi</string>
+    <string name="session_terminal_key_up">Uz augšu</string>
+    <string name="session_terminal_key_down">Uz leju</string>
+    <string name="session_terminal_key_right">Pa labi</string>
 </resources>

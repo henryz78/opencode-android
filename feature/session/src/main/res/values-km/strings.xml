@@ -304,4 +304,14 @@
     <string name="session_media_loading_earlier">កំពុងផ្ទុក…</string>
     <string name="session_media_earlier_failed">មិនអាចផ្ទុកសារមុនៗបានទេ។ សូមពិនិត្យការតភ្ជាប់របស់អ្នក រួចព្យាយាមម្តងទៀត។</string>
     <string name="session_media_earlier_nothing_new">គ្មានអ្វីថ្មីក្នុងសារដែលទើបតែផ្ទុកនេះទេ។ សារមុនៗអាចមានច្រើនជាងនេះ។</string>
+    <string name="session_terminal">ទែមីណាល់</string>
+    <string name="session_terminal_paste">បិទភ្ជាប់</string>
+    <string name="session_terminal_connecting">កំពុងភ្ជាប់…</string>
+    <string name="session_terminal_reconnecting">កំពុងភ្ជាប់ឡើងវិញ…</string>
+    <string name="session_terminal_failed">មិនអាចបើកទែមីណាល់បានទេ។</string>
+    <string name="session_terminal_ended">ដំណើរការបានបញ្ចប់</string>
+    <string name="session_terminal_key_left">ឆ្វេង</string>
+    <string name="session_terminal_key_up">ឡើងលើ</string>
+    <string name="session_terminal_key_down">ចុះក្រោម</string>
+    <string name="session_terminal_key_right">ស្ដាំ</string>
 </resources>

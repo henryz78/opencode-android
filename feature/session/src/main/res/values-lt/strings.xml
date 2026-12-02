@@ -334,4 +334,14 @@
     <string name="session_media_loading_earlier">Įkeliama…</string>
     <string name="session_media_earlier_failed">Nepavyko įkelti ankstesnių žinučių. Patikrinkite ryšį ir bandykite dar kartą.</string>
     <string name="session_media_earlier_nothing_new">Ką tik įkeltose žinutėse nieko naujo. Ankstesnėse gali būti daugiau.</string>
+    <string name="session_terminal">Terminalas</string>
+    <string name="session_terminal_paste">Įklijuoti</string>
+    <string name="session_terminal_connecting">Jungiamasi…</string>
+    <string name="session_terminal_reconnecting">Jungiamasi iš naujo…</string>
+    <string name="session_terminal_failed">Nepavyko atidaryti terminalo.</string>
+    <string name="session_terminal_ended">Procesas baigtas</string>
+    <string name="session_terminal_key_left">Kairėn</string>
+    <string name="session_terminal_key_up">Aukštyn</string>
+    <string name="session_terminal_key_down">Žemyn</string>
+    <string name="session_terminal_key_right">Dešinėn</string>
 </resources>

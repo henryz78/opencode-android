@@ -314,4 +314,14 @@
     <string name="session_media_loading_earlier">Betöltés…</string>
     <string name="session_media_earlier_failed">Nem sikerült betölteni a korábbi üzeneteket. Ellenőrizze a kapcsolatot, és próbálja újra.</string>
     <string name="session_media_earlier_nothing_new">Az imént betöltött üzenetek között nincs semmi új. A korábbiakban lehet még több.</string>
+    <string name="session_terminal">Terminál</string>
+    <string name="session_terminal_paste">Beillesztés</string>
+    <string name="session_terminal_connecting">Csatlakozás…</string>
+    <string name="session_terminal_reconnecting">Újracsatlakozás…</string>
+    <string name="session_terminal_failed">Nem sikerült megnyitni a terminált.</string>
+    <string name="session_terminal_ended">A folyamat befejeződött</string>
+    <string name="session_terminal_key_left">Balra</string>
+    <string name="session_terminal_key_up">Fel</string>
+    <string name="session_terminal_key_down">Le</string>
+    <string name="session_terminal_key_right">Jobbra</string>
 </resources>

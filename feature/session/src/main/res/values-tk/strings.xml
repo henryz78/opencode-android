@@ -314,4 +314,14 @@
     <string name="session_media_loading_earlier">Ýüklenýär…</string>
     <string name="session_media_earlier_failed">Öňki habarlary ýükläp bolmady. Baglanyşygyňyzy barlap, täzeden synanyşyň.</string>
     <string name="session_media_earlier_nothing_new">Täze ýüklenen habarlarda bu ýerde täzelik ýok. Has öňkülerde has köp zat bolmagy mümkin.</string>
+    <string name="session_terminal">Terminal</string>
+    <string name="session_terminal_paste">Goý</string>
+    <string name="session_terminal_connecting">Birikdirilýär…</string>
+    <string name="session_terminal_reconnecting">Täzeden birikdirilýär…</string>
+    <string name="session_terminal_failed">Terminaly açyp bolmady.</string>
+    <string name="session_terminal_ended">Proses tamamlandy</string>
+    <string name="session_terminal_key_left">Çep</string>
+    <string name="session_terminal_key_up">Ýokary</string>
+    <string name="session_terminal_key_down">Aşak</string>
+    <string name="session_terminal_key_right">Sag</string>
 </resources>

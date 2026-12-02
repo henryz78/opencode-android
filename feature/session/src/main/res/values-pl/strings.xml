@@ -334,4 +334,14 @@
     <string name="session_media_loading_earlier">Ładowanie…</string>
     <string name="session_media_earlier_failed">Nie udało się wczytać wcześniejszych wiadomości. Sprawdź połączenie i spróbuj ponownie.</string>
     <string name="session_media_earlier_nothing_new">W właśnie wczytanych wiadomościach nie ma nic nowego. Wcześniejsze mogą zawierać więcej.</string>
+    <string name="session_terminal">Terminal</string>
+    <string name="session_terminal_paste">Wklej</string>
+    <string name="session_terminal_connecting">Łączenie…</string>
+    <string name="session_terminal_reconnecting">Ponowne łączenie…</string>
+    <string name="session_terminal_failed">Nie udało się otworzyć terminala.</string>
+    <string name="session_terminal_ended">Proces zakończony</string>
+    <string name="session_terminal_key_left">W lewo</string>
+    <string name="session_terminal_key_up">W górę</string>
+    <string name="session_terminal_key_down">W dół</string>
+    <string name="session_terminal_key_right">W prawo</string>
 </resources>

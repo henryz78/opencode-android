@@ -314,4 +314,14 @@
     <string name="session_media_loading_earlier">Бор карда мешавад…</string>
     <string name="session_media_earlier_failed">Паёмҳои қаблӣ бор нашуданд. Пайвастшавиро санҷед ва аз нав кӯшиш кунед.</string>
     <string name="session_media_earlier_nothing_new">Дар паёмҳои навбор чизи нав нест. Дар паёмҳои қаблӣ шояд бештар бошад.</string>
+    <string name="session_terminal">Терминал</string>
+    <string name="session_terminal_paste">Гузоштан</string>
+    <string name="session_terminal_connecting">Пайваст шуда истодааст…</string>
+    <string name="session_terminal_reconnecting">Аз нав пайваст шуда истодааст…</string>
+    <string name="session_terminal_failed">Терминал кушода нашуд.</string>
+    <string name="session_terminal_ended">Раванд анҷом ёфт</string>
+    <string name="session_terminal_key_left">Чап</string>
+    <string name="session_terminal_key_up">Боло</string>
+    <string name="session_terminal_key_down">Поён</string>
+    <string name="session_terminal_key_right">Рост</string>
 </resources>

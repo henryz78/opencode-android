@@ -324,4 +324,14 @@
     <string name="session_media_loading_earlier">Cargando…</string>
     <string name="session_media_earlier_failed">No se pudieron cargar los mensajes anteriores. Comprueba tu conexión y vuelve a intentarlo.</string>
     <string name="session_media_earlier_nothing_new">No hay nada nuevo en los mensajes recién cargados. Puede que los anteriores tengan más.</string>
+    <string name="session_terminal">Terminal</string>
+    <string name="session_terminal_paste">Pegar</string>
+    <string name="session_terminal_connecting">Conectando…</string>
+    <string name="session_terminal_reconnecting">Reconectando…</string>
+    <string name="session_terminal_failed">No se ha podido abrir el terminal.</string>
+    <string name="session_terminal_ended">Proceso completado</string>
+    <string name="session_terminal_key_left">Izquierda</string>
+    <string name="session_terminal_key_up">Arriba</string>
+    <string name="session_terminal_key_down">Abajo</string>
+    <string name="session_terminal_key_right">Derecha</string>
 </resources>

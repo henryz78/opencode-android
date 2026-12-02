@@ -334,4 +334,14 @@
     <string name="session_media_loading_earlier">Nalaganje…</string>
     <string name="session_media_earlier_failed">Prejšnjih sporočil ni bilo mogoče naložiti. Preverite povezavo in poskusite znova.</string>
     <string name="session_media_earlier_nothing_new">V pravkar naloženih sporočilih ni nič novega. Morda je več v prejšnjih.</string>
+    <string name="session_terminal">Terminal</string>
+    <string name="session_terminal_paste">Prilepi</string>
+    <string name="session_terminal_connecting">Povezovanje …</string>
+    <string name="session_terminal_reconnecting">Vnovično povezovanje …</string>
+    <string name="session_terminal_failed">Terminala ni bilo mogoče odpreti.</string>
+    <string name="session_terminal_ended">Proces je končan</string>
+    <string name="session_terminal_key_left">Levo</string>
+    <string name="session_terminal_key_up">Gor</string>
+    <string name="session_terminal_key_down">Dol</string>
+    <string name="session_terminal_key_right">Desno</string>
 </resources>

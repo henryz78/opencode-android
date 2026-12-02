@@ -304,4 +304,14 @@
     <string name="session_media_loading_earlier">တင်နေသည်…</string>
     <string name="session_media_earlier_failed">အစောပိုင်း မက်ဆေ့ဂျ်များကို မဖွင့်နိုင်ပါ။ သင့်ချိတ်ဆက်မှုကို စစ်ပြီး ပြန်ကြိုးစားပါ။</string>
     <string name="session_media_earlier_nothing_new">ယခုလေးတင် ဖွင့်ထားသော မက်ဆေ့ဂျ်များတွင် အသစ်ဘာမှ မရှိပါ။ ပိုစောသော မက်ဆေ့ဂျ်များတွင် ရှိနိုင်ပါသည်။</string>
+    <string name="session_terminal">တာမီနယ်</string>
+    <string name="session_terminal_paste">ကူးထည့်ရန်</string>
+    <string name="session_terminal_connecting">ချိတ်ဆက်နေသည်…</string>
+    <string name="session_terminal_reconnecting">ပြန်ချိတ်ဆက်နေသည်…</string>
+    <string name="session_terminal_failed">တာမီနယ်ကို ဖွင့်၍မရပါ။</string>
+    <string name="session_terminal_ended">လုပ်ငန်းစဉ် ပြီးဆုံးပါပြီ</string>
+    <string name="session_terminal_key_left">ဘယ်</string>
+    <string name="session_terminal_key_up">အပေါ်</string>
+    <string name="session_terminal_key_down">အောက်</string>
+    <string name="session_terminal_key_right">ညာ</string>
 </resources>

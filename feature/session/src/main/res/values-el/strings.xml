@@ -314,4 +314,14 @@
     <string name="session_media_loading_earlier">Φόρτωση…</string>
     <string name="session_media_earlier_failed">Αδυναμία φόρτωσης προηγούμενων μηνυμάτων. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
     <string name="session_media_earlier_nothing_new">Δεν υπάρχει κάτι νέο στα μηνύματα που μόλις φορτώθηκαν. Τα προηγούμενα μπορεί να έχουν περισσότερα.</string>
+    <string name="session_terminal">Τερματικό</string>
+    <string name="session_terminal_paste">Επικόλληση</string>
+    <string name="session_terminal_connecting">Σύνδεση…</string>
+    <string name="session_terminal_reconnecting">Επανασύνδεση…</string>
+    <string name="session_terminal_failed">Δεν ήταν δυνατό το άνοιγμα του τερματικού.</string>
+    <string name="session_terminal_ended">Η διεργασία ολοκληρώθηκε</string>
+    <string name="session_terminal_key_left">Αριστερά</string>
+    <string name="session_terminal_key_up">Πάνω</string>
+    <string name="session_terminal_key_down">Κάτω</string>
+    <string name="session_terminal_key_right">Δεξιά</string>
 </resources>

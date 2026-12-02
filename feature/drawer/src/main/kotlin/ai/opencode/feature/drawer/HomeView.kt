@@ -66,6 +66,8 @@ import ai.opencode.feature.session.SessionListContext
 import ai.opencode.feature.session.SessionPageStack
 import ai.opencode.feature.session.SessionStackPage
 import ai.opencode.feature.session.sessionBrowserStackPage
+import ai.opencode.feature.session.sessionTerminalStackPage
+import ai.opencode.feature.session.SessionTerminalPage
 import ai.opencode.feature.voice.VoiceFeature
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeTranscriptItem
@@ -347,6 +349,9 @@ private sealed interface StackEntry {
 
     /** [owner]: the screen that opened it, a subagent's `navigationID` or null for the session. */
     data class Web(val owner: Int?, override val page: SessionStackPage) : StackEntry
+
+    /** A terminal over the screen [owner] names, as [Web]. */
+    data class Terminal(val owner: Int?, override val page: SessionStackPage) : StackEntry
 }
 
 /**
@@ -356,8 +361,8 @@ private sealed interface StackEntry {
 private fun stackEntries(state: HomeFeature.State): List<StackEntry> {
     val entries = ArrayList<StackEntry>()
     fun web(owner: Int?, screen: SessionFeature.State) {
-        val page = sessionBrowserStackPage(screen) ?: return
-        entries += StackEntry.Web(owner, page)
+        sessionBrowserStackPage(screen)?.let { entries += StackEntry.Web(owner, it) }
+        sessionTerminalStackPage(screen)?.let { entries += StackEntry.Terminal(owner, it) }
     }
     state.sessionDetail?.let { web(null, it) }
     for ((index, child) in state.subagentStack.withIndex()) {
@@ -407,6 +412,10 @@ private fun HomeSessionStack(
                     val close = SessionFeature.Action.Browser(BrowserFeature.Action.CloseTapped)
                     store.send(if (entry.owner == null) HomeFeature.Action.detail(close) else HomeFeature.Action.SubagentStack(entry.owner, close))
                 }
+                is StackEntry.Terminal -> {
+                    val close = SessionFeature.Action.TerminalClosed
+                    store.send(if (entry.owner == null) HomeFeature.Action.detail(close) else HomeFeature.Action.SubagentStack(entry.owner, close))
+                }
                 is StackEntry.Subagent -> store.send(HomeFeature.Action.SubagentsPopped(entry.index))
             }
         },
@@ -437,6 +446,7 @@ private fun HomeSessionStack(
                 )
             }
             is StackEntry.Web -> SessionBrowserPage(if (entry.owner == null) root else subagent(entry.owner), Modifier.fillMaxSize())
+            is StackEntry.Terminal -> SessionTerminalPage(if (entry.owner == null) root else subagent(entry.owner), Modifier.fillMaxSize())
             null -> Unit
         }
     }

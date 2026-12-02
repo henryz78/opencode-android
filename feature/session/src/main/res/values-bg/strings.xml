@@ -314,4 +314,14 @@
     <string name="session_media_loading_earlier">Зареждане…</string>
     <string name="session_media_earlier_failed">По-ранните съобщения не можаха да бъдат заредени. Проверете връзката си и опитайте отново.</string>
     <string name="session_media_earlier_nothing_new">В току-що заредените съобщения няма нищо ново. По-ранните може да съдържат още.</string>
+    <string name="session_terminal">Терминал</string>
+    <string name="session_terminal_paste">Поставяне</string>
+    <string name="session_terminal_connecting">Свързване…</string>
+    <string name="session_terminal_reconnecting">Повторно свързване…</string>
+    <string name="session_terminal_failed">Терминалът не можа да се отвори.</string>
+    <string name="session_terminal_ended">Процесът завърши</string>
+    <string name="session_terminal_key_left">Наляво</string>
+    <string name="session_terminal_key_up">Нагоре</string>
+    <string name="session_terminal_key_down">Надолу</string>
+    <string name="session_terminal_key_right">Надясно</string>
 </resources>

@@ -314,4 +314,14 @@
     <string name="session_media_loading_earlier">Laden…</string>
     <string name="session_media_earlier_failed">Eerdere uitvoer laden mislukt. Controleer je verbinding en probeer het opnieuw.</string>
     <string name="session_media_earlier_nothing_new">Niets nieuws in de zojuist geladen uitvoer. Eerdere uitvoer bevat mogelijk meer.</string>
+    <string name="session_terminal">Terminal</string>
+    <string name="session_terminal_paste">Plakken</string>
+    <string name="session_terminal_connecting">Verbinden…</string>
+    <string name="session_terminal_reconnecting">Opnieuw verbinden…</string>
+    <string name="session_terminal_failed">Kan de terminal niet openen.</string>
+    <string name="session_terminal_ended">Proces voltooid</string>
+    <string name="session_terminal_key_left">Links</string>
+    <string name="session_terminal_key_up">Omhoog</string>
+    <string name="session_terminal_key_down">Omlaag</string>
+    <string name="session_terminal_key_right">Rechts</string>
 </resources>

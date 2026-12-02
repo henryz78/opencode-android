@@ -314,4 +314,14 @@
     <string name="session_media_loading_earlier">Wird geladen…</string>
     <string name="session_media_earlier_failed">Frühere Nachrichten konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.</string>
     <string name="session_media_earlier_nothing_new">Unter den gerade geladenen Nachrichten ist nichts Neues. Frühere enthalten vielleicht mehr.</string>
+    <string name="session_terminal">Terminal</string>
+    <string name="session_terminal_paste">Einfügen</string>
+    <string name="session_terminal_connecting">Verbinden …</string>
+    <string name="session_terminal_reconnecting">Erneut verbinden …</string>
+    <string name="session_terminal_failed">Das Terminal konnte nicht geöffnet werden.</string>
+    <string name="session_terminal_ended">Prozess beendet</string>
+    <string name="session_terminal_key_left">Links</string>
+    <string name="session_terminal_key_up">Oben</string>
+    <string name="session_terminal_key_down">Unten</string>
+    <string name="session_terminal_key_right">Rechts</string>
 </resources>

@@ -314,4 +314,14 @@
     <string name="session_media_loading_earlier">Ladataan…</string>
     <string name="session_media_earlier_failed">Aiempien viestien lataus epäonnistui. Tarkista yhteytesi ja yritä uudelleen.</string>
     <string name="session_media_earlier_nothing_new">Juuri ladatuissa viesteissä ei ole mitään uutta. Aiemmissa voi olla lisää.</string>
+    <string name="session_terminal">Pääte</string>
+    <string name="session_terminal_paste">Liitä</string>
+    <string name="session_terminal_connecting">Yhdistetään…</string>
+    <string name="session_terminal_reconnecting">Yhdistetään uudelleen…</string>
+    <string name="session_terminal_failed">Päätettä ei voitu avata.</string>
+    <string name="session_terminal_ended">Prosessi päättyi</string>
+    <string name="session_terminal_key_left">Vasen</string>
+    <string name="session_terminal_key_up">Ylös</string>
+    <string name="session_terminal_key_down">Alas</string>
+    <string name="session_terminal_key_right">Oikea</string>
 </resources>

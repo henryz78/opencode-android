@@ -314,4 +314,14 @@
     <string name="session_media_loading_earlier">Indlæser…</string>
     <string name="session_media_earlier_failed">Kunne ikke indlæse tidligere beskeder. Tjek din forbindelse, og prøv igen.</string>
     <string name="session_media_earlier_nothing_new">Intet nyt her i de netop indlæste beskeder. Tidligere beskeder kan have mere.</string>
+    <string name="session_terminal">Terminal</string>
+    <string name="session_terminal_paste">Indsæt</string>
+    <string name="session_terminal_connecting">Opretter forbindelse…</string>
+    <string name="session_terminal_reconnecting">Genopretter forbindelse…</string>
+    <string name="session_terminal_failed">Terminalen kunne ikke åbnes.</string>
+    <string name="session_terminal_ended">Processen er afsluttet</string>
+    <string name="session_terminal_key_left">Venstre</string>
+    <string name="session_terminal_key_up">Op</string>
+    <string name="session_terminal_key_down">Ned</string>
+    <string name="session_terminal_key_right">Højre</string>
 </resources>

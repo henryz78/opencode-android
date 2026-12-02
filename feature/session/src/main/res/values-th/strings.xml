@@ -304,4 +304,14 @@
     <string name="session_media_loading_earlier">กำลังโหลด…</string>
     <string name="session_media_earlier_failed">โหลดข้อความก่อนหน้าไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
     <string name="session_media_earlier_nothing_new">ข้อความที่เพิ่งโหลดไม่มีอะไรใหม่ ข้อความก่อนหน้าอาจมีเพิ่มเติม</string>
+    <string name="session_terminal">เทอร์มินัล</string>
+    <string name="session_terminal_paste">วาง</string>
+    <string name="session_terminal_connecting">กำลังเชื่อมต่อ…</string>
+    <string name="session_terminal_reconnecting">กำลังเชื่อมต่อใหม่…</string>
+    <string name="session_terminal_failed">เปิดเทอร์มินัลไม่ได้</string>
+    <string name="session_terminal_ended">กระบวนการเสร็จสิ้น</string>
+    <string name="session_terminal_key_left">ซ้าย</string>
+    <string name="session_terminal_key_up">ขึ้น</string>
+    <string name="session_terminal_key_down">ลง</string>
+    <string name="session_terminal_key_right">ขวา</string>
 </resources>

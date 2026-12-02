@@ -314,4 +314,14 @@
     <string name="session_media_loading_earlier">Laster…</string>
     <string name="session_media_earlier_failed">Kunne ikke laste inn tidligere meldinger. Sjekk tilkoblingen og prøv igjen.</string>
     <string name="session_media_earlier_nothing_new">Ingenting nytt her i meldingene som nettopp ble lastet inn. Tidligere meldinger kan ha mer.</string>
+    <string name="session_terminal">Terminal</string>
+    <string name="session_terminal_paste">Lim inn</string>
+    <string name="session_terminal_connecting">Kobler til …</string>
+    <string name="session_terminal_reconnecting">Kobler til på nytt …</string>
+    <string name="session_terminal_failed">Kunne ikke åpne terminalen.</string>
+    <string name="session_terminal_ended">Prosessen er fullført</string>
+    <string name="session_terminal_key_left">Venstre</string>
+    <string name="session_terminal_key_up">Opp</string>
+    <string name="session_terminal_key_down">Ned</string>
+    <string name="session_terminal_key_right">Høyre</string>
 </resources>

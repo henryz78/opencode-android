@@ -324,4 +324,14 @@
     <string name="session_media_loading_earlier">Se încarcă…</string>
     <string name="session_media_earlier_failed">Mesajele anterioare nu s-au putut încărca. Verifică conexiunea și încearcă din nou.</string>
     <string name="session_media_earlier_nothing_new">Nimic nou în mesajele tocmai încărcate. Cele anterioare ar putea avea mai mult.</string>
+    <string name="session_terminal">Terminal</string>
+    <string name="session_terminal_paste">Lipește</string>
+    <string name="session_terminal_connecting">Se conectează…</string>
+    <string name="session_terminal_reconnecting">Se reconectează…</string>
+    <string name="session_terminal_failed">Terminalul nu a putut fi deschis.</string>
+    <string name="session_terminal_ended">Proces încheiat</string>
+    <string name="session_terminal_key_left">Stânga</string>
+    <string name="session_terminal_key_up">Sus</string>
+    <string name="session_terminal_key_down">Jos</string>
+    <string name="session_terminal_key_right">Dreapta</string>
 </resources>

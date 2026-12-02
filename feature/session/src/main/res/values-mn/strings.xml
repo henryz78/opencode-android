@@ -314,4 +314,14 @@
     <string name="session_media_loading_earlier">Ачааж байна…</string>
     <string name="session_media_earlier_failed">Өмнөх мессежүүдийг ачаалж чадсангүй. Холболтоо шалгаад дахин оролдоно уу.</string>
     <string name="session_media_earlier_nothing_new">Дөнгөж ачаалсан мессежүүдэд шинэ зүйл алга. Үүнээс өмнөх мессежүүдэд байж магадгүй.</string>
+    <string name="session_terminal">Терминал</string>
+    <string name="session_terminal_paste">Буулгах</string>
+    <string name="session_terminal_connecting">Холбогдож байна…</string>
+    <string name="session_terminal_reconnecting">Дахин холбогдож байна…</string>
+    <string name="session_terminal_failed">Терминалыг нээж чадсангүй.</string>
+    <string name="session_terminal_ended">Процесс дууслаа</string>
+    <string name="session_terminal_key_left">Зүүн</string>
+    <string name="session_terminal_key_up">Дээш</string>
+    <string name="session_terminal_key_down">Доош</string>
+    <string name="session_terminal_key_right">Баруун</string>
 </resources>

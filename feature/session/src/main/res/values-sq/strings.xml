@@ -314,4 +314,14 @@
     <string name="session_media_loading_earlier">Po ngarkohet…</string>
     <string name="session_media_earlier_failed">Mesazhet e mëparshme nuk u ngarkuan dot. Kontrollo lidhjen dhe provo sërish.</string>
     <string name="session_media_earlier_nothing_new">Asgjë e re te mesazhet që sapo u ngarkuan. Të mëparshmet mund të kenë më shumë.</string>
+    <string name="session_terminal">Terminali</string>
+    <string name="session_terminal_paste">Ngjit</string>
+    <string name="session_terminal_connecting">Po lidhet…</string>
+    <string name="session_terminal_reconnecting">Po rilidhet…</string>
+    <string name="session_terminal_failed">Terminali nuk u hap dot.</string>
+    <string name="session_terminal_ended">Procesi përfundoi</string>
+    <string name="session_terminal_key_left">Majtas</string>
+    <string name="session_terminal_key_up">Lart</string>
+    <string name="session_terminal_key_down">Poshtë</string>
+    <string name="session_terminal_key_right">Djathtas</string>
 </resources>

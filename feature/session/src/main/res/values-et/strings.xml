@@ -314,4 +314,14 @@
     <string name="session_media_loading_earlier">Laadimine…</string>
     <string name="session_media_earlier_failed">Varasemate sõnumite laadimine ebaõnnestus. Kontrolli ühendust ja proovi uuesti.</string>
     <string name="session_media_earlier_nothing_new">Äsja laaditud sõnumites pole siin midagi uut. Varasemates võib veel olla.</string>
+    <string name="session_terminal">Terminal</string>
+    <string name="session_terminal_paste">Kleebi</string>
+    <string name="session_terminal_connecting">Ühendamine…</string>
+    <string name="session_terminal_reconnecting">Uuesti ühendamine…</string>
+    <string name="session_terminal_failed">Terminali ei õnnestunud avada.</string>
+    <string name="session_terminal_ended">Protsess lõppes</string>
+    <string name="session_terminal_key_left">Vasakule</string>
+    <string name="session_terminal_key_up">Üles</string>
+    <string name="session_terminal_key_down">Alla</string>
+    <string name="session_terminal_key_right">Paremale</string>
 </resources>

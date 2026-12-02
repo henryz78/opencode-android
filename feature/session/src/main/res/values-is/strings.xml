@@ -314,4 +314,14 @@
     <string name="session_media_loading_earlier">Hleður…</string>
     <string name="session_media_earlier_failed">Ekki tókst að hlaða eldri skilaboðum. Athugaðu tenginguna og reyndu aftur.</string>
     <string name="session_media_earlier_nothing_new">Ekkert nýtt hér í skilaboðunum sem voru að hlaðast. Eldri skilaboð gætu haft meira.</string>
+    <string name="session_terminal">Útstöð</string>
+    <string name="session_terminal_paste">Líma</string>
+    <string name="session_terminal_connecting">Tengist…</string>
+    <string name="session_terminal_reconnecting">Tengist aftur…</string>
+    <string name="session_terminal_failed">Ekki tókst að opna útstöðina.</string>
+    <string name="session_terminal_ended">Ferli lokið</string>
+    <string name="session_terminal_key_left">Vinstri</string>
+    <string name="session_terminal_key_up">Upp</string>
+    <string name="session_terminal_key_down">Niður</string>
+    <string name="session_terminal_key_right">Hægri</string>
 </resources>

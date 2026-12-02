@@ -74,6 +74,7 @@ Wire models the client decodes or encodes, needed below the feature modules: `Op
 `PromptAutocompleteMentions`, `PromptMessageID`, `FormLocationDirectory` → `model/Composer.kt`
 `PromptContext`. Feature modules should use these rather than redeclare them.
 
+`PtyClient.kt` + `live/LivePty.kt` (this fork; no iOS counterpart): the server's terminals, `/api/pty` create, resize (`PUT` size) and remove, and the `/api/pty/{id}/connect` WebSocket on the request pool (no read timeout, 30 s pings) with the server's own authorization and `location[directory]`, so no connect ticket. Output arrives as text; `PtyFrames.cursor` reads the `0x00`-prefixed cursor frame after a replay, and a close with 1000 or 4404 means the shell is gone.
 
 ## Diagnostics hooks (shared edit from `:devtools`)
 

@@ -314,4 +314,14 @@
     <string name="session_media_loading_earlier">लोड हो रहा है…</string>
     <string name="session_media_earlier_failed">पहले के संदेश लोड नहीं हो सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।</string>
     <string name="session_media_earlier_nothing_new">अभी लोड हुए संदेशों में कुछ नया नहीं है। पहले के संदेशों में और कुछ हो सकता है।</string>
+    <string name="session_terminal">टर्मिनल</string>
+    <string name="session_terminal_paste">चिपकाएँ</string>
+    <string name="session_terminal_connecting">कनेक्ट हो रहा है…</string>
+    <string name="session_terminal_reconnecting">फिर से कनेक्ट हो रहा है…</string>
+    <string name="session_terminal_failed">टर्मिनल नहीं खुल सका।</string>
+    <string name="session_terminal_ended">प्रक्रिया पूरी हुई</string>
+    <string name="session_terminal_key_left">बाएँ</string>
+    <string name="session_terminal_key_up">ऊपर</string>
+    <string name="session_terminal_key_down">नीचे</string>
+    <string name="session_terminal_key_right">दाएँ</string>
 </resources>

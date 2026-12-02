@@ -324,4 +324,14 @@
     <string name="session_media_loading_earlier">Caricamento…</string>
     <string name="session_media_earlier_failed">Impossibile caricare i messaggi precedenti. Controlla la connessione e riprova.</string>
     <string name="session_media_earlier_nothing_new">Nessuna novità nei messaggi appena caricati. Quelli precedenti potrebbero avere altro.</string>
+    <string name="session_terminal">Terminale</string>
+    <string name="session_terminal_paste">Incolla</string>
+    <string name="session_terminal_connecting">Connessione…</string>
+    <string name="session_terminal_reconnecting">Riconnessione…</string>
+    <string name="session_terminal_failed">Impossibile aprire il terminale.</string>
+    <string name="session_terminal_ended">Processo completato</string>
+    <string name="session_terminal_key_left">Sinistra</string>
+    <string name="session_terminal_key_up">Su</string>
+    <string name="session_terminal_key_down">Giù</string>
+    <string name="session_terminal_key_right">Destra</string>
 </resources>

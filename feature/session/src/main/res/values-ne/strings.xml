@@ -314,4 +314,14 @@
     <string name="session_media_loading_earlier">लोड गर्दै…</string>
     <string name="session_media_earlier_failed">अघिल्ला सन्देशहरू लोड गर्न सकिएन। आफ्नो जडान जाँच गरेर फेरि प्रयास गर्नुहोस्।</string>
     <string name="session_media_earlier_nothing_new">भर्खरै लोड भएका सन्देशहरूमा यहाँ केही नयाँ छैन। अघिल्ला सन्देशहरूमा थप हुन सक्छ।</string>
+    <string name="session_terminal">टर्मिनल</string>
+    <string name="session_terminal_paste">टाँस्नुहोस्</string>
+    <string name="session_terminal_connecting">जडान हुँदैछ…</string>
+    <string name="session_terminal_reconnecting">फेरि जडान हुँदैछ…</string>
+    <string name="session_terminal_failed">टर्मिनल खोल्न सकिएन।</string>
+    <string name="session_terminal_ended">प्रक्रिया पूरा भयो</string>
+    <string name="session_terminal_key_left">बायाँ</string>
+    <string name="session_terminal_key_up">माथि</string>
+    <string name="session_terminal_key_down">तल</string>
+    <string name="session_terminal_key_right">दायाँ</string>
 </resources>

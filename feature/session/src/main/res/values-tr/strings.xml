@@ -314,4 +314,14 @@
     <string name="session_media_loading_earlier">Yükleniyor…</string>
     <string name="session_media_earlier_failed">Önceki mesajlar yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
     <string name="session_media_earlier_nothing_new">Yeni yüklenen mesajlarda yeni bir şey yok. Daha eskilerde olabilir.</string>
+    <string name="session_terminal">Terminal</string>
+    <string name="session_terminal_paste">Yapıştır</string>
+    <string name="session_terminal_connecting">Bağlanıyor…</string>
+    <string name="session_terminal_reconnecting">Yeniden bağlanıyor…</string>
+    <string name="session_terminal_failed">Terminal açılamadı.</string>
+    <string name="session_terminal_ended">İşlem tamamlandı</string>
+    <string name="session_terminal_key_left">Sol</string>
+    <string name="session_terminal_key_up">Yukarı</string>
+    <string name="session_terminal_key_down">Aşağı</string>
+    <string name="session_terminal_key_right">Sağ</string>
 </resources>

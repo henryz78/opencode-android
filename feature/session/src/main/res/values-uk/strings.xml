@@ -334,4 +334,14 @@
     <string name="session_media_loading_earlier">Завантаження…</string>
     <string name="session_media_earlier_failed">Не вдалося завантажити попередні повідомлення. Перевірте підключення й спробуйте ще раз.</string>
     <string name="session_media_earlier_nothing_new">У щойно завантажених повідомленнях нічого нового. Можливо, у попередніх є більше.</string>
+    <string name="session_terminal">Термінал</string>
+    <string name="session_terminal_paste">Вставити</string>
+    <string name="session_terminal_connecting">Підключення…</string>
+    <string name="session_terminal_reconnecting">Повторне підключення…</string>
+    <string name="session_terminal_failed">Не вдалося відкрити термінал.</string>
+    <string name="session_terminal_ended">Процес завершено</string>
+    <string name="session_terminal_key_left">Ліворуч</string>
+    <string name="session_terminal_key_up">Угору</string>
+    <string name="session_terminal_key_down">Униз</string>
+    <string name="session_terminal_key_right">Праворуч</string>
 </resources>

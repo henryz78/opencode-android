@@ -304,4 +304,14 @@
     <string name="session_media_loading_earlier">読み込み中…</string>
     <string name="session_media_earlier_failed">以前のメッセージを読み込めませんでした。接続を確認して、もう一度お試しください。</string>
     <string name="session_media_earlier_nothing_new">読み込んだメッセージに新しい内容はありません。さらに以前のメッセージに続きがあるかもしれません。</string>
+    <string name="session_terminal">ターミナル</string>
+    <string name="session_terminal_paste">ペースト</string>
+    <string name="session_terminal_connecting">接続中…</string>
+    <string name="session_terminal_reconnecting">再接続中…</string>
+    <string name="session_terminal_failed">ターミナルを開けませんでした。</string>
+    <string name="session_terminal_ended">プロセスが終了しました</string>
+    <string name="session_terminal_key_left">左</string>
+    <string name="session_terminal_key_up">上</string>
+    <string name="session_terminal_key_down">下</string>
+    <string name="session_terminal_key_right">右</string>
 </resources>

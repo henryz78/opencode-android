@@ -314,4 +314,14 @@
     <string name="session_media_loading_earlier">Се вчитува…</string>
     <string name="session_media_earlier_failed">Претходните пораки не се вчитаа. Провери ја врската и обиди се повторно.</string>
     <string name="session_media_earlier_nothing_new">Нема ништо ново во штотуку вчитаните пораки. Претходните може да имаат повеќе.</string>
+    <string name="session_terminal">Терминал</string>
+    <string name="session_terminal_paste">Залепи</string>
+    <string name="session_terminal_connecting">Се поврзува…</string>
+    <string name="session_terminal_reconnecting">Повторно се поврзува…</string>
+    <string name="session_terminal_failed">Терминалот не можеше да се отвори.</string>
+    <string name="session_terminal_ended">Процесот заврши</string>
+    <string name="session_terminal_key_left">Лево</string>
+    <string name="session_terminal_key_up">Горе</string>
+    <string name="session_terminal_key_down">Долу</string>
+    <string name="session_terminal_key_right">Десно</string>
 </resources>

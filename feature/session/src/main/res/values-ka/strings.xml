@@ -314,4 +314,14 @@
     <string name="session_media_loading_earlier">იტვირთება…</string>
     <string name="session_media_earlier_failed">წინა შეტყობინებების ჩატვირთვა ვერ მოხერხდა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.</string>
     <string name="session_media_earlier_nothing_new">ახლახან ჩატვირთულ შეტყობინებებში ახალი არაფერია. შესაძლოა, უფრო ძველებში მეტი იყოს.</string>
+    <string name="session_terminal">ტერმინალი</string>
+    <string name="session_terminal_paste">ჩასმა</string>
+    <string name="session_terminal_connecting">უკავშირდება…</string>
+    <string name="session_terminal_reconnecting">ხელახლა უკავშირდება…</string>
+    <string name="session_terminal_failed">ტერმინალის გახსნა ვერ მოხერხდა.</string>
+    <string name="session_terminal_ended">პროცესი დასრულდა</string>
+    <string name="session_terminal_key_left">მარცხნივ</string>
+    <string name="session_terminal_key_up">ზემოთ</string>
+    <string name="session_terminal_key_down">ქვემოთ</string>
+    <string name="session_terminal_key_right">მარჯვნივ</string>
 </resources>

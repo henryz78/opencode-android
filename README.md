@@ -9,7 +9,12 @@ iOS is tracked file by file in [docs/parity](docs/parity/README.md).
 
 This is a fork of [anomalyco/opencode-android](https://github.com/anomalyco/opencode-android)
 that adds **Run on This Phone**: the OpenCode server running on the phone itself (Debian under
-PRoot, no computer, root or Termux needed). Upstream's `dev` is merged in regularly.
+PRoot, no computer, root or Termux needed), a **Terminal** in each session's folder (the
+session's ⋮ menu; it uses the server's `/api/pty`, so it works with any server), and the phone
+server's files in Android's Files app. Upstream's `dev` is merged in regularly.
+
+The terminal is Termux's `terminal-emulator` and `terminal-view` (GPLv3, with Apache 2.0 parts),
+vendored in `feature/session/src/main/java/com/termux`; their licences ship in the APK.
 
 Report problems with this fork in its
 [issues](https://github.com/henryz78/opencode-android/issues), not upstream's.

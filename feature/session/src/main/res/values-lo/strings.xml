@@ -304,4 +304,14 @@
     <string name="session_media_loading_earlier">ກຳລັງໂຫຼດ…</string>
     <string name="session_media_earlier_failed">ໂຫຼດຂໍ້ຄວາມກ່ອນໜ້າບໍ່ໄດ້. ກວດການເຊື່ອມຕໍ່ຂອງເຈົ້າແລ້ວລອງໃໝ່.</string>
     <string name="session_media_earlier_nothing_new">ຂໍ້ຄວາມທີ່ຫາກໍໂຫຼດບໍ່ມີຫຍັງໃໝ່. ຂໍ້ຄວາມກ່ອນໜ້າອາດມີເພີ່ມ.</string>
+    <string name="session_terminal">ເທີມິນອນ</string>
+    <string name="session_terminal_paste">ວາງ</string>
+    <string name="session_terminal_connecting">ກຳລັງເຊື່ອມຕໍ່…</string>
+    <string name="session_terminal_reconnecting">ກຳລັງເຊື່ອມຕໍ່ຄືນ…</string>
+    <string name="session_terminal_failed">ບໍ່ສາມາດເປີດເທີມິນອນໄດ້.</string>
+    <string name="session_terminal_ended">ຂະບວນການສຳເລັດແລ້ວ</string>
+    <string name="session_terminal_key_left">ຊ້າຍ</string>
+    <string name="session_terminal_key_up">ຂຶ້ນ</string>
+    <string name="session_terminal_key_down">ລົງ</string>
+    <string name="session_terminal_key_right">ຂວາ</string>
 </resources>

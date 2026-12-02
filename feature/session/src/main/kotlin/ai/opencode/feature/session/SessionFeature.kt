@@ -301,6 +301,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val isPollingPaused: Boolean = false,
         /** The in-app browser over this session (Experimental). */
         val browser: BrowserFeature.State = BrowserFeature.State(),
+        /** A terminal in the session's folder, pushed over it. */
+        val terminal: SessionTerminal? = null,
         /** A link tap waiting on the system to say whether an app claims it. */
         val linkProbe: LinkProbe? = null,
         /** What the session IDs linked in this transcript name. */
@@ -785,6 +787,10 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data object ReportProblemTapped : Action
         /** The header menu's Session Media: what the session shared, opening on Media. */
         data object SessionMediaTapped : Action
+        /** The header menu's Terminal: a shell in the session's folder. */
+        data object TerminalTapped : Action
+        /** The terminal page left; its shell ends. */
+        data object TerminalClosed : Action
         data class SessionMediaFilterPicked(val filter: SessionMedia.Filter) : Action
         /** Session Media's Load Earlier Messages: always an older page, never just the transcript's window. */
         data object SessionMediaLoadEarlierTapped : Action

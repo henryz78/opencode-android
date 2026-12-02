@@ -314,4 +314,14 @@
     <string name="session_media_loading_earlier">Heintar…</string>
     <string name="session_media_earlier_failed">Kundi ikki heinta eldri boð. Kanna sambandið og royn aftur.</string>
     <string name="session_media_earlier_nothing_new">Einki nýtt her í boðunum, sum júst vórðu heintað. Eldri boð kunnu hava meira.</string>
+    <string name="session_terminal">Terminalur</string>
+    <string name="session_terminal_paste">Set inn</string>
+    <string name="session_terminal_connecting">Bindur…</string>
+    <string name="session_terminal_reconnecting">Bindur aftur…</string>
+    <string name="session_terminal_failed">Ikki gjørligt at lata terminalin upp.</string>
+    <string name="session_terminal_ended">Tilgongdin er liðug</string>
+    <string name="session_terminal_key_left">Vinstru</string>
+    <string name="session_terminal_key_up">Upp</string>
+    <string name="session_terminal_key_down">Niður</string>
+    <string name="session_terminal_key_right">Høgru</string>
 </resources>

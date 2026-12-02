@@ -304,4 +304,14 @@
     <string name="session_media_loading_earlier">Memuatkan…</string>
     <string name="session_media_earlier_failed">Tidak dapat memuatkan mesej terdahulu. Semak sambungan anda dan cuba lagi.</string>
     <string name="session_media_earlier_nothing_new">Tiada yang baharu dalam mesej yang baru dimuatkan. Mesej terdahulu mungkin ada lebih banyak.</string>
+    <string name="session_terminal">Terminal</string>
+    <string name="session_terminal_paste">Tampal</string>
+    <string name="session_terminal_connecting">Menyambung…</string>
+    <string name="session_terminal_reconnecting">Menyambung semula…</string>
+    <string name="session_terminal_failed">Tidak dapat membuka terminal.</string>
+    <string name="session_terminal_ended">Proses selesai</string>
+    <string name="session_terminal_key_left">Kiri</string>
+    <string name="session_terminal_key_up">Atas</string>
+    <string name="session_terminal_key_down">Bawah</string>
+    <string name="session_terminal_key_right">Kanan</string>
 </resources>

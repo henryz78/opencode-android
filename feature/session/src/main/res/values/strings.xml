@@ -314,4 +314,18 @@
     <string name="session_media_loading_earlier">Loading…</string>
     <string name="session_media_earlier_failed">Couldn’t load earlier messages. Check your connection and try again.</string>
     <string name="session_media_earlier_nothing_new">Nothing new here in the messages just loaded. Earlier ones may have more.</string>
+    <string name="session_terminal">Terminal</string>
+    <string name="session_terminal_paste">Paste</string>
+    <string name="session_terminal_connecting">Connecting…</string>
+    <string name="session_terminal_reconnecting">Reconnecting…</string>
+    <string name="session_terminal_failed">Couldn’t open the terminal.</string>
+    <string name="session_terminal_ended">Process completed</string>
+    <string name="session_terminal_key_escape" translatable="false">Esc</string>
+    <string name="session_terminal_key_tab" translatable="false">Tab</string>
+    <string name="session_terminal_key_control" translatable="false">Ctrl</string>
+    <string name="session_terminal_key_alt" translatable="false">Alt</string>
+    <string name="session_terminal_key_left">Left</string>
+    <string name="session_terminal_key_up">Up</string>
+    <string name="session_terminal_key_down">Down</string>
+    <string name="session_terminal_key_right">Right</string>
 </resources>

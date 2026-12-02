@@ -324,4 +324,14 @@
     <string name="session_media_loading_earlier">Učitavanje…</string>
     <string name="session_media_earlier_failed">Nije moguće učitati ranije poruke. Provjerite vezu i pokušajte ponovno.</string>
     <string name="session_media_earlier_nothing_new">U upravo učitanim porukama nema ničeg novog. Ranije poruke možda imaju više.</string>
+    <string name="session_terminal">Terminal</string>
+    <string name="session_terminal_paste">Zalijepi</string>
+    <string name="session_terminal_connecting">Povezivanje…</string>
+    <string name="session_terminal_reconnecting">Ponovno povezivanje…</string>
+    <string name="session_terminal_failed">Terminal se nije mogao otvoriti.</string>
+    <string name="session_terminal_ended">Proces je završen</string>
+    <string name="session_terminal_key_left">Lijevo</string>
+    <string name="session_terminal_key_up">Gore</string>
+    <string name="session_terminal_key_down">Dolje</string>
+    <string name="session_terminal_key_right">Desno</string>
 </resources>

@@ -104,6 +104,17 @@ class OpenCodeClientDecodingTests {
     }
 
     @Test
+    fun ptyFramesCarryTheCursorAfterReplay() {
+        assertEquals(1234L, PtyFrames.cursor(byteArrayOf(0) + "{\"cursor\":1234}".toByteArray()))
+        assertEquals(null, PtyFrames.cursor("{\"cursor\":1234}".toByteArray()))
+        assertEquals(null, PtyFrames.cursor(byteArrayOf()))
+        assertEquals(null, PtyFrames.cursor(byteArrayOf(0) + "{}".toByteArray()))
+        assertTrue(PtyFrames.ended(1000))
+        assertTrue(PtyFrames.ended(4404))
+        assertFalse(PtyFrames.ended(1012))
+    }
+
+    @Test
     fun liveServerReadContract() = runTest {
         assumeTrue(System.getenv("OPENCODE_LIVE_SERVER") != null)
         TestNetworkBlock.withRealNetworkAllowed {

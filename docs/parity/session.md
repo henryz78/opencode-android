@@ -77,6 +77,8 @@ Session Media (`SessionMedia.kt`, `SessionMediaView.kt`; iOS `OpenCode/Media/Ses
 
 Also here from other iOS folders: `SessionFeatureShares.kt` is `SessionFeature.State.absorb` (iOS `System/Share/ShareInbox.swift`, which `system.md` lists as moving to the session area).
 
+Terminal (this fork; no iOS counterpart): the header menu's Terminal (`Action.TerminalTapped`, a `SessionTerminal` in the session's folder in `State.terminal`) pushes `SessionTerminalPage.kt` over the screen that opened it, as the browser page (`sessionTerminalStackPage`, HomeView's `StackEntry.Terminal`; Back and the stack's pop send `TerminalClosed`). `TerminalConnection` is the plain object that owns the shell: `:server`'s `PtyClient` creates it (`/api/pty`), streams it over the WebSocket into Termux's `TerminalSession`, resizes it as the view reflows, reconnects from the last output cursor with backoff, and removes it when the page leaves. The emulator and view are Termux's `terminal-emulator`/`terminal-view` v0.118.3, vendored in `src/main/java/com/termux` (GPLv3 with Apache 2.0 parts, licences in `src/main/assets/licenses`): `TerminalSession` rewritten over a transport instead of a local process (no JNI), `Logger` without `android.util.Log`, the selection menu's strings and handles from this module. Below the view, a scrolling row of Esc, Tab, sticky Ctrl and Alt, the arrows and `- / | ~ _ *`.
+
 ## Tests
 
 Ported from iOS `OpenCodeTests/` into `feature/session/src/test` (JVM, iOS class and method names;

@@ -183,6 +183,18 @@ internal fun SessionFeature.reduceModelsAndFamily(state: State, action: Action):
 
     Action.ReportProblemTapped -> Reduced(state, Effect.send(Action.Delegate(SessionFeature.Delegate.ReportProblem)))
 
+    Action.TerminalTapped -> {
+        val directory = state.session?.directory
+        if (directory == null || state.terminal != null) {
+            Reduced(state)
+        } else {
+            haptics.play(Haptic.tap)
+            Reduced(state.copy(terminal = SessionTerminal(id = uuid.next(), directory = directory)))
+        }
+    }
+
+    Action.TerminalClosed -> Reduced(state.copy(terminal = null))
+
     Action.SessionMediaTapped -> {
         if (state.session == null) {
             Reduced(state)

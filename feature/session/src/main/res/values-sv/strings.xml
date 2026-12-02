@@ -314,4 +314,14 @@
     <string name="session_media_loading_earlier">Laddar…</string>
     <string name="session_media_earlier_failed">Kunde inte ladda tidigare meddelanden. Kontrollera anslutningen och försök igen.</string>
     <string name="session_media_earlier_nothing_new">Inget nytt bland de meddelanden som just laddades. Tidigare meddelanden kan innehålla mer.</string>
+    <string name="session_terminal">Terminal</string>
+    <string name="session_terminal_paste">Klistra in</string>
+    <string name="session_terminal_connecting">Ansluter …</string>
+    <string name="session_terminal_reconnecting">Återansluter …</string>
+    <string name="session_terminal_failed">Det gick inte att öppna terminalen.</string>
+    <string name="session_terminal_ended">Processen är klar</string>
+    <string name="session_terminal_key_left">Vänster</string>
+    <string name="session_terminal_key_up">Upp</string>
+    <string name="session_terminal_key_down">Ned</string>
+    <string name="session_terminal_key_right">Höger</string>
 </resources>

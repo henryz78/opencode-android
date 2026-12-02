@@ -314,4 +314,14 @@
     <string name="session_media_loading_earlier">በመጫን ላይ…</string>
     <string name="session_media_earlier_failed">የቀደሙ መልእክቶችን መጫን አልተቻለም። ግንኙነትዎን ይፈትሹና እንደገና ይሞክሩ።</string>
     <string name="session_media_earlier_nothing_new">አሁን በተጫኑት መልእክቶች ውስጥ አዲስ ነገር የለም። የቀደሙት ተጨማሪ ሊኖራቸው ይችላል።</string>
+    <string name="session_terminal">ተርሚናል</string>
+    <string name="session_terminal_paste">ለጥፍ</string>
+    <string name="session_terminal_connecting">በመገናኘት ላይ…</string>
+    <string name="session_terminal_reconnecting">እንደገና በመገናኘት ላይ…</string>
+    <string name="session_terminal_failed">ተርሚናሉን መክፈት አልተቻለም።</string>
+    <string name="session_terminal_ended">ሂደቱ ተጠናቋል</string>
+    <string name="session_terminal_key_left">ግራ</string>
+    <string name="session_terminal_key_up">ላይ</string>
+    <string name="session_terminal_key_down">ታች</string>
+    <string name="session_terminal_key_right">ቀኝ</string>
 </resources>

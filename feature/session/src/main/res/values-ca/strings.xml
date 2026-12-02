@@ -324,4 +324,14 @@
     <string name="session_media_loading_earlier">Carregant…</string>
     <string name="session_media_earlier_failed">No s\'han pogut carregar els missatges anteriors. Comprova la connexió i torna-ho a provar.</string>
     <string name="session_media_earlier_nothing_new">Als missatges que s\'acaben de carregar no hi ha res de nou. Els anteriors potser en tenen més.</string>
+    <string name="session_terminal">Terminal</string>
+    <string name="session_terminal_paste">Enganxa</string>
+    <string name="session_terminal_connecting">S’està connectant…</string>
+    <string name="session_terminal_reconnecting">S’està tornant a connectar…</string>
+    <string name="session_terminal_failed">No s’ha pogut obrir el terminal.</string>
+    <string name="session_terminal_ended">El procés ha acabat</string>
+    <string name="session_terminal_key_left">Esquerra</string>
+    <string name="session_terminal_key_up">Amunt</string>
+    <string name="session_terminal_key_down">Avall</string>
+    <string name="session_terminal_key_right">Dreta</string>
 </resources>
