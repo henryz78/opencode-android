@@ -24,7 +24,10 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -69,7 +72,7 @@ import java.util.zip.GZIPInputStream
  * no screen watches it, and [LocalServerService] keeps the process in the foreground meanwhile.
  */
 internal class LocalServerRuntime(private val context: Context) {
-    private val paths = LocalServerPaths(File(context.filesDir, "local-server"), File(context.applicationInfo.nativeLibraryDir))
+    private val paths = LocalServerPaths(context)
     private val scope = CoroutineScope(
         SupervisorJob() + Dispatchers.IO + CoroutineExceptionHandler { _, error ->
             AppLog.app.error("Local server work failed: ${error.javaClass.simpleName}")
@@ -79,6 +82,13 @@ internal class LocalServerRuntime(private val context: Context) {
     private val mutex = Mutex()
     private val _status = MutableStateFlow(initialStatus())
     val status: StateFlow<LocalServerStatus> = _status.asStateFlow()
+
+    init {
+        scope.launch {
+            status.map { it.isInstalled }.distinctUntilChanged().drop(1)
+                .collect { LocalServerDocumentsProvider.notifyRootsChanged(context) }
+        }
+    }
     private var job: Job? = null
     @Volatile private var process: Process? = null
 

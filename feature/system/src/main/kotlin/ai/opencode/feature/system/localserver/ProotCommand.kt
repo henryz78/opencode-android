@@ -1,5 +1,6 @@
 package ai.opencode.feature.system.localserver
 
+import android.content.Context
 import java.io.File
 
 /**
@@ -7,6 +8,8 @@ import java.io.File
  * holds `libproot.so` and `libproot_loader.so`, extracted there by the installer.
  */
 class LocalServerPaths(val base: File, val nativeLibraryDir: File) {
+    constructor(context: Context) : this(File(context.filesDir, "local-server"), File(context.applicationInfo.nativeLibraryDir))
+
     val proot: File get() = File(nativeLibraryDir, "libproot.so")
     val loader: File get() = File(nativeLibraryDir, "libproot_loader.so")
     val rootfs: File get() = File(base, "debian")

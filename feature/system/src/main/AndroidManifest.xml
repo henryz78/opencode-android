@@ -38,6 +38,18 @@
                 android:value="Runs the OpenCode coding agent server on this phone while it installs or the user keeps it running." />
         </service>
 
+        <!-- Run on This Phone's home folder in the Files app and file pickers. -->
+        <provider
+            android:name=".localserver.LocalServerDocumentsProvider"
+            android:authorities="${applicationId}.localserver.documents"
+            android:exported="true"
+            android:grantUriPermissions="true"
+            android:permission="android.permission.MANAGE_DOCUMENTS">
+            <intent-filter>
+                <action android:name="android.content.action.DOCUMENTS_PROVIDER" />
+            </intent-filter>
+        </provider>
+
         <!-- Static shortcuts (New Session), App Actions capabilities and direct-share targets
              attach to the launcher activity, which :app declares. -->
         <activity

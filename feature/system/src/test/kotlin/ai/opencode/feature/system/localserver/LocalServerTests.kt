@@ -226,6 +226,29 @@ class LocalServerTests {
     }
 
     @Test
+    fun filesAppDocumentsStayInsideTheHomeFolder() {
+        val home = folder.newFolder("home")
+        File(home, "projects").mkdirs()
+        assertEquals(home, LocalServerDocuments.file(home, "root"))
+        assertEquals(File(home, "projects/app"), LocalServerDocuments.file(home, "root/projects/app"))
+        listOf("", "projects", "root/", "root/../x", "root//a", "/root/a", "rootx/a").forEach {
+            assertEquals(it, null, LocalServerDocuments.file(home, it))
+        }
+        assertTrue(LocalServerDocuments.isChild("root/projects", "root/projects/app/main.kt"))
+        assertFalse(LocalServerDocuments.isChild("root/projects", "root/projects-old"))
+    }
+
+    @Test
+    fun newFilesAppDocumentsGetAFreeName() {
+        assertEquals("a_b", LocalServerDocuments.cleanName("a/b"))
+        assertEquals("_", LocalServerDocuments.cleanName(".."))
+        val taken = setOf("notes.md", "notes (2).md", ".env")
+        assertEquals("notes (3).md", LocalServerDocuments.freeName("notes.md", taken::contains))
+        assertEquals(".env (2)", LocalServerDocuments.freeName(".env", taken::contains))
+        assertEquals("todo.md", LocalServerDocuments.freeName("todo.md", taken::contains))
+    }
+
+    @Test
     fun theManifestComesFirstAndIsReadBack() {
         val manifest = LocalServerBackupManifest(
             includesProjects = true,
