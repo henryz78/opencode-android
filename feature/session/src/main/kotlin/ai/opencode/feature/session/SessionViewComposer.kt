@@ -6,6 +6,7 @@ import ai.opencode.core.motion.Motion
 import ai.opencode.core.motion.MotionPhase
 import ai.opencode.core.motion.MotionSpring
 import ai.opencode.core.motion.rememberReduceMotion
+import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
@@ -522,6 +523,7 @@ fun SessionComposer(
     val snapshot by store.observe { ComposerSnapshot.of(it) }
     val returnKeySends by remember(store) { store.state.returnKeySends.flow }.collectAsState(store.state.returnKeySends.value)
     val agentSelection by remember(store) { store.state.agentSelection.isEnabled.flow }.collectAsState(store.state.agentSelection.isEnabled.value)
+    val showsMic by remember { shared(SharedKeys.dictation).flow }.collectAsState(shared(SharedKeys.dictation).value)
     val autocomplete by store.observe { it.autocomplete }
     val reducedMotion = rememberReduceMotion()
     val focusManager = LocalFocusManager.current
@@ -540,6 +542,7 @@ fun SessionComposer(
         reducedMotion = reducedMotion,
         returnKeySends = returnKeySends,
         agentSelection = agentSelection,
+        showsMic = showsMic,
         autocomplete = autocomplete,
         focus = {
             // The field follows `messageFieldFocused` (iOS `focusComposer()`); the keyboard comes up even if it already had focus.
@@ -707,6 +710,7 @@ internal class SessionComposerEnv(
     val reducedMotion: Boolean,
     val returnKeySends: Boolean,
     val agentSelection: Boolean,
+    val showsMic: Boolean,
     val autocomplete: ComposerAutocompleteState,
     val focus: () -> Unit,
     val dismissKeyboard: () -> Unit,
@@ -784,8 +788,8 @@ internal class SessionComposerEnv(
                 keepsSendVisible = attachmentMenu != null,
                 isInCall = attachmentMenu != null && callOwnsAudio,
             )
-            // A floating call holds the mic: the composer offers only typing.
-            val holdsMic = callOwnsAudio || callLanding
+            // Dictation is off, or a floating call holds the mic: the composer offers only typing.
+            val holdsMic = !showsMic || callOwnsAudio || callLanding
             if (holdsMic && (controls.trailing == ComposerTrailingControl.Mic || controls.secondaryMic != ComposerControls.MicPlacement.none)) {
                 val trailing = if (controls.trailing == ComposerTrailingControl.Mic) ComposerTrailingControl.Send(enabled = false) else controls.trailing
                 controls = controls.copy(trailing = trailing, secondaryMic = ComposerControls.MicPlacement.none)
@@ -998,6 +1002,30 @@ private fun SessionComposerEnv.ComposerAreaContent(modifier: Modifier) {
             ),
     ) {
         ai.opencode.feature.composer.RequestDockPrewarm()
+        // These float under the column, so a panel grown out of the composer takes the taps over them.
+        // Without pills, the jump button floats where their row would be, so showing it never
+        // changes the transcript's insets.
+        if (!s.hasBackgroundWork && s.queuedMessages.isEmpty()) {
+            HiddenUnderComposerPanel(
+                host.composerPanelCovers,
+                Modifier
+                    .align(Alignment.TopEnd)
+                    // Above a resting orb too, which stands where the pills would.
+                    .offset(y = -(48 + pillGap + host.orbClearance).dp),
+            ) {
+                // The call's open transcript covers where it would float.
+                val jumpShown = host.showsJumpButton && !holdsClientToolCard
+                JumpToLatestPill(
+                    isShown = jumpShown,
+                    onClick = host.onJumpToLatest,
+                    veiled = { host.veilsJumpButton },
+                    modifier = Modifier.passesDragsToTranscript(host.borrowedDrag, isEnabled = jumpShown && !host.veilsJumpButton),
+                )
+            }
+        }
+        // A draft's recent projects stand above the composer as an overlay, so folding them, or
+        // their leaving on the first send, never changes the transcript's insets.
+        DraftProjectsOverlay(Modifier.align(Alignment.TopCenter))
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(pillGap.dp)) {
             // The pill row joining or leaving moves the composer's top, and the transcript riding
             // it, on the row's own curve.
@@ -1030,29 +1058,6 @@ private fun SessionComposerEnv.ComposerAreaContent(modifier: Modifier) {
                 ComposerCapsule()
             }
         }
-        // Without pills, the jump button floats where their row would be, so showing it never
-        // changes the transcript's insets.
-        if (!s.hasBackgroundWork && s.queuedMessages.isEmpty()) {
-            HiddenUnderComposerPanel(
-                host.composerPanelCovers,
-                Modifier
-                    .align(Alignment.TopEnd)
-                    // Above a resting orb too, which stands where the pills would.
-                    .offset(y = -(48 + pillGap + host.orbClearance).dp),
-            ) {
-                // The call's open transcript covers where it would float.
-                val jumpShown = host.showsJumpButton && !holdsClientToolCard
-                JumpToLatestPill(
-                    isShown = jumpShown,
-                    onClick = host.onJumpToLatest,
-                    veiled = { host.veilsJumpButton },
-                    modifier = Modifier.passesDragsToTranscript(host.borrowedDrag, isEnabled = jumpShown && !host.veilsJumpButton),
-                )
-            }
-        }
-        // A draft's recent projects stand above the composer as an overlay, so folding them, or
-        // their leaving on the first send, never changes the transcript's insets.
-        DraftProjectsOverlay(Modifier.align(Alignment.TopCenter))
     }
 }
 
