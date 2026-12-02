@@ -9,6 +9,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.PowerManager
 import android.provider.Settings
+import androidx.core.net.toUri
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
@@ -59,6 +60,19 @@ class LocalServerClient(
     val availableUpdate: suspend () -> OpenCodeRelease? = { null },
     /** Replaces opencode with the release, keeping Debian and the sessions. */
     val update: (OpenCodeRelease) -> Unit = {},
+    /** The manifest of the backup at a content URI, or null when it isn't one or can't be read. */
+    val readBackup: suspend (uri: String) -> LocalServerBackupManifest? = { null },
+    /** There are settings, sessions or projects an import would replace, so it saves them first. */
+    val hasBackupData: suspend () -> Boolean = { false },
+    /** Writes a backup to a content URI (settings only, or everything with projects), stopping the server meanwhile. */
+    val exportBackup: suspend (uri: String, includesProjects: Boolean) -> LocalServerBackupOutcome =
+        { _, _ -> LocalServerBackupOutcome.Failed(LocalServerBackupFailure.busy, importing = false) },
+    /** Imports a backup, saving what it replaces to Downloads/OpenCode first. */
+    val importBackup: suspend (uri: String) -> LocalServerBackupOutcome =
+        { LocalServerBackupOutcome.Failed(LocalServerBackupFailure.busy, importing = true) },
+    /** Installs, then imports a backup before the server first starts. */
+    val installAndRestore: suspend (uri: String) -> LocalServerBackupOutcome =
+        { LocalServerBackupOutcome.Failed(LocalServerBackupFailure.busy, importing = true) },
 ) {
     companion object Key : DependencyKey<LocalServerClient> {
         internal val runtime: LocalServerRuntime by lazy { LocalServerRuntime(dependency(AppContext)) }
@@ -108,6 +122,33 @@ class LocalServerClient(
                 update = { release ->
                     runtime.update(release)
                     LocalServerService.keepAlive(context)
+                },
+                readBackup = { uri ->
+                    withContext(Dispatchers.IO) {
+                        try {
+                            context.contentResolver.openInputStream(uri.toUri())?.use(LocalServerBackup::readManifest)
+                        } catch (_: java.io.IOException) {
+                            null
+                        } catch (_: SecurityException) {
+                            null
+                        }
+                    }
+                },
+                hasBackupData = { withContext(Dispatchers.IO) { runtime.hasBackupData() } },
+                exportBackup = { uri, includesProjects ->
+                    val work = runtime.exportBackup(uri.toUri(), includesProjects)
+                    LocalServerService.keepAlive(context)
+                    work.await()
+                },
+                importBackup = { uri ->
+                    val work = runtime.importBackup(uri.toUri())
+                    LocalServerService.keepAlive(context)
+                    work.await()
+                },
+                installAndRestore = { uri ->
+                    val work = runtime.installAndRestore(uri.toUri())
+                    LocalServerService.keepAlive(context)
+                    work.await()
                 },
                 ensureRunning = { server ->
                     if (withContext(Dispatchers.IO) { runtime.owns(server) }) {

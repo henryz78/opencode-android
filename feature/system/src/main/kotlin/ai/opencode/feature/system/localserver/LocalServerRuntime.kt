@@ -2,19 +2,25 @@ package ai.opencode.feature.system.localserver
 
 import ai.opencode.core.log.AppLog
 import ai.opencode.server.OpenCodeServer
+import android.content.ContentValues
 import android.content.Context
 import android.net.ConnectivityManager
+import android.net.Uri
 import android.os.Build
 import android.os.Environment
 import android.os.StatFs
+import android.provider.MediaStore
 import android.system.ErrnoException
 import android.system.Os
 import android.system.OsConstants
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
@@ -23,6 +29,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -35,6 +42,7 @@ import java.io.File
 import java.io.FilterInputStream
 import java.io.IOException
 import java.io.InputStream
+import java.io.OutputStream
 import java.net.HttpURLConnection
 import java.net.InetAddress
 import java.net.InetSocketAddress
@@ -49,6 +57,7 @@ import java.nio.file.SimpleFileVisitor
 import java.nio.file.attribute.BasicFileAttributes
 import java.security.MessageDigest
 import java.security.SecureRandom
+import java.time.Instant
 import java.util.Base64
 import java.util.Properties
 import java.util.concurrent.TimeUnit
@@ -198,10 +207,11 @@ internal class LocalServerRuntime(private val context: Context) {
         }
     }
 
-    private fun launch(first: LocalServerStatus, whileRunning: Boolean = false, work: suspend () -> Unit) {
-        if (!isSupported || job?.isActive == true || (!whileRunning && process?.isAlive == true)) return
+    /** Null when other work is running, or this phone can't run the server. */
+    private fun launch(first: LocalServerStatus, whileRunning: Boolean = false, work: suspend () -> Unit): Job? {
+        if (!isSupported || job?.isActive == true || (!whileRunning && process?.isAlive == true)) return null
         _status.value = first
-        job = scope.launch {
+        return scope.launch {
             mutex.withLock {
                 try {
                     work()
@@ -211,6 +221,235 @@ internal class LocalServerRuntime(private val context: Context) {
                     throw cancelled
                 }
             }
+        }.also { job = it }
+    }
+
+    // Backup
+
+    /** Anything an import would replace that's worth saving first. */
+    fun hasBackupData(): Boolean = isInstalled() && LocalServerBackup.hasData(paths.home)
+
+    /** Writes a backup to [target], with the server stopped meanwhile. */
+    fun exportBackup(target: Uri, includesProjects: Boolean): Deferred<LocalServerBackupOutcome> =
+        backup(LocalServerStatus.BackingUp(LocalServerBackupStep.exporting), importing = false) {
+            if (!isInstalled()) return@backup LocalServerBackupOutcome.Failed(LocalServerBackupFailure.busy, importing = false)
+            val manifest = manifest(includesProjects)
+            try {
+                val output = context.contentResolver.openOutputStream(target, "wt") ?: throw IOException("no stream for the destination")
+                output.use { writeBackup(manifest, it) }
+                AppLog.app.notice("Local server data exported (${manifest.paths.size} paths, projects ${manifest.includesProjects})")
+                LocalServerBackupOutcome.Exported
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                note(paths.installLog, "Export failed: ${error.javaClass.simpleName}: ${error.message}")
+                AppLog.app.error("Local server export failed: ${error.javaClass.simpleName}")
+                try { android.provider.DocumentsContract.deleteDocument(context.contentResolver, target) } catch (_: Exception) {}
+                LocalServerBackupOutcome.Failed(LocalServerBackupFailure.write, importing = false)
+            }
+        }
+
+    /** Replaces what [source] holds, saving everything in the home folder to Downloads first when there's anything. */
+    fun importBackup(source: Uri): Deferred<LocalServerBackupOutcome> =
+        backup(LocalServerStatus.BackingUp(LocalServerBackupStep.importing), importing = true) {
+            if (!isInstalled()) return@backup LocalServerBackupOutcome.Failed(LocalServerBackupFailure.busy, importing = true)
+            importNow({ context.contentResolver.openInputStream(source) ?: throw IOException("no stream for the backup") }, saveCurrent = true)
+        }
+
+    /** Installs, then imports [source] before the server first starts. */
+    fun installAndRestore(source: Uri): Deferred<LocalServerBackupOutcome> =
+        backup(LocalServerStatus.Installing(LocalServerInstallStep.downloadingSystem, null), importing = true) {
+            val copy = paths.restoreCopy
+            try {
+                paths.base.mkdirs()
+                (context.contentResolver.openInputStream(source) ?: throw IOException("no stream for the backup")).use { input ->
+                    copy.outputStream().use { input.copyTo(it) }
+                }
+                if (copy.inputStream().use(LocalServerBackup::readManifest) == null) {
+                    return@backup LocalServerBackupOutcome.Failed(LocalServerBackupFailure.notABackup, importing = true)
+                }
+                installNow()
+                if (!isInstalled()) return@backup LocalServerBackupOutcome.Failed(LocalServerBackupFailure.install, importing = true)
+                importNow({ copy.inputStream() }, saveCurrent = false)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                note(paths.installLog, "Couldn’t read the backup: ${error.javaClass.simpleName}: ${error.message}")
+                LocalServerBackupOutcome.Failed(LocalServerBackupFailure.read, importing = true)
+            } finally {
+                copy.delete()
+            }
+        }
+
+    /**
+     * Runs [work] with the server stopped, then starts it again if it was running. The result
+     * arrives when [work] ends, or as cancelled when Stop ends it first.
+     */
+    private fun backup(
+        first: LocalServerStatus,
+        importing: Boolean,
+        work: suspend () -> LocalServerBackupOutcome,
+    ): Deferred<LocalServerBackupOutcome> {
+        val result = CompletableDeferred<LocalServerBackupOutcome>()
+        val wasRunning = process?.isAlive == true
+        val started = launch(first, whileRunning = true) {
+            stopProcess()
+            paths.base.mkdirs()
+            paths.installLog.writeText("")
+            val outcome = try {
+                work()
+            } finally {
+                // Install and restore keeps a failed install’s status; one that never began goes back.
+                if (_status.value is LocalServerStatus.BackingUp || _status.value is LocalServerStatus.Installing) _status.value = initialStatus()
+            }
+            result.complete(outcome)
+            if (wasRunning && isInstalled() && !stoppedByUser.exists()) startNow()
+        }
+        if (started == null) result.complete(LocalServerBackupOutcome.Failed(LocalServerBackupFailure.busy, importing))
+        else started.invokeOnCompletion { result.complete(LocalServerBackupOutcome.Failed(LocalServerBackupFailure.cancelled, importing)) }
+        return result
+    }
+
+    private fun manifest(includesProjects: Boolean) = LocalServerBackupManifest(
+        includesProjects = includesProjects,
+        created = Instant.now(),
+        opencodeVersion = installedVersion(),
+        paths = LocalServerBackup.paths(paths.home, includesProjects),
+    )
+
+    /** Debian's tar writes the manifest and [manifest]'s paths, gzipped, to [output]. */
+    private suspend fun writeBackup(manifest: LocalServerBackupManifest, output: OutputStream) {
+        val file = File(paths.rootfs, LocalServerBackup.MANIFEST_NAME)
+        file.writeText(manifest.toJson())
+        try {
+            val exit = runTar(LocalServerBackup.exportCommand(manifest.paths), input = null, output = output)
+            // 1: a file changed while it was read; the archive is still whole.
+            if (exit != 0 && exit != 1) throw IOException("tar exited with $exit")
+        } finally {
+            file.delete()
+        }
+    }
+
+    private suspend fun importNow(open: () -> InputStream, saveCurrent: Boolean): LocalServerBackupOutcome {
+        val manifest = try {
+            open().use(LocalServerBackup::readManifest)
+        } catch (error: Exception) {
+            note(paths.installLog, "Couldn’t read the backup: ${error.javaClass.simpleName}: ${error.message}")
+            return LocalServerBackupOutcome.Failed(LocalServerBackupFailure.read, importing = true)
+        } ?: return LocalServerBackupOutcome.Failed(LocalServerBackupFailure.notABackup, importing = true)
+        val home = paths.home.apply { mkdirs() }
+        var savedAs: String? = null
+        if (saveCurrent && LocalServerBackup.hasData(home)) {
+            _status.value = LocalServerStatus.BackingUp(LocalServerBackupStep.savingCurrent)
+            savedAs = try {
+                saveToDownloads(manifest(includesProjects = true))
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                note(paths.installLog, "Couldn’t save the current data: ${error.javaClass.simpleName}: ${error.message}")
+                AppLog.app.error("Local server import stopped: saving the current data failed (${error.javaClass.simpleName})")
+                return LocalServerBackupOutcome.Failed(LocalServerBackupFailure.saveCurrent, importing = true)
+            }
+        }
+        _status.value = LocalServerStatus.BackingUp(LocalServerBackupStep.importing)
+        val replaced = LocalServerBackup.replaced(home, manifest)
+        val aside = paths.beforeImport
+        // A leftover from an import the process didn't live through; that import saved its data first.
+        deleteTree(aside.toPath())
+        try {
+            for (path in replaced) move(File(home, path), File(aside, path))
+            if (manifest.paths.isNotEmpty()) {
+                val exit = open().use { runTar(LocalServerBackup.importCommand(manifest.paths), input = it, output = null) }
+                if (exit != 0) throw IOException("tar exited with $exit")
+            }
+        } catch (cancelled: CancellationException) {
+            withContext(NonCancellable) { putBack(home, manifest.paths + replaced, replaced) }
+            throw cancelled
+        } catch (error: Exception) {
+            note(paths.installLog, "Import failed: ${error.javaClass.simpleName}: ${error.message}")
+            AppLog.app.error("Local server import failed: ${error.javaClass.simpleName}")
+            withContext(NonCancellable) { putBack(home, manifest.paths + replaced, replaced) }
+            return LocalServerBackupOutcome.Failed(LocalServerBackupFailure.restore, importing = true)
+        }
+        deleteTree(aside.toPath())
+        AppLog.app.notice("Local server data imported (${manifest.paths.size} paths, saved first ${savedAs != null})")
+        return LocalServerBackupOutcome.Imported(savedAs)
+    }
+
+    /** Removes what an import unpacked and moves [replaced] back from where it was set aside. */
+    private fun putBack(home: File, unpacked: List<String>, replaced: List<String>) {
+        for (path in unpacked.distinct()) if (LocalServerBackup.isInside(home, path)) deleteTree(File(home, path).toPath())
+        try {
+            for (path in replaced) {
+                val saved = File(paths.beforeImport, path)
+                if (LocalServerBackup.exists(saved)) move(saved, File(home, path))
+            }
+            deleteTree(paths.beforeImport.toPath())
+        } catch (error: IOException) {
+            // What's left stays in before-import; the copy in Downloads has it too.
+            note(paths.installLog, "Couldn’t put the data back: ${error.javaClass.simpleName}: ${error.message}")
+            AppLog.app.error("Local server import couldn't put the data back: ${error.javaClass.simpleName}")
+        }
+    }
+
+    /** Moves a file, folder or link (not what it points to). */
+    private fun move(from: File, to: File) {
+        to.parentFile?.mkdirs()
+        Files.move(from.toPath(), to.toPath())
+    }
+
+    /** Writes a backup with everything to Downloads/OpenCode and returns its name there. */
+    private suspend fun saveToDownloads(manifest: LocalServerBackupManifest): String {
+        val resolver = context.contentResolver
+        val name = LocalServerBackup.savedFileName(Instant.now())
+        val values = ContentValues().apply {
+            put(MediaStore.MediaColumns.DISPLAY_NAME, name)
+            put(MediaStore.MediaColumns.MIME_TYPE, LocalServerBackup.MIME_TYPE)
+            put(MediaStore.MediaColumns.RELATIVE_PATH, "${Environment.DIRECTORY_DOWNLOADS}/${LocalServerBackup.SAVED_FOLDER}")
+            put(MediaStore.MediaColumns.IS_PENDING, 1)
+        }
+        val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: throw IOException("Downloads refused the file")
+        try {
+            (resolver.openOutputStream(uri) ?: throw IOException("no stream for the file")).use { writeBackup(manifest, it) }
+            resolver.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null)
+        } catch (error: Throwable) {
+            try { resolver.delete(uri, null, null) } catch (_: Exception) {}
+            throw error
+        }
+        return resolver.query(uri, arrayOf(MediaStore.MediaColumns.DISPLAY_NAME), null, null, null)
+            ?.use { if (it.moveToFirst()) it.getString(0) else null } ?: name
+    }
+
+    /**
+     * Runs Debian's tar with [input] on its stdin and its stdout into [output]; its messages go to
+     * the install log. Without the phone's storage bound, so a link to /sdcard leads nowhere.
+     */
+    private suspend fun runTar(command: List<String>, input: InputStream?, output: OutputStream?): Int {
+        val running = spawn(command, paths.installLog, piped = true, sharedStorage = false)
+        process = running
+        var outputError: IOException? = null
+        val feeding = kotlin.concurrent.thread(name = "local-server-tar-in") {
+            try {
+                running.outputStream.use { stdin -> input?.copyTo(stdin) }
+            } catch (_: IOException) {
+                // tar ended early; its exit code says why.
+            }
+        }
+        val draining = kotlin.concurrent.thread(name = "local-server-tar-out") {
+            try {
+                running.inputStream.use { stdout -> stdout.copyTo(output ?: OutputStream.nullOutputStream()) }
+            } catch (error: IOException) {
+                outputError = error
+                running.destroy()
+            }
+        }
+        return try {
+            val exit = runInterruptible(Dispatchers.IO) { running.waitFor() }
+            runInterruptible(Dispatchers.IO) { feeding.join(); draining.join() }
+            outputError?.let { throw it }
+            exit
+        } finally {
+            if (process === running) process = null
         }
     }
 
@@ -669,14 +908,20 @@ internal class LocalServerRuntime(private val context: Context) {
         }
     }
 
-    private fun spawn(guest: List<String>, log: File, environment: Map<String, String> = emptyMap()): Process {
+    /** [piped]: stdin and stdout stay with the caller, and only stderr goes to [log]. */
+    private fun spawn(
+        guest: List<String>,
+        log: File,
+        environment: Map<String, String> = emptyMap(),
+        piped: Boolean = false,
+        sharedStorage: Boolean = true,
+    ): Process {
         paths.prootTmp.mkdirs()
-        val storage = if (hasStorageAccess) Environment.getExternalStorageDirectory().path else null
-        startedWithStorage = storage != null
-        val builder = ProcessBuilder(ProotCommand.arguments(paths, guest, unreadableProc(), storage))
-            .directory(paths.base)
-            .redirectErrorStream(true)
-            .redirectOutput(ProcessBuilder.Redirect.appendTo(log))
+        val storage = if (sharedStorage && hasStorageAccess) Environment.getExternalStorageDirectory().path else null
+        if (sharedStorage) startedWithStorage = storage != null
+        val builder = ProcessBuilder(ProotCommand.arguments(paths, guest, unreadableProc(), storage)).directory(paths.base)
+        if (piped) builder.redirectError(ProcessBuilder.Redirect.appendTo(log))
+        else builder.redirectErrorStream(true).redirectOutput(ProcessBuilder.Redirect.appendTo(log))
         builder.environment().clear()
         builder.environment().putAll(ProotCommand.environment(paths, environment))
         return builder.start()

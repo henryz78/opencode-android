@@ -94,6 +94,7 @@ class LocalServerService : Service() {
             is LocalServerStatus.Installing -> getString(R.string.system_local_server_notification_installing)
             LocalServerStatus.Starting -> getString(R.string.system_local_server_notification_starting)
             is LocalServerStatus.Running -> getString(R.string.system_local_server_notification_running, status.server.host)
+            is LocalServerStatus.BackingUp -> getString(R.string.system_local_server_notification_backup)
             else -> getString(R.string.system_local_server_notification_starting)
         }
         val builder = Notification.Builder(this, SystemNotificationChannels.LOCAL_SERVER)

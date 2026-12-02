@@ -13,6 +13,9 @@ import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.nio.file.Files
+import java.time.Instant
+import java.time.ZoneOffset
+import java.util.zip.GZIPOutputStream
 import java.util.zip.GZIPInputStream
 
 class LocalServerTests {
@@ -167,6 +170,129 @@ class LocalServerTests {
 
         assertEquals(release, failed.update)
         assertEquals(null, updated.update)
+    }
+
+    @Test
+    fun aBackupHoldsSettingsAndSessionsOrEverythingButTheCache() {
+        val home = folder.newFolder("home")
+        fun write(path: String) = File(home, path).apply { parentFile!!.mkdirs(); writeText("x") }
+        assertFalse(LocalServerBackup.hasData(home.also { File(it, "projects").mkdirs() }))
+        write(".config/opencode/opencode.json")
+        write(".local/share/opencode/opencode.db")
+        write(".local/share/opencode/snapshot/p/HEAD")
+        write(".local/share/opencode/log/today.log")
+        write(".ssh/id_ed25519")
+        write(".cache/opencode/models.json")
+        write(".bashrc")
+        write("projects/app/main.kt")
+
+        assertEquals(
+            listOf(".config/opencode", ".ssh", ".local/share/opencode/opencode.db"),
+            LocalServerBackup.paths(home, includesProjects = false),
+        )
+        assertEquals(listOf(".bashrc", ".config", ".local", ".ssh", "projects"), LocalServerBackup.paths(home, includesProjects = true))
+        assertTrue(LocalServerBackup.hasData(home))
+    }
+
+    @Test
+    fun anImportReplacesOnlyWhatItsBackupHolds() {
+        val home = folder.newFolder("home")
+        File(home, ".config/opencode").mkdirs()
+        File(home, "projects/app").mkdirs()
+        File(home, ".cache").mkdirs()
+        val config = LocalServerBackupManifest(false, Instant.EPOCH, "2.4.3", listOf(".config/opencode", ".ssh"))
+        val full = config.copy(includesProjects = true, paths = listOf("projects"))
+
+        // Nothing at .ssh to set aside yet; projects stay.
+        assertEquals(listOf(".config/opencode"), LocalServerBackup.replaced(home, config))
+        assertEquals(listOf(".config", "projects"), LocalServerBackup.replaced(home, full))
+    }
+
+    @Test
+    fun backupPathsNeverLeaveTheHomeFolder() {
+        val home = folder.newFolder("home")
+        val outside = folder.newFolder("outside")
+        File(home, "projects").mkdirs()
+        listOf("", "/etc", "../x", "a/../../x", "a//b", "./a").forEach { assertFalse(it, LocalServerBackup.isSafe(it)) }
+        assertTrue(LocalServerBackup.isInside(home, "projects/app"))
+        assertTrue(LocalServerBackup.isInside(home, ".ssh"))
+        val linked = try {
+            Files.createSymbolicLink(File(home, "sdcard").toPath(), outside.toPath())
+            true
+        } catch (_: Exception) {
+            false
+        }
+        if (linked) assertFalse(LocalServerBackup.isInside(home, "sdcard/Download"))
+    }
+
+    @Test
+    fun theManifestComesFirstAndIsReadBack() {
+        val manifest = LocalServerBackupManifest(
+            includesProjects = true,
+            created = Instant.parse("2026-12-02T07:30:00Z"),
+            opencodeVersion = "2.4.3",
+            paths = listOf(".config", "projects"),
+        )
+        fun gzip(tar: ByteArray) = ByteArrayOutputStream().also { out -> GZIPOutputStream(out).use { it.write(tar) } }.toByteArray()
+        val backup = gzip(TarBuilder().file(LocalServerBackup.MANIFEST_NAME, manifest.toJson()).file("root/.config/x", "x").build())
+        val other = gzip(TarBuilder().file("root/.config/x", "x").file(LocalServerBackup.MANIFEST_NAME, manifest.toJson()).build())
+        val climbing = gzip(TarBuilder().file(LocalServerBackup.MANIFEST_NAME, manifest.copy(paths = listOf("../etc")).toJson()).build())
+
+        assertEquals(manifest, LocalServerBackup.readManifest(ByteArrayInputStream(backup)))
+        assertEquals(null, LocalServerBackup.readManifest(ByteArrayInputStream(other)))
+        assertEquals(null, LocalServerBackup.readManifest(ByteArrayInputStream(climbing)))
+        assertEquals(null, LocalServerBackup.readManifest(ByteArrayInputStream("not gzip".toByteArray())))
+    }
+
+    @Test
+    fun backupsAreDebiansTarOverTheHomeFolder() {
+        assertEquals(
+            listOf("/bin/tar", "-czf", "-", "-C", "/", "opencode-backup.json", "root/.config/opencode", "root/.ssh"),
+            LocalServerBackup.exportCommand(listOf(".config/opencode", ".ssh")),
+        )
+        assertEquals(listOf("/bin/tar", "-xzf", "-", "-C", "/", "root/.ssh"), LocalServerBackup.importCommand(listOf(".ssh")))
+        val now = Instant.parse("2026-12-02T07:30:00Z")
+        assertEquals("opencode-phone-config-2026-12-02.tar.gz", LocalServerBackup.fileName(false, now, ZoneOffset.UTC))
+        assertEquals("opencode-phone-full-2026-12-02.tar.gz", LocalServerBackup.fileName(true, now, ZoneOffset.UTC))
+        assertEquals("opencode-phone-before-import-2026-12-02-0730.tar.gz", LocalServerBackup.savedFileName(now, ZoneOffset.UTC))
+    }
+
+    @Test
+    fun importingAsksAgainOnlyWhenThereIsDataToReplace() {
+        val feature = LocalServerFeature()
+        val manifest = LocalServerBackupManifest(false, Instant.EPOCH, "2.4.3", listOf(".config/opencode"))
+        val installed = LocalServerFeature.State(status = LocalServerStatus.Stopped)
+        fun loaded(savesCurrent: Boolean) =
+            feature.reduce(installed, LocalServerFeature.Action.ImportReviewLoaded("content://backup", manifest, installsFirst = false, savesCurrent = savesCurrent)).state
+
+        val first = loaded(savesCurrent = true)
+        assertEquals(false, first.importReview?.isFinalStep)
+        val second = feature.reduce(first, LocalServerFeature.Action.ImportContinued).state
+        assertEquals(true, second.importReview?.isFinalStep)
+        assertEquals(null, feature.reduce(second, LocalServerFeature.Action.ImportContinued).state.importReview)
+
+        // Nothing to replace (or install and restore): one confirmation.
+        assertEquals(null, feature.reduce(loaded(savesCurrent = false), LocalServerFeature.Action.ImportContinued).state.importReview)
+        assertEquals(null, feature.reduce(second, LocalServerFeature.Action.ImportCancelled).state.importReview)
+
+        val notABackup = feature.reduce(installed, LocalServerFeature.Action.ImportReviewLoaded("content://x", null, false, false)).state
+        assertEquals(LocalServerBackupOutcome.Failed(LocalServerBackupFailure.notABackup, importing = true), notABackup.backupOutcome)
+        assertEquals(null, feature.reduce(notABackup, LocalServerFeature.Action.BackupOutcomeDismissed).state.backupOutcome)
+    }
+
+    @Test
+    fun exportAsksWhetherProjectsGoToo() {
+        val feature = LocalServerFeature()
+        val options = feature.reduce(LocalServerFeature.State(status = LocalServerStatus.Stopped), LocalServerFeature.Action.ExportTapped).state
+        assertEquals(false, options.exportOptions)
+        val withProjects = feature.reduce(options, LocalServerFeature.Action.ExportProjectsToggled(true)).state
+        assertEquals(true, withProjects.exportOptions)
+        assertEquals(null, feature.reduce(withProjects, LocalServerFeature.Action.ExportCancelled).state.exportOptions)
+        // A stop the person made isn't reported back to them.
+        assertEquals(
+            null,
+            feature.reduce(options, LocalServerFeature.Action.BackupFinished(LocalServerBackupOutcome.Failed(LocalServerBackupFailure.cancelled, importing = true))).state.backupOutcome,
+        )
     }
 
     /** Opt-in: unpacks the real Debian rootfs given in LOCAL_SERVER_ROOTFS (see LocalServerArtifacts). */

@@ -21,6 +21,12 @@ class LocalServerPaths(val base: File, val nativeLibraryDir: File) {
     val serverLog: File get() = File(base, "server.log")
     val state: File get() = File(base, "installed.properties")
     val opencode: File get() = File(rootfs, "usr/local/bin/opencode")
+    /** The guest's home folder, /root: what backups hold. */
+    val home: File get() = File(rootfs, "root")
+    /** What an import replaces, set aside until it has unpacked. */
+    val beforeImport: File get() = File(base, "before-import")
+    /** Install and restore's copy of the picked backup. */
+    val restoreCopy: File get() = File(base, "restore.tar.gz")
 }
 
 /**

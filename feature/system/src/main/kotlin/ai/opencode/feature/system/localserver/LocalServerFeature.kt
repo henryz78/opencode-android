@@ -1,5 +1,6 @@
 package ai.opencode.feature.system.localserver
 
+import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.haptics.Haptic
 import ai.opencode.core.haptics.HapticsClient
@@ -31,10 +32,39 @@ class LocalServerFeature : Reducer<LocalServerFeature.State, LocalServerFeature.
         val installedVersion: String? = null,
         /** A newer OpenCode 2 on npm, checked when the sheet opens. */
         val update: OpenCodeRelease? = null,
+        /** Export's options while they're open: whether projects go too. */
+        val exportOptions: Boolean? = null,
+        /** The export chosen, until its destination is picked. */
+        val exportsProjects: Boolean = false,
+        /** A document picker for the sheet to open, which it reports with [Action.PickerOpened]. */
+        val picker: BackupPicker? = null,
+        /** A backup picked to import, while it's being confirmed. */
+        val importReview: ImportReview? = null,
+        /** The last export or import's result, until it's dismissed. */
+        val backupOutcome: LocalServerBackupOutcome? = null,
     ) {
         val isConnected: Boolean
             get() = (status as? LocalServerStatus.Running)?.server?.persistenceID?.let { it == connectedServerID } == true
     }
+
+    sealed interface BackupPicker {
+        data class Export(val fileName: String) : BackupPicker
+        data object Import : BackupPicker
+    }
+
+    /**
+     * Importing asks twice when there's data to replace: what the backup holds, then that the
+     * current data is saved and replaced ([isFinalStep]).
+     */
+    data class ImportReview(
+        val uri: String,
+        val manifest: LocalServerBackupManifest,
+        /** Nothing installed yet: install, then restore. */
+        val installsFirst: Boolean,
+        /** There's data to save to Downloads first and replace. */
+        val savesCurrent: Boolean,
+        val isFinalStep: Boolean = false,
+    )
 
     sealed interface Action {
         /** The sheet appeared: follow the server's status. */
@@ -56,6 +86,20 @@ class LocalServerFeature : Reducer<LocalServerFeature.State, LocalServerFeature.
         data object RemoveTapped : Action
         data object RemoveConfirmed : Action
         data object RemoveCancelled : Action
+        data object ExportTapped : Action
+        data class ExportProjectsToggled(val isOn: Boolean) : Action
+        data object ExportCancelled : Action
+        data object ExportContinued : Action
+        /** Import, or install and restore when nothing is installed. */
+        data object ImportTapped : Action
+        data object PickerOpened : Action
+        data class ExportDestinationPicked(val uri: String?) : Action
+        data class ImportFilePicked(val uri: String?) : Action
+        data class ImportReviewLoaded(val uri: String, val manifest: LocalServerBackupManifest?, val installsFirst: Boolean, val savesCurrent: Boolean) : Action
+        data object ImportContinued : Action
+        data object ImportCancelled : Action
+        data class BackupFinished(val outcome: LocalServerBackupOutcome) : Action
+        data object BackupOutcomeDismissed : Action
         data class Delegate(val action: DelegateAction) : Action
     }
 
@@ -145,8 +189,72 @@ class LocalServerFeature : Reducer<LocalServerFeature.State, LocalServerFeature.
             Action.RemoveTapped -> Reduced(state.copy(isConfirmingRemoval = true))
             Action.RemoveCancelled -> Reduced(state.copy(isConfirmingRemoval = false))
             Action.RemoveConfirmed -> Reduced(state.copy(isConfirmingRemoval = false), command(Haptic.warning) { client.uninstall() })
+            Action.ExportTapped -> Reduced(state.copy(exportOptions = false))
+            is Action.ExportProjectsToggled -> Reduced(if (state.exportOptions == null) state else state.copy(exportOptions = action.isOn))
+            Action.ExportCancelled -> Reduced(state.copy(exportOptions = null))
+            Action.ExportContinued -> {
+                val includesProjects = state.exportOptions ?: return Reduced(state)
+                val name = LocalServerBackup.fileName(includesProjects, dependency(DateClient).now())
+                Reduced(state.copy(exportOptions = null, exportsProjects = includesProjects, picker = BackupPicker.Export(name)))
+            }
+            Action.ImportTapped -> Reduced(state.copy(picker = BackupPicker.Import))
+            Action.PickerOpened -> Reduced(state.copy(picker = null))
+            is Action.ExportDestinationPicked -> {
+                val uri = action.uri ?: return Reduced(state)
+                val includesProjects = state.exportsProjects
+                Reduced(state, backup(Haptic.confirm) { client.exportBackup(uri, includesProjects) })
+            }
+            is Action.ImportFilePicked -> {
+                val uri = action.uri ?: return Reduced(state)
+                val installsFirst = !state.status.isInstalled
+                Reduced(
+                    state,
+                    Effect.run<Action> { send ->
+                        val manifest = client.readBackup(uri)
+                        val savesCurrent = !installsFirst && manifest != null && client.hasBackupData()
+                        send(Action.ImportReviewLoaded(uri, manifest, installsFirst, savesCurrent))
+                    },
+                )
+            }
+            is Action.ImportReviewLoaded -> {
+                val manifest = action.manifest
+                    ?: return finished(state, LocalServerBackupOutcome.Failed(LocalServerBackupFailure.notABackup, importing = true))
+                Reduced(state.copy(importReview = ImportReview(action.uri, manifest, action.installsFirst, action.savesCurrent)))
+            }
+            Action.ImportContinued -> {
+                val review = state.importReview ?: return Reduced(state)
+                if (review.savesCurrent && !review.isFinalStep) return Reduced(state.copy(importReview = review.copy(isFinalStep = true)))
+                Reduced(
+                    state.copy(importReview = null),
+                    backup(if (review.savesCurrent) Haptic.warning else Haptic.confirm) {
+                        if (review.installsFirst) client.installAndRestore(review.uri) else client.importBackup(review.uri)
+                    },
+                )
+            }
+            Action.ImportCancelled -> Reduced(state.copy(importReview = null))
+            is Action.BackupFinished -> finished(state, action.outcome)
+            Action.BackupOutcomeDismissed -> Reduced(state.copy(backupOutcome = null))
             is Action.Delegate -> Reduced(state)
         }
+    }
+
+    private fun backup(haptic: Haptic, run: suspend () -> LocalServerBackupOutcome): Effect<Action> {
+        val haptics = dependency(HapticsClient)
+        return Effect.run { send ->
+            haptics.play(haptic)
+            send(Action.BackupFinished(run()))
+        }
+    }
+
+    /** Shows the result, except a stop the person made themselves. */
+    private fun finished(state: State, outcome: LocalServerBackupOutcome): Reduced<State, Action> {
+        val failure = (outcome as? LocalServerBackupOutcome.Failed)?.failure
+        if (failure == LocalServerBackupFailure.cancelled) return Reduced(state)
+        val haptics = dependency(HapticsClient)
+        return Reduced(
+            state.copy(backupOutcome = outcome),
+            Effect.run { haptics.play(if (failure == null) Haptic.success else Haptic.error) },
+        )
     }
 
     private fun loadVersion(client: LocalServerClient, checkForUpdate: Boolean): Effect<Action> = Effect.run<Action> { send ->

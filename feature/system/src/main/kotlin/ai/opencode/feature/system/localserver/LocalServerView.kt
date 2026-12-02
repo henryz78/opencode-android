@@ -16,6 +16,8 @@ import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.openCodeHairline
 import ai.opencode.feature.system.R
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -39,7 +41,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -47,6 +51,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 
 /** Run on This Phone, as a sheet over the connection screen. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -61,6 +68,25 @@ fun LocalServerSheet(store: StoreOf<LocalServerFeature.State, LocalServerFeature
     val update by store.observe { it.update }
     val storage by store.observe { it.hasStorageAccess }
     val chinaMirrors by store.observe { it.usesChinaMirrors }
+    val exportOptions by store.observe { it.exportOptions }
+    val picker by store.observe { it.picker }
+    val importReview by store.observe { it.importReview }
+    val backupOutcome by store.observe { it.backupOutcome }
+    val exportDestination = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(LocalServerBackup.MIME_TYPE)) { uri ->
+        store.send(LocalServerFeature.Action.ExportDestinationPicked(uri?.toString()))
+    }
+    val importFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        store.send(LocalServerFeature.Action.ImportFilePicked(uri?.toString()))
+    }
+    LaunchedEffect(picker) {
+        when (val next = picker) {
+            null -> return@LaunchedEffect
+            is LocalServerFeature.BackupPicker.Export -> exportDestination.launch(next.fileName)
+            // Any type: file managers name .tar.gz differently, and the manifest decides.
+            LocalServerFeature.BackupPicker.Import -> importFile.launch(arrayOf("*/*"))
+        }
+        store.send(LocalServerFeature.Action.PickerOpened)
+    }
     LifecycleResumeEffect(Unit) {
         store.send(LocalServerFeature.Action.Resumed)
         onPauseOrDispose {}
@@ -91,6 +117,18 @@ fun LocalServerSheet(store: StoreOf<LocalServerFeature.State, LocalServerFeature
                 OpenCodeSecondaryButton(
                     text = stringResource(R.string.system_local_server_update, release.version),
                     onClick = { store.send(LocalServerFeature.Action.UpdateTapped) },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+            if (status.isInstalled && status != LocalServerStatus.Starting && status !is LocalServerStatus.BackingUp) {
+                OpenCodeSecondaryButton(
+                    text = stringResource(R.string.system_local_server_export),
+                    onClick = { store.send(LocalServerFeature.Action.ExportTapped) },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                OpenCodeSecondaryButton(
+                    text = stringResource(R.string.system_local_server_import),
+                    onClick = { store.send(LocalServerFeature.Action.ImportTapped) },
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
@@ -176,6 +214,144 @@ fun LocalServerSheet(store: StoreOf<LocalServerFeature.State, LocalServerFeature
             },
         )
     }
+    exportOptions?.let { ExportOptionsDialog(it, store::send) }
+    importReview?.let { ImportReviewDialog(it, installedVersion, store::send) }
+    backupOutcome?.let { BackupOutcomeDialog(it) { store.send(LocalServerFeature.Action.BackupOutcomeDismissed) } }
+}
+
+@Composable
+private fun ExportOptionsDialog(includesProjects: Boolean, send: (LocalServerFeature.Action) -> Unit) {
+    OpenCodeAlertDialog(
+        onDismissRequest = { send(LocalServerFeature.Action.ExportCancelled) },
+        title = { Text(stringResource(R.string.system_local_server_export_title)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(stringResource(R.string.system_local_server_export_message))
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .toggleable(
+                            value = includesProjects,
+                            role = Role.Switch,
+                            onValueChange = { send(LocalServerFeature.Action.ExportProjectsToggled(it)) },
+                        )
+                        .heightIn(min = 48.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(Modifier.weight(1f).padding(end = 12.dp)) {
+                        Text(stringResource(R.string.system_local_server_export_projects), style = OpenCodeTextStyles.body)
+                        Text(
+                            stringResource(R.string.system_local_server_export_projects_note),
+                            style = OpenCodeTextStyles.footnote,
+                            color = OpenCodeTheme.colors.secondaryText,
+                        )
+                    }
+                    Switch(checked = includesProjects, onCheckedChange = null)
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { send(LocalServerFeature.Action.ExportContinued) }) {
+                Text(stringResource(R.string.system_local_server_export_continue))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = { send(LocalServerFeature.Action.ExportCancelled) }) { Text(stringResource(CoreR.string.common_cancel)) }
+        },
+    )
+}
+
+@Composable
+private fun ImportReviewDialog(review: LocalServerFeature.ImportReview, installedVersion: String?, send: (LocalServerFeature.Action) -> Unit) {
+    val cancel = @Composable {
+        TextButton(onClick = { send(LocalServerFeature.Action.ImportCancelled) }) { Text(stringResource(CoreR.string.common_cancel)) }
+    }
+    if (review.isFinalStep) {
+        OpenCodeAlertDialog(
+            onDismissRequest = { send(LocalServerFeature.Action.ImportCancelled) },
+            title = { Text(stringResource(R.string.system_local_server_import_confirm_title)) },
+            text = { Text(stringResource(R.string.system_local_server_import_confirm_message)) },
+            confirmButton = {
+                TextButton(onClick = { send(LocalServerFeature.Action.ImportContinued) }) {
+                    Text(stringResource(R.string.system_local_server_import_confirm), color = OpenCodeTheme.colors.destructive)
+                }
+            },
+            dismissButton = cancel,
+        )
+        return
+    }
+    val manifest = review.manifest
+    val created = remember(manifest.created) {
+        DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT).withZone(ZoneId.systemDefault()).format(manifest.created)
+    }
+    val current = if (review.installsFirst) LocalServerArtifacts.OPENCODE_VERSION else installedVersion
+    val newer = manifest.opencodeVersion != null && current != null && LocalServerArtifacts.compareVersions(manifest.opencodeVersion, current) > 0
+    OpenCodeAlertDialog(
+        onDismissRequest = { send(LocalServerFeature.Action.ImportCancelled) },
+        title = { Text(stringResource(R.string.system_local_server_import_title)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    stringResource(
+                        if (manifest.includesProjects) R.string.system_local_server_import_backup_full else R.string.system_local_server_import_backup_config,
+                        created,
+                    ),
+                )
+                manifest.opencodeVersion?.let { Text(stringResource(R.string.system_local_server_import_backup_version, it)) }
+                if (newer) Text(stringResource(R.string.system_local_server_import_newer))
+                when {
+                    review.installsFirst -> Text(stringResource(R.string.system_local_server_import_installs_first))
+                    manifest.includesProjects -> Text(stringResource(R.string.system_local_server_import_replaces_full))
+                    else -> Text(stringResource(R.string.system_local_server_import_replaces_config))
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { send(LocalServerFeature.Action.ImportContinued) }) {
+                Text(
+                    stringResource(
+                        when {
+                            review.savesCurrent -> R.string.system_local_server_import_continue
+                            review.installsFirst -> R.string.system_local_server_install
+                            else -> R.string.system_local_server_import_confirm
+                        },
+                    ),
+                )
+            }
+        },
+        dismissButton = cancel,
+    )
+}
+
+@Composable
+private fun BackupOutcomeDialog(outcome: LocalServerBackupOutcome, onDismiss: () -> Unit) {
+    val title = when (outcome) {
+        LocalServerBackupOutcome.Exported -> stringResource(R.string.system_local_server_exported_title)
+        is LocalServerBackupOutcome.Imported -> stringResource(R.string.system_local_server_imported_title)
+        is LocalServerBackupOutcome.Failed -> stringResource(
+            if (outcome.importing) R.string.system_local_server_import_failed_title else R.string.system_local_server_export_failed_title,
+        )
+    }
+    val message = when (outcome) {
+        LocalServerBackupOutcome.Exported -> null
+        is LocalServerBackupOutcome.Imported -> outcome.savedAs?.let { stringResource(R.string.system_local_server_imported_saved, it) }
+        is LocalServerBackupOutcome.Failed -> when (outcome.failure) {
+            LocalServerBackupFailure.notABackup -> stringResource(R.string.system_local_server_backup_error_not_a_backup)
+            LocalServerBackupFailure.read -> stringResource(R.string.system_local_server_backup_error_read)
+            LocalServerBackupFailure.write -> stringResource(R.string.system_local_server_backup_error_write)
+            LocalServerBackupFailure.saveCurrent -> stringResource(R.string.system_local_server_backup_error_save_current)
+            LocalServerBackupFailure.restore -> stringResource(R.string.system_local_server_backup_error_restore)
+            LocalServerBackupFailure.install -> stringResource(R.string.system_local_server_backup_error_install)
+            LocalServerBackupFailure.busy -> stringResource(R.string.system_local_server_backup_error_busy)
+            LocalServerBackupFailure.cancelled -> null
+        }
+    }
+    OpenCodeAlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(title) },
+        text = message?.let { shown -> @Composable { Text(shown) } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(CoreR.string.common_ok)) } },
+    )
 }
 
 @Composable
@@ -189,7 +365,7 @@ private fun StatusSection(status: LocalServerStatus) {
                 if (fraction == null) LinearProgressIndicator(Modifier.fillMaxWidth())
                 else LinearProgressIndicator(progress = { fraction.coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
             }
-            LocalServerStatus.Starting -> LinearProgressIndicator(Modifier.fillMaxWidth())
+            LocalServerStatus.Starting, is LocalServerStatus.BackingUp -> LinearProgressIndicator(Modifier.fillMaxWidth())
             else -> {}
         }
     }
@@ -209,6 +385,11 @@ private fun statusText(status: LocalServerStatus): String = when (status) {
     LocalServerStatus.Starting -> stringResource(R.string.system_local_server_status_starting)
     is LocalServerStatus.Running -> stringResource(R.string.system_local_server_status_running, status.server.host)
     is LocalServerStatus.Failed -> failureText(status.failure)
+    is LocalServerStatus.BackingUp -> when (status.step) {
+        LocalServerBackupStep.exporting -> stringResource(R.string.system_local_server_step_exporting)
+        LocalServerBackupStep.savingCurrent -> stringResource(R.string.system_local_server_step_saving_current)
+        LocalServerBackupStep.importing -> stringResource(R.string.system_local_server_step_importing)
+    }
 }
 
 @Composable
@@ -233,9 +414,11 @@ private fun Actions(status: LocalServerStatus, connected: Boolean, send: (LocalS
     val full = Modifier.fillMaxWidth()
     when (status) {
         LocalServerStatus.Unsupported -> {}
-        LocalServerStatus.NotInstalled ->
+        LocalServerStatus.NotInstalled -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             OpenCodePrimaryButton(stringResource(R.string.system_local_server_install), { send(LocalServerFeature.Action.InstallTapped) }, full)
-        is LocalServerStatus.Installing, LocalServerStatus.Starting ->
+            OpenCodeSecondaryButton(stringResource(R.string.system_local_server_install_and_restore), { send(LocalServerFeature.Action.ImportTapped) }, full)
+        }
+        is LocalServerStatus.Installing, LocalServerStatus.Starting, is LocalServerStatus.BackingUp ->
             OpenCodeSecondaryButton(stringResource(CoreR.string.common_cancel), { send(LocalServerFeature.Action.StopTapped) }, full)
         LocalServerStatus.Stopped ->
             OpenCodePrimaryButton(stringResource(R.string.system_local_server_start), { send(LocalServerFeature.Action.StartTapped) }, full)
