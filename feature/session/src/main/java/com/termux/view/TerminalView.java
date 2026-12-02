@@ -359,6 +359,20 @@ public final class TerminalView extends View {
                 return true;
             }
 
+            // Some IMEs repeat a held Delete only while they see text before the cursor, and the
+            // line being edited lives in the remote shell, not here.
+            @Override
+            public CharSequence getTextBeforeCursor(int length, int flags) {
+                CharSequence before = super.getTextBeforeCursor(length, flags);
+                int known = before == null ? 0 : before.length();
+                int padding = Math.max(0, Math.min(length, 64) - known);
+                if (padding == 0) return before;
+                StringBuilder padded = new StringBuilder(padding + known);
+                for (int i = 0; i < padding; i++) padded.append(' ');
+                if (before != null) padded.append(before);
+                return padded;
+            }
+
             @Override
             public boolean deleteSurroundingText(int leftLength, int rightLength) {
                 if (TERMINAL_VIEW_KEY_LOGGING_ENABLED) {

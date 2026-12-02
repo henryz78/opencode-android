@@ -7,7 +7,10 @@ import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
 import ai.opencode.core.strings.localized
 import ai.opencode.core.ui.OpenCodeFonts
+import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeIconButton
+import ai.opencode.core.ui.OpenCodeIconButtonStyle
+import ai.opencode.core.ui.OpenCodeIconSize
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
@@ -99,7 +102,7 @@ fun SessionTerminalPage(store: StoreOf<SessionFeature.State, SessionFeature.Acti
 
     Column(modifier.background(OpenCodeTheme.colors.canvas).windowInsetsPadding(WindowInsets.safeDrawing)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            OpenCodeIconButton(SFSymbol.ChevronLeft, stringResource(CoreR.string.common_back), { store.send(SessionFeature.Action.TerminalClosed) })
+            OpenCodeIconButton(SFSymbol.ChevronLeft, stringResource(CoreR.string.common_back), { store.send(SessionFeature.Action.TerminalClosed) }, style = OpenCodeIconButtonStyle.Standard)
             Column(Modifier.weight(1f).padding(end = 12.dp)) {
                 Text(connection.title ?: stringResource(R.string.session_terminal), style = OpenCodeTextStyles.headline, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 val status = when (connection.status) {
@@ -114,7 +117,7 @@ fun SessionTerminalPage(store: StoreOf<SessionFeature.State, SessionFeature.Acti
         HorizontalDivider(thickness = OpenCodeSurfaces.hairline, color = OpenCodeTheme.colors.border)
         AndroidView(
             factory = { connection.view(it) },
-            modifier = Modifier.weight(1f).fillMaxWidth(),
+            modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = 4.dp),
         )
         HorizontalDivider(thickness = OpenCodeSurfaces.hairline, color = OpenCodeTheme.colors.border)
         TerminalKeys(connection)
@@ -142,6 +145,21 @@ private fun TerminalKeys(connection: TerminalConnection) {
 
 @Composable
 private fun TerminalKey(label: String, selected: Boolean = false, onClick: () -> Unit) {
+    TerminalKeyFace(selected, onClick) {
+        Text(label, style = OpenCodeTextStyles.body.copy(fontFamily = OpenCodeFonts.monospace), modifier = Modifier.padding(horizontal = 10.dp))
+    }
+}
+
+@Composable
+private fun TerminalArrow(symbol: SFSymbol, description: String, onClick: () -> Unit) {
+    TerminalKeyFace(selected = false, onClick) {
+        OpenCodeIcon(symbol, contentDescription = description, size = OpenCodeIconSize.small)
+    }
+}
+
+/** A flat key: no fill until it's held down (Ctrl, Alt). */
+@Composable
+private fun TerminalKeyFace(selected: Boolean, onClick: () -> Unit, content: @Composable () -> Unit) {
     Box(
         Modifier
             .height(48.dp)
@@ -151,14 +169,8 @@ private fun TerminalKey(label: String, selected: Boolean = false, onClick: () ->
             .openCodeTapTarget()
             .semantics { if (selected) this.selected = true },
         contentAlignment = Alignment.Center,
-    ) {
-        Text(label, style = OpenCodeTextStyles.body.copy(fontFamily = OpenCodeFonts.monospace), modifier = Modifier.padding(horizontal = 10.dp))
-    }
-}
-
-@Composable
-private fun TerminalArrow(symbol: SFSymbol, description: String, onClick: () -> Unit) {
-    OpenCodeIconButton(symbol, description, onClick)
+        content = { content() },
+    )
 }
 
 /**
@@ -192,6 +204,7 @@ internal class TerminalConnection(
     private var size: Pair<Int, Int>? = null
     private var resizeJob: Job? = null
     private var closed = false
+    private var textSize = 0
 
     init {
         scope.launch {
@@ -209,8 +222,10 @@ internal class TerminalConnection(
 
     fun view(context: Context): TerminalView = TerminalView(context, null).also { view ->
         view.setTerminalViewClient(this)
+        // Termux's setTypeface reuses the renderer setTextSize creates.
+        textSize = sp(context, TEXT_SIZE_SP)
+        view.setTextSize(textSize)
         view.setTypeface(ResourcesCompat.getFont(context, CoreR.font.openmono_regular))
-        view.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, TEXT_SIZE_SP, context.resources.displayMetrics).toInt())
         view.isFocusable = true
         view.isFocusableInTouchMode = true
         view.attachSession(session)
@@ -346,7 +361,20 @@ internal class TerminalConnection(
 
     // TerminalViewClient
 
-    override fun onScale(scale: Float): Float = 1f
+    // Termux's pinch: each step past 10% changes the size by 2 px, then the gesture starts over.
+    override fun onScale(scale: Float): Float {
+        val view = terminalView ?: return 1f
+        if (scale in 0.9f..1.1f) return scale
+        val next = (textSize + if (scale > 1f) 2 else -2).coerceIn(sp(view.context, MIN_TEXT_SIZE_SP), sp(view.context, MAX_TEXT_SIZE_SP))
+        if (next != textSize) {
+            textSize = next
+            view.setTextSize(next)
+        }
+        return 1f
+    }
+
+    private fun sp(context: Context, value: Float) =
+        TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, value, context.resources.displayMetrics).toInt()
 
     override fun onSingleTapUp(e: MotionEvent) {
         val view = terminalView ?: return
@@ -394,5 +422,7 @@ internal class TerminalConnection(
     private companion object {
         const val TRANSCRIPT_ROWS = 2000
         const val TEXT_SIZE_SP = 13f
+        const val MIN_TEXT_SIZE_SP = 8f
+        const val MAX_TEXT_SIZE_SP = 28f
     }
 }
