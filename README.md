@@ -5,43 +5,43 @@ Expressive. The iOS app is the spec: same features, flows, copy and server contr
 Android-native visuals. Contributor and agent rules are in [AGENTS.md](AGENTS.md); parity with
 iOS is tracked file by file in [docs/parity](docs/parity/README.md).
 
-## Contributing
+## About this fork
 
-We don't accept pull requests from outside contributors. Open an
-[issue](https://github.com/anomalyco/opencode-android/issues) instead: our agent triages every
-issue automatically and the team picks up the work.
+This is a fork of [anomalyco/opencode-android](https://github.com/anomalyco/opencode-android)
+that adds **Run on This Phone**: the OpenCode server running on the phone itself (Debian under
+PRoot, no computer, root or Termux needed). Upstream's `dev` is merged in regularly.
+
+Report problems with this fork in its
+[issues](https://github.com/henryz78/opencode-android/issues), not upstream's.
 
 ## Try it on Android
 
-**From Google Play (Anomaly team):** open
-https://play.google.com/apps/internaltest/4698009188042349382 with your @anoma.ly Google
-account, tap **Become a tester**, then install OpenCode from Play. Every release (a `v*` GitHub
-Release) arrives as a Play update. Details in [docs/releasing.md](docs/releasing.md).
+Download the APK from the
+[latest release](https://github.com/henryz78/opencode-android/releases/latest) on your phone
+and open it. It runs on Android 13 or newer; Run on This Phone needs a 64-bit ARM phone.
 
-**Sideload instead:** every push to `dev` builds a debug APK and publishes it as the rolling
-[`dev-latest` pre-release](https://github.com/anomalyco/opencode-android/releases/tag/dev-latest).
-It runs on Android 13 or newer.
+1. Android asks to allow installing apps from your browser: tap **Settings**, turn on
+   **Allow from this source**, then go back and tap **Install**.
+2. Open **OpenCode** and either open **Run on This Phone** under Servers in Settings, or pair with your
+   computer: run `opencode pair --remote` there or type `/pair` in OpenCode, then scan the code.
+   **Enter a Server Manually** works too.
 
-1. On your phone, open
-   [opencode-android.apk](https://github.com/anomalyco/opencode-android/releases/download/dev-latest/opencode-android.apk).
-2. Open the downloaded file. Android asks to allow installing apps from your browser: tap
-   **Settings**, turn on **Allow from this source**, then go back and tap **Install**.
-3. Open **OpenCode** and pair with your computer: run `opencode pair --remote` there (works from
-   any network) or type `/pair` in OpenCode, then scan the code. **Enter a Server Manually**
-   works too.
+Releases are signed with the same key, so a new one installs over the last. Its package name
+(`ai.opencode.mobilecode.sideload`) differs from the official app's, so both can be installed.
+The version (Settings, at the bottom) ends with the commit it was built from.
 
-The version (Settings, at the bottom) ends with the commit it was built from (for example `0.1.0-6be3053`).
-Builds are debug-signed for now, so if Android says the app isn't installed when updating,
-uninstall the previous build first.
+Every push to `dev` also builds a debug APK as the
+[`dev-latest` pre-release](https://github.com/henryz78/opencode-android/releases/tag/dev-latest).
+Each CI build is signed with a different debug key: uninstall the previous one before updating.
 
-To install from a computer instead: `adb install -r opencode-android.apk`.
+To install from a computer instead: `adb install -r <file>.apk`.
 
 ## Build
 
 ```sh
 scripts/check.sh                 # assemble, lint and unit tests for every module (what CI runs)
 ./gradlew :app:assembleDebug     # app/build/outputs/apk/debug/app-debug.apk
-./gradlew :app:assembleSideload  # release-optimized, debug-signed, for your own phone:
+./gradlew :app:assembleSideload  # release-optimized; signed with OC_SIDELOAD_KEYSTORE if set:
                                  # app/build/outputs/apk/sideload/app-sideload.apk
 ```
 

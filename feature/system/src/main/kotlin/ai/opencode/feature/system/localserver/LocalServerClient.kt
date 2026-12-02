@@ -15,12 +15,12 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.withContext
 
 /**
- * The OpenCode server on this phone (experimental, debug builds only): Debian under PRoot running
+ * The OpenCode server on this phone: Debian under PRoot running
  * `opencode serve` on 127.0.0.1. Commands return at once; [status] reports their progress, and
  * the work carries on while the app is in the background.
  */
 class LocalServerClient(
-    /** A 64-bit ARM phone and a build that ships PRoot (debug builds). */
+    /** A 64-bit ARM phone (the only ABI PRoot ships for). */
     val isSupported: () -> Boolean,
     val status: () -> Flow<LocalServerStatus>,
     /** Downloads and sets up Debian, OpenCode and its tools. */

@@ -18,8 +18,9 @@ permissions:
 
 jobs:
   check:
-    runs-on: blacksmith-8vcpu-ubuntu-2404
-    timeout-minutes: 60
+    # Blacksmith runners exist only for anomalyco; forks use GitHub's own.
+    runs-on: ${{ github.repository_owner == 'anomalyco' && 'blacksmith-8vcpu-ubuntu-2404' || 'ubuntu-24.04' }}
+    timeout-minutes: ${{ github.repository_owner == 'anomalyco' && 60 || 120 }}
     env:
       OC_VERSION_CODE: ${{ github.run_number }}
     steps:
