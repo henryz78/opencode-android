@@ -20,6 +20,8 @@ import ai.opencode.core.ui.RollingNumberStyle
 import ai.opencode.core.ui.AccessibilityFocusRequest
 import ai.opencode.core.ui.AccessibilityFocusTarget
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.core.dependencies.dependency
+import ai.opencode.feature.system.localserver.LocalServerClient
 import ai.opencode.core.ui.accessibilityFocusRequest
 import ai.opencode.core.ui.accessibilityFocusTarget
 import ai.opencode.core.ui.openCodeTapTarget
@@ -628,6 +630,7 @@ fun ServerPage(store: SettingsStore) {
     val presentation = ConnectionStatusPresentation(monitor.display)
     val send = { delegate: SettingsDelegate -> store.send(SettingsFeature.Action.Delegate(delegate)) }
     var renaming by remember { mutableStateOf(false) }
+    val runsLocally = remember { dependency(LocalServerClient).isSupported() }
     var nameDraft by remember { mutableStateOf("") }
     val addressLabel = stringResource(R.string.settings_server_address)
 
@@ -693,6 +696,14 @@ fun ServerPage(store: SettingsStore) {
         }
         item(key = "server-rename", contentType = "settings-section") {
             SettingsSection {
+                if (runsLocally) {
+                    SettingsButtonRow(
+                        stringResource(R.string.settings_servers_run_on_this_phone),
+                        onClick = { send(SettingsDelegate.RunOnThisPhone) },
+                        symbol = SFSymbol.Terminal,
+                    )
+                    SettingsDivider()
+                }
                 SettingsButtonRow(stringResource(R.string.settings_server_rename_server_ellipsis), onClick = {
                     nameDraft = current.name ?: ""
                     renaming = true
