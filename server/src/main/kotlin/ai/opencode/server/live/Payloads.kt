@@ -14,6 +14,8 @@ import ai.opencode.server.internal.opt
 import ai.opencode.server.internal.req
 import ai.opencode.server.internal.str
 import ai.opencode.server.internal.stringMap
+import ai.opencode.server.model.OpenCodeFormField
+import ai.opencode.server.model.OpenCodeFormValue
 import ai.opencode.server.model.OpenCodeImageAttachment
 import ai.opencode.server.model.OpenCodeJob
 import ai.opencode.server.model.OpenCodeJSONValue
@@ -621,10 +623,25 @@ internal data class MCPServerPayload(val name: String, val status: Status, val i
 }
 
 @Serializable
-internal data class IntegrationPayload(val id: String, val name: String, val connections: List<Connection>) {
+internal data class IntegrationPayload(
+    val id: String,
+    val name: String,
+    val connections: List<Connection>,
+    val metadata: JsonObject? = null,
+    val methods: List<JsonObject> = emptyList(),
+) {
     @Serializable
-    data class Connection(val type: String, val label: String? = null, val method: String? = null, val name: String? = null)
+    data class Connection(val type: String, val id: String? = null, val label: String? = null, val method: String? = null, val name: String? = null)
 }
+
+@Serializable
+internal data class IntegrationMethodForm(val form: List<OpenCodeFormField>? = null)
+
+@Serializable
+internal data class KeyConnectBody(val key: String, val answer: Map<String, OpenCodeFormValue>? = null)
+
+@Serializable
+internal data class OAuthConnectBody(val methodID: String, val answer: Map<String, OpenCodeFormValue>? = null)
 
 @Serializable
 internal data class OAuthMethodPayload(val id: String? = null, val type: String)

@@ -378,4 +378,20 @@ class LocalServerTests {
             return this
         }
     }
+
+    @Test
+    fun configFilesStayInsideTheConfigFolder() {
+        val files = LocalServerConfigFiles(File(folder.root, ".config/opencode"))
+        files.write("skills/review/SKILL.md", "body")
+        files.write("opencode.json", "{}")
+        files.write("skills/.hidden/SKILL.md", "x")
+        assertEquals(listOf("skills/review/SKILL.md"), files.list("skills"))
+        assertEquals("body", files.read("skills/review/SKILL.md"))
+        files.delete("skills/review")
+        assertEquals(emptyList<String>(), files.list("skills").filter { !it.contains(".hidden") })
+        assertEquals("{}", files.read("opencode.json"))
+        for (path in listOf("../secret", "/etc/passwd", "skills/../../x")) {
+            assertTrue(runCatching { files.write(path, "x") }.isFailure)
+        }
+    }
 }

@@ -1,5 +1,21 @@
 package ai.opencode.feature.settings.serverdetails
 
+import ai.opencode.core.R as CoreR
+import ai.opencode.feature.settings.R
+import ai.opencode.server.model.OpenCodeFormField
+import ai.opencode.server.model.OpenCodeFormFieldType
+import ai.opencode.server.model.OpenCodeFormValue
+import ai.opencode.server.model.OpenCodeIntegration
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Switch
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import ai.opencode.core.ui.OpenCodeContentUnavailable
 import ai.opencode.core.ui.OpenCodeTextField
 import ai.opencode.core.ui.OpenCodeRadius
@@ -18,6 +34,10 @@ import ai.opencode.core.ui.RollingNumber
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.openCodeTapTarget
 import ai.opencode.feature.settings.SettingsFeature
+import ai.opencode.feature.settings.SettingsPage
+import ai.opencode.feature.settings.serverconfig.ServerConfigFeature
+import ai.opencode.feature.settings.serverconfig.ServerConfigSections
+import ai.opencode.feature.settings.serverconfig.rememberServerConfigStore
 import ai.opencode.feature.settings.SettingsPageScaffold
 import ai.opencode.feature.settings.SettingsStore
 import ai.opencode.feature.settings.SettingsTint
@@ -109,6 +129,15 @@ fun ServerDetailsPage(store: SettingsStore) {
     LaunchedEffect(details, serverID) { if (serverID != null) details.send(ServerDetailsFeature.Action.Task) }
     DisposableEffect(details) { onDispose { details.send(ServerDetailsFeature.Action.Disappeared) } }
     val send = details::send
+    val configStore = rememberServerConfigStore(store)
+    val configState by configStore.collectState()
+    LaunchedEffect(configStore, serverID) { if (serverID != null) configStore.send(ServerConfigFeature.Action.Task) }
+    // Editing leaves the tray for the editor page.
+    val config = ConfigEditing(configState) { action ->
+        send(ServerDetailsFeature.Action.TrayChanged(null))
+        configStore.send(action)
+        store.send(SettingsFeature.Action.PagePushed(SettingsPage.ServerConfigEditor))
+    }
 
     val refresh = rememberPullToRefreshState()
     val reduceMotion = rememberReduceMotion()
@@ -129,7 +158,7 @@ fun ServerDetailsPage(store: SettingsStore) {
             },
         ),
     ) {
-        SettingsPageScaffold(title = "Server Details", store = store) {
+        SettingsPageScaffold(title = stringResource(R.string.settings_server_details_title), store = store) {
             val state = stateOrNull ?: return@SettingsPageScaffold
             val capabilities = state.capabilities
             when {
@@ -165,14 +194,24 @@ fun ServerDetailsPage(store: SettingsStore) {
                             SkillsTile(capabilities.skills, { send(ServerDetailsFeature.Action.TrayChanged(ServerDetailsFeature.Tray.Skills)) }, Modifier.weight(1f))
                         }
                     }
+                    configState?.let { configured ->
+                        item(key = "agents-tile") {
+                            AgentsTile(configured.agents.map { it.displayName }, { send(ServerDetailsFeature.Action.TrayChanged(ServerDetailsFeature.Tray.Agents)) }, Modifier.animateItem(listFade(reduceMotion), listPlacement(reduceMotion), listFade(reduceMotion)).tileRow())
+                        }
+                        if (configured.editable) {
+                            item(key = "config") {
+                                ServerConfigSections(configured, configStore::send, config.edit)
+                            }
+                        }
+                    }
                 }
                 state.error != null -> item(key = "error") {
                     OpenCodeContentUnavailable(
                         symbol = SFSymbol.ExclamationmarkTriangle,
-                        title = "Couldn’t Load Server Details",
+                        title = stringResource(R.string.settings_server_details_load_failed),
                         modifier = Modifier.fillMaxWidth().padding(top = 48.dp),
                         description = state.error,
-                        action = "Try Again",
+                        action = stringResource(CoreR.string.common_try_again),
                         onAction = { send(ServerDetailsFeature.Action.RefreshPulled) },
                     )
                 }
@@ -191,9 +230,171 @@ fun ServerDetailsPage(store: SettingsStore) {
     }
 
     val state = stateOrNull ?: return
-    state.tray?.let { tray -> ServerDetailsTray(state, tray, send) }
+    state.tray?.let { tray -> ServerDetailsTray(state, tray, send, config) }
     if (state.awaitingCode) CodeAlert(instructions = state.signIn?.attempt?.instructions ?: "", send = send)
-    HidesFromScreenshots(shown = state.awaitingCode)
+    state.connect?.let { ConnectDialog(it, send) }
+    state.removing?.let { RemoveAccountDialog(it, state.isRemoving, send) }
+    HidesFromScreenshots(shown = state.awaitingCode || state.connect != null)
+}
+
+/** Add Account's form: the API key for a key method, then any fields the provider asks for. */
+@Composable
+private fun ConnectDialog(connect: ServerDetailsFeature.Connect, send: (ServerDetailsFeature.Action) -> Unit) {
+    val method = connect.method
+    var key by remember(connect.integration.id, method) { mutableStateOf("") }
+    val answers = remember(connect.integration.id, method) {
+        mutableStateMapOf<String, OpenCodeFormValue>().apply { method.fields.forEach { field -> field.defaultValue?.let { put(field.key, it) } } }
+    }
+    var showsErrors by remember(connect.integration.id, method) { mutableStateOf(false) }
+    val visible = method.fields.filter { it.isVisible(answers) }
+    val fieldErrors = visible.associate { it.key to it.validationError(answers[it.key]) }
+    val keyMissing = method is OpenCodeIntegration.Method.Key && key.isBlank()
+    OpenCodeAlertDialog(
+        onDismissRequest = { send(ServerDetailsFeature.Action.ConnectCancelled) },
+        title = { Text(stringResource(R.string.settings_server_details_connect_title, connect.integration.name)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                method.label?.takeIf { method is OpenCodeIntegration.Method.OAuth }?.let { Text(it) }
+                if (method is OpenCodeIntegration.Method.Key) {
+                    OpenCodeTextField(
+                        value = key,
+                        onValueChange = { key = it },
+                        label = method.label ?: stringResource(R.string.settings_server_details_method_api_key),
+                        enabled = !connect.isSending,
+                        isError = showsErrors && keyMissing,
+                        singleLine = true,
+                        visualTransformation = PasswordVisualTransformation(),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false),
+                    )
+                }
+                visible.forEach { field ->
+                    ConnectField(
+                        field = field,
+                        value = answers[field.key],
+                        onChange = { value -> if (value == null) answers.remove(field.key) else answers[field.key] = value },
+                        error = if (showsErrors) fieldErrors[field.key] else null,
+                        enabled = !connect.isSending,
+                    )
+                }
+                connect.error?.let {
+                    Text(it, style = OpenCodeTextStyles.footnote, color = OpenCodeTheme.colors.destructive)
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(enabled = !connect.isSending, onClick = {
+                if (keyMissing || fieldErrors.values.any { it != null }) {
+                    showsErrors = true
+                } else {
+                    send(ServerDetailsFeature.Action.ConnectSubmitted(key, answers.filterKeys { key -> visible.any { it.key == key } }))
+                }
+            }) {
+                if (connect.isSending) {
+                    CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
+                } else {
+                    Text(stringResource(R.string.settings_server_details_connect))
+                }
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = { send(ServerDetailsFeature.Action.ConnectCancelled) }) { Text(stringResource(CoreR.string.common_cancel)) }
+        },
+    )
+}
+
+/** One field of a provider's form: a switch, a choice, or text. */
+@Composable
+private fun ConnectField(
+    field: OpenCodeFormField,
+    value: OpenCodeFormValue?,
+    onChange: (OpenCodeFormValue?) -> Unit,
+    error: String?,
+    enabled: Boolean,
+) {
+    val title = field.title ?: field.key
+    val options = field.options
+    when {
+        field.type == OpenCodeFormFieldType.Boolean -> Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text(title, Modifier.weight(1f))
+            Switch(
+                checked = (value as? OpenCodeFormValue.Boolean)?.value == true,
+                onCheckedChange = { onChange(OpenCodeFormValue.Boolean(it)) },
+                enabled = enabled,
+            )
+        }
+        !options.isNullOrEmpty() && field.custom != true -> Column(Modifier.selectableGroup()) {
+            Text(title, style = OpenCodeTextStyles.subheadline, color = OpenCodeTheme.colors.secondaryText)
+            options.forEach { option ->
+                val selected = (value as? OpenCodeFormValue.Str)?.value == option.value
+                Row(
+                    Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                        .selectable(selected, enabled = enabled, role = Role.RadioButton) { onChange(OpenCodeFormValue.Str(option.value)) },
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    RadioButton(selected = selected, onClick = null, enabled = enabled)
+                    Text(option.label, Modifier.padding(start = 8.dp))
+                }
+            }
+            error?.let { Text(it, style = OpenCodeTextStyles.footnote, color = OpenCodeTheme.colors.destructive) }
+        }
+        else -> {
+            val numeric = field.type == OpenCodeFormFieldType.Number || field.type == OpenCodeFormFieldType.Integer
+            var text by remember(field.key) { mutableStateOf(value?.displayText() ?: "") }
+            OpenCodeTextField(
+                value = text,
+                onValueChange = { next ->
+                    text = next
+                    onChange(
+                        when {
+                            next.isEmpty() -> null
+                            numeric -> next.toDoubleOrNull()?.let(OpenCodeFormValue::Number) ?: OpenCodeFormValue.Str(next)
+                            else -> OpenCodeFormValue.Str(next)
+                        },
+                    )
+                },
+                label = title,
+                enabled = enabled,
+                isError = error != null,
+                supportingText = error ?: field.description,
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = if (numeric) KeyboardType.Decimal else KeyboardType.Text,
+                    capitalization = KeyboardCapitalization.None,
+                    autoCorrectEnabled = false,
+                ),
+            )
+        }
+    }
+}
+
+private fun OpenCodeFormValue.displayText(): String? = when (this) {
+    is OpenCodeFormValue.Str -> value
+    is OpenCodeFormValue.Number -> if (value % 1.0 == 0.0) value.toLong().toString() else value.toString()
+    else -> null
+}
+
+/** Remove's confirmation for one account. */
+@Composable
+private fun RemoveAccountDialog(account: OpenCodeAccount, isRemoving: Boolean, send: (ServerDetailsFeature.Action) -> Unit) {
+    OpenCodeAlertDialog(
+        onDismissRequest = { send(ServerDetailsFeature.Action.RemoveCancelled) },
+        title = { Text(stringResource(R.string.settings_server_details_remove_title, account.provider)) },
+        text = { Text(stringResource(R.string.settings_server_details_remove_message)) },
+        confirmButton = {
+            TextButton(enabled = !isRemoving, onClick = { send(ServerDetailsFeature.Action.RemoveConfirmed) }) {
+                if (isRemoving) {
+                    CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
+                } else {
+                    Text(stringResource(CoreR.string.common_remove), color = OpenCodeTheme.colors.destructive)
+                }
+            }
+        },
+        dismissButton = {
+            TextButton(enabled = !isRemoving, onClick = { send(ServerDetailsFeature.Action.RemoveCancelled) }) {
+                Text(stringResource(CoreR.string.common_cancel))
+            }
+        },
+    )
 }
 
 /** The “Paste the Code” alert for a `code` mode sign-in. */
@@ -202,14 +403,14 @@ private fun CodeAlert(instructions: String, send: (ServerDetailsFeature.Action) 
     var code by rememberSaveable { mutableStateOf("") }
     OpenCodeAlertDialog(
         onDismissRequest = { send(ServerDetailsFeature.Action.CodeCancelled) },
-        title = { Text("Paste the Code") },
+        title = { Text(stringResource(R.string.settings_server_details_paste_code)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (instructions.isNotEmpty()) Text(instructions)
                 OpenCodeTextField(
                     value = code,
                     onValueChange = { code = it },
-                    label = "Code",
+                    label = stringResource(R.string.settings_server_details_code),
                     trailingIcon = AlertTextFields.clearButton(code) { code = "" },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false),
@@ -220,10 +421,10 @@ private fun CodeAlert(instructions: String, send: (ServerDetailsFeature.Action) 
             TextButton(onClick = {
                 send(ServerDetailsFeature.Action.CodeSubmitted(code))
                 code = ""
-            }) { Text("Sign In") }
+            }) { Text(stringResource(R.string.settings_server_details_sign_in)) }
         },
         dismissButton = {
-            TextButton(onClick = { send(ServerDetailsFeature.Action.CodeCancelled) }) { Text("Cancel") }
+            TextButton(onClick = { send(ServerDetailsFeature.Action.CodeCancelled) }) { Text(stringResource(CoreR.string.common_cancel)) }
         },
     )
 }
@@ -246,18 +447,18 @@ private fun McpTile(servers: List<OpenCodeMCPServer>, onTap: () -> Unit, modifie
     val overflow = servers.size > 6
     val shown = if (overflow) servers.take(5) else servers
     OverviewTile(
-        title = "MCP Servers",
-        value = "$connected of ${servers.size} connected",
+        title = stringResource(R.string.settings_server_details_mcp_servers),
+        value = stringResource(R.string.settings_server_details_mcp_connected_count, connected, servers.size),
         onTap = onTap,
         modifier = modifier,
         bottomPadding = 20.dp,
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
             Column(Modifier.weight(1f)) {
-                TileLabel("MCP Servers")
+                TileLabel(stringResource(R.string.settings_server_details_mcp_servers))
                 BigCount(connected, total = servers.size, modifier = Modifier.padding(top = 8.dp))
                 Text(
-                    if (servers.isEmpty()) "No MCP servers" else "connected",
+                    if (servers.isEmpty()) stringResource(R.string.settings_server_details_mcp_none) else stringResource(R.string.settings_server_details_mcp_connected),
                     style = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.Medium),
                     color = OpenCodeTheme.colors.secondaryText,
                 )
@@ -291,9 +492,9 @@ private fun McpTile(servers: List<OpenCodeMCPServer>, onTap: () -> Unit, modifie
 
 @Composable
 private fun AccountsTile(accounts: List<OpenCodeAccount>, onTap: () -> Unit, modifier: Modifier = Modifier) {
-    OverviewTile(title = "Accounts", value = "${accounts.size}", onTap = onTap, modifier = modifier) {
+    OverviewTile(title = stringResource(R.string.settings_server_details_accounts), value = "${accounts.size}", onTap = onTap, modifier = modifier) {
         Column(Modifier.fillMaxWidth()) {
-            TileLabel("Accounts")
+            TileLabel(stringResource(R.string.settings_server_details_accounts))
             BigCount(accounts.size, modifier = Modifier.padding(top = 8.dp))
             Row(
                 Modifier.padding(top = 8.dp).height(35.dp),
@@ -311,10 +512,28 @@ private fun AccountsTile(accounts: List<OpenCodeAccount>, onTap: () -> Unit, mod
 }
 
 @Composable
-private fun SkillsTile(skills: List<OpenCodeAutocompleteSkill>, onTap: () -> Unit, modifier: Modifier = Modifier) {
-    OverviewTile(title = "Skills", value = "${skills.size}", onTap = onTap, modifier = modifier) {
+private fun AgentsTile(names: List<String>, onTap: () -> Unit, modifier: Modifier = Modifier) {
+    OverviewTile(title = stringResource(R.string.settings_server_config_agents), value = "${names.size}", onTap = onTap, modifier = modifier) {
         Column(Modifier.fillMaxWidth()) {
-            TileLabel("Skills")
+            TileLabel(stringResource(R.string.settings_server_config_agents))
+            BigCount(names.size, modifier = Modifier.padding(top = 8.dp))
+            Text(
+                names.joinToString(" · "),
+                style = OpenCodeTextStyles.caption1.copy(fontFamily = OpenCodeFonts.monospace),
+                color = OpenCodeTheme.colors.secondaryText,
+                maxLines = 1,
+                softWrap = false,
+                modifier = Modifier.padding(top = 8.dp).fillMaxWidth().trailingFade(),
+            )
+        }
+    }
+}
+
+@Composable
+private fun SkillsTile(skills: List<OpenCodeAutocompleteSkill>, onTap: () -> Unit, modifier: Modifier = Modifier) {
+    OverviewTile(title = stringResource(R.string.settings_server_details_skills), value = "${skills.size}", onTap = onTap, modifier = modifier) {
+        Column(Modifier.fillMaxWidth()) {
+            TileLabel(stringResource(R.string.settings_server_details_skills))
             BigCount(skills.size, modifier = Modifier.padding(top = 8.dp))
             Column(
                 Modifier.padding(top = 8.dp).height(35.dp).fillMaxWidth().trailingFade(),
@@ -418,7 +637,7 @@ internal fun ProblemBanner(
         BrandTile(brand, size = 36.dp)
         Column(Modifier.weight(1f).semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(1.dp)) {
             Text(
-                if (needsAuth) "${brand.name} needs you to sign in" else "${brand.name} couldn’t connect",
+                if (needsAuth) stringResource(R.string.settings_server_details_banner_needs_sign_in, brand.name) else stringResource(R.string.settings_server_details_banner_failed, brand.name),
                 style = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.SemiBold),
                 color = OpenCodeTheme.colors.text,
                 maxLines = 2,
@@ -435,7 +654,7 @@ internal fun ProblemBanner(
                 )
             }
         }
-        CapsuleAction(if (needsAuth) "Sign In" else "Retry", if (needsAuth) CapsuleKind.Prominent else CapsuleKind.Inverse, action)
+        CapsuleAction(if (needsAuth) stringResource(R.string.settings_server_details_sign_in) else stringResource(CoreR.string.common_retry), if (needsAuth) CapsuleKind.Prominent else CapsuleKind.Inverse, action)
     }
 }
 

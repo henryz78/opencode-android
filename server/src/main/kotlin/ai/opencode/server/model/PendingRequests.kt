@@ -91,8 +91,14 @@ data class OpenCodeMCPServer(val name: String, val status: Status, val integrati
     val id: String get() = name
 }
 
-/** A sign-in the server holds for a provider (`GET /api/integration`). */
-data class OpenCodeAccount(val integrationID: String, val provider: String, val label: String, val method: Method) {
+/** A sign-in the server holds for a provider (`GET /api/integration`); [credentialID] is null for an environment key. */
+data class OpenCodeAccount(
+    val integrationID: String,
+    val provider: String,
+    val label: String,
+    val method: Method,
+    val credentialID: String? = null,
+) {
     enum class Method(val rawValue: String) {
         OAuth("oauth"), Key("key"), External("external"), Environment("environment");
 
@@ -102,6 +108,19 @@ data class OpenCodeAccount(val integrationID: String, val provider: String, val 
     }
 
     val id: String get() = "$integrationID|${method.rawValue}|$label"
+}
+
+/** A provider the server can connect (`GET /api/integration`), with the sign-in methods this app can run. */
+data class OpenCodeIntegration(val id: String, val name: String, val methods: List<Method>, val isConnected: Boolean) {
+    sealed interface Method {
+        val label: String?
+        val fields: List<OpenCodeFormField>
+
+        /** An API key, with any extra fields the provider asks for. */
+        data class Key(override val label: String?, override val fields: List<OpenCodeFormField>) : Method
+
+        data class OAuth(val id: String, override val label: String?, override val fields: List<OpenCodeFormField>) : Method
+    }
 }
 
 /** A sign-in attempt from `POST /api/integration/{id}/connect/oauth`: open [url]. */

@@ -1,5 +1,7 @@
 package ai.opencode.feature.settings
 
+import ai.opencode.core.dependencies.Clock
+import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.PresentationAction
 import ai.opencode.core.store.Reduced
@@ -9,17 +11,20 @@ import ai.opencode.core.store.ifLet
 import ai.opencode.core.store.map
 import ai.opencode.core.store.scope
 import ai.opencode.feature.settings.onboarding.OnboardingPlaygroundFeature
+import ai.opencode.feature.settings.serverconfig.ServerConfigFeature
 import ai.opencode.feature.settings.serverdetails.ServerDetailsFeature
 import ai.opencode.feature.settings.whatsnew.WhatsNewEntry
 import ai.opencode.feature.settings.whatsnew.WhatsNewFeature
 import ai.opencode.feature.settings.whatsnew.canTryWhatsNew
 import ai.opencode.feature.settings.whatsnew.whatsNewVoiceAvailable
 import ai.opencode.core.sharing.shared
+import ai.opencode.feature.system.localserver.LocalServerClient
 import ai.opencode.feature.system.notifications.PushLevel
 import ai.opencode.feature.voice.VoiceCallLog
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.friendlyName
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * Home's connection, as Settings shows it. Home owns the stream and passes the status in
@@ -63,6 +68,8 @@ sealed interface SettingsPage {
     data object WhatsNewSmallerChanges : SettingsPage
     /** Settings › Developer › Server Details. */
     data object ServerDetails : SettingsPage
+    /** Settings › Server Details › one MCP server, provider, skill, agent or the config file (the phone's own server). */
+    data object ServerConfigEditor : SettingsPage
     /** Settings › Experimental; [focus] scrolls to and tints that experiment's row (What's New). */
     data class Experimental(val focus: String? = null) : SettingsPage
     /** Settings › Developer. */
@@ -99,6 +106,9 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         val whatsNew: WhatsNewFeature.State = WhatsNewFeature.State(),
         val serverDetails: ServerDetailsFeature.State? = null,
         val modelVisibility: ModelVisibilityFeature.State? = null,
+        val serverConfig: ServerConfigFeature.State? = null,
+        /** [server] is this phone's own, so Server Details can edit its config files. */
+        val ownsServer: Boolean = false,
         val voice: VoiceSettingsFeature.State = VoiceSettingsFeature.State(),
         val onboardingPlayground: OnboardingPlaygroundFeature.State? = null,
     ) {
@@ -149,6 +159,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         data class WhatsNew(val action: WhatsNewFeature.Action) : Action
         data class ServerDetails(val action: ServerDetailsFeature.Action) : Action
         data class ModelVisibility(val action: ModelVisibilityFeature.Action) : Action
+        data class ServerConfig(val action: ServerConfigFeature.Action) : Action
         data class Voice(val action: VoiceSettingsFeature.Action) : Action
         data class OnboardingPlayground(val action: PresentationAction<OnboardingPlaygroundFeature.Action>) : Action
 
@@ -206,13 +217,21 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         ifLet(
             parent = ifLet(
                 parent = ifLet(
-                    id = OnboardingSlot,
-                    parent = core,
-                    state = { it.onboardingPlayground },
-                    setState = { s, c -> s.copy(onboardingPlayground = c) },
-                    action = { (it as? Action.OnboardingPlayground)?.action },
-                    embed = { Action.OnboardingPlayground(it) },
-                    child = OnboardingPlaygroundFeature(),
+                    parent = ifLet(
+                        id = OnboardingSlot,
+                        parent = core,
+                        state = { it.onboardingPlayground },
+                        setState = { s, c -> s.copy(onboardingPlayground = c) },
+                        action = { (it as? Action.OnboardingPlayground)?.action },
+                        embed = { Action.OnboardingPlayground(it) },
+                        child = OnboardingPlaygroundFeature(),
+                    ),
+                    state = { it.serverConfig },
+                    setState = { s, c -> s.copy(serverConfig = c) },
+                    action = { (it as? Action.ServerConfig)?.action },
+                    embed = { Action.ServerConfig(it) },
+                    child = ServerConfigFeature(),
+                    childID = { it.server.persistenceID },
                 ),
                 state = { it.serverDetails },
                 setState = { s, c -> s.copy(serverDetails = c) },
@@ -236,7 +255,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         Action.Task -> {
             // Until Home hands the server over (HomeChanged), Settings shows the last connected one.
             val server = state.server ?: shared(ServerSharedKeys.savedServer).value
-            Reduced(state.copy(server = server, voice = state.voice.copy(server = server)))
+            Reduced(state.copy(server = server, ownsServer = owns(server), voice = state.voice.copy(server = server)))
         }
         Action.ServersTapped -> Reduced(state)
         is Action.HomeChanged -> {
@@ -247,6 +266,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
                 switchingTo = action.switchingTo,
                 connectionErrorMessage = action.connectionErrorMessage,
                 credentialsRejected = action.credentialsRejected,
+                ownsServer = owns(action.server),
                 voice = state.voice.copy(server = action.server),
             )
             // Server Details is keyed by the server: a switch opens a fresh page.
@@ -256,12 +276,16 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
             if (serverChanged && next.modelVisibility != null) {
                 next = next.copy(modelVisibility = action.server?.let { ModelVisibilityFeature.State(it) })
             }
+            if (serverChanged && next.serverConfig != null) {
+                next = next.copy(serverConfig = action.server?.let { ServerConfigFeature.State(it, editable = next.ownsServer) })
+            }
             Reduced(
                 next,
                 if (serverChanged) {
                     Effect.merge(
                         leaveServerDetails(state.serverDetails),
                         if (next.modelVisibility != null) Effect.send(Action.ModelVisibility(ModelVisibilityFeature.Action.Task)) else Effect.none(),
+                        if (next.serverConfig != null) Effect.send(Action.ServerConfig(ServerConfigFeature.Action.Task)) else Effect.none(),
                     )
                 } else {
                     Effect.none()
@@ -281,12 +305,35 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
             else -> Reduced(state)
         }
         is Action.WhatsNew -> whatsNew(state, action.action)
+        is Action.ServerConfig ->
+            if (action.action == ServerConfigFeature.Action.Saved) {
+                // The server rereads its config on its own; give it a moment before Server Details reads it again.
+                val popped = if (state.path.lastOrNull() == SettingsPage.ServerConfigEditor) setPath(state, state.path.dropLast(1)) else Reduced(state)
+                Reduced(
+                    popped.state,
+                    Effect.merge(
+                        popped.effect,
+                        Effect.run<Action> { send ->
+                            dependency(Clock).sleep(CONFIG_RELOAD_DELAY)
+                            send(Action.ServerDetails(ServerDetailsFeature.Action.RefreshPulled))
+                        },
+                    ),
+                )
+            } else {
+                Reduced(state)
+            }
         is Action.ServerDetails, is Action.ModelVisibility, is Action.Voice -> Reduced(state)
         is Action.OnboardingPlayground -> Reduced(state)
         is Action.Delegate -> when (action.action) {
             else -> Reduced(state)
         }
     }
+
+    private companion object {
+        val CONFIG_RELOAD_DELAY = 1500.milliseconds
+    }
+
+    private fun owns(server: OpenCodeServer?): Boolean = server != null && dependency(LocalServerClient).owns(server)
 
     private fun close(state: State): Reduced<State, Action> =
         markWhatsNewRead(state, Effect.send(Action.Delegate(SettingsDelegate.Close)))
@@ -304,10 +351,14 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         var next = state.copy(path = state.path + page)
         val server = state.server
         when (page) {
-            SettingsPage.ServerDetails ->
+            SettingsPage.ServerDetails -> {
                 if (server != null && next.serverDetails?.server?.persistenceID != server.persistenceID) {
                     next = next.copy(serverDetails = ServerDetailsFeature.State(server))
                 }
+                if (server != null && next.serverConfig?.server?.persistenceID != server.persistenceID) {
+                    next = next.copy(serverConfig = ServerConfigFeature.State(server, editable = state.ownsServer))
+                }
+            }
             SettingsPage.Models ->
                 if (server != null && next.modelVisibility?.server?.persistenceID != server.persistenceID) {
                     next = next.copy(modelVisibility = ModelVisibilityFeature.State(server))
@@ -322,7 +373,11 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         var next = state.copy(path = path)
         if (SettingsPage.ServerDetails !in path) next = next.copy(serverDetails = null)
         if (path.none { it == SettingsPage.Models || it is SettingsPage.ModelProvider }) next = next.copy(modelVisibility = null)
+        if (SettingsPage.ServerDetails !in path) next = next.copy(serverConfig = null)
         var effect: Effect<Action> = Effect.none()
+        if (SettingsPage.ServerConfigEditor in state.path && SettingsPage.ServerConfigEditor !in path && next.serverConfig != null) {
+            effect = Effect.send(Action.ServerConfig(ServerConfigFeature.Action.EditorClosed))
+        }
         if (SettingsPage.CallVoicePicker in state.path && SettingsPage.CallVoicePicker !in path) {
             effect = Effect.send(Action.Voice(VoiceSettingsFeature.Action.VoicePickerDisappeared))
         }

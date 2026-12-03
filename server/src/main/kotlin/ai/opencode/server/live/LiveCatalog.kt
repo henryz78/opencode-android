@@ -4,6 +4,7 @@ import ai.opencode.core.strings.localized
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.R
+import ai.opencode.server.internal.WireJson
 import ai.opencode.server.internal.list
 import ai.opencode.server.internal.obj
 import ai.opencode.server.internal.req
@@ -16,6 +17,9 @@ import ai.opencode.server.model.OpenCodeAutocompleteFile
 import ai.opencode.server.model.OpenCodeAutocompleteMentions
 import ai.opencode.server.model.OpenCodeAutocompleteSkill
 import ai.opencode.server.model.OpenCodeDelivery
+import ai.opencode.server.model.OpenCodeFormFieldType
+import ai.opencode.server.model.OpenCodeFormValue
+import ai.opencode.server.model.OpenCodeIntegration
 import ai.opencode.server.model.OpenCodeMCPServer
 import ai.opencode.server.model.OpenCodeModelCatalog
 import ai.opencode.server.model.OpenCodeModelRef
@@ -29,6 +33,9 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.contentOrNull
 import java.net.URI
 import java.text.Collator
 import java.util.Locale
@@ -141,19 +148,27 @@ internal suspend fun requestSwitchModel(server: OpenCodeServer, sessionID: Strin
 
 internal fun pathComponent(value: String): String = percentEncodePath(value, keepSlash = false)
 
-@Serializable private data class MethodBody(val methodID: String)
 @Serializable private data class CodeBody(val code: String)
 
 /** Starts the integration's first OAuth method (`GET /api/integration/{id}`, then `POST …/connect/oauth`). */
 internal suspend fun requestStartIntegrationOAuth(server: OpenCodeServer, integrationID: String): OpenCodeOAuthAttempt {
-    val id = pathComponent(integrationID)
-    val info = request<DataPayload<IntegrationMethodsPayload>>("/api/integration/$id", timeout = 20.seconds, server = server)
+    val info = request<DataPayload<IntegrationMethodsPayload>>("/api/integration/${pathComponent(integrationID)}", timeout = 20.seconds, server = server)
     val methodID = info.data.methods.firstOrNull { it.type == "oauth" }?.id
         ?: throw OpenCodeClientError(localized(R.string.server_error_integration_no_sign_in))
+    return requestStartIntegrationOAuthMethod(server, integrationID, methodID, emptyMap())
+}
+
+/** `POST /api/integration/{id}/connect/oauth` for one method, with its form's answers. */
+internal suspend fun requestStartIntegrationOAuthMethod(
+    server: OpenCodeServer,
+    integrationID: String,
+    methodID: String,
+    answer: Map<String, OpenCodeFormValue>,
+): OpenCodeOAuthAttempt {
     val payload = request<DataPayload<OAuthAttemptPayload>>(
-        "/api/integration/$id/connect/oauth",
+        "/api/integration/${pathComponent(integrationID)}/connect/oauth",
         method = "POST",
-        body = encodedBody(MethodBody(methodID)),
+        body = encodedBody(OAuthConnectBody(methodID, answer.ifEmpty { null })),
         timeout = 30.seconds,
         idempotency = RequestIdempotency.Unsafe,
         server = server,
@@ -202,6 +217,56 @@ internal suspend fun requestCancelIntegrationOAuth(server: OpenCodeServer, integ
     )
 }
 
+/** Providers to connect (`GET /api/integration`), MCP sign-ins left out, sorted by name. */
+internal suspend fun requestIntegrations(server: OpenCodeServer): List<OpenCodeIntegration> {
+    val payload = request<LocatedPayload<List<IntegrationPayload>>>("/api/integration", timeout = 20.seconds, server = server)
+    val collator = standardCollator()
+    return payload.data.mapNotNull { it.integration() }.sortedWith { a, b -> collator.compare(a.name, b.name) }
+}
+
+/** `POST /api/integration/{id}/connect/key`: the server stores the key as a new active credential. */
+internal suspend fun requestConnectIntegrationKey(
+    server: OpenCodeServer,
+    integrationID: String,
+    key: String,
+    answer: Map<String, OpenCodeFormValue>,
+) {
+    perform(
+        "/api/integration/${pathComponent(integrationID)}/connect/key",
+        method = "POST",
+        body = encodedBody(KeyConnectBody(key, answer.ifEmpty { null })),
+        timeout = 30.seconds,
+        idempotency = RequestIdempotency.Unsafe,
+        server = server,
+    )
+}
+
+/** `DELETE /api/credential/{id}`. */
+internal suspend fun requestRemoveCredential(server: OpenCodeServer, credentialID: String) {
+    perform("/api/credential/${pathComponent(credentialID)}", method = "DELETE", timeout = 15.seconds, server = server)
+}
+
+internal fun IntegrationPayload.integration(): OpenCodeIntegration? {
+    if ((metadata?.get("source") as? JsonPrimitive)?.contentOrNull == "mcp") return null
+    val methods = methods.mapNotNull { it.integrationMethod() }
+    if (methods.isEmpty()) return null
+    return OpenCodeIntegration(id, name, methods, isConnected = connections.isNotEmpty())
+}
+
+/** A key or OAuth method whose form this app can show; anything else is left out. */
+private fun JsonObject.integrationMethod(): OpenCodeIntegration.Method? {
+    val label = (get("label") as? JsonPrimitive)?.contentOrNull
+    val fields = runCatching { WireJson.decodeFromJsonElement(IntegrationMethodForm.serializer(), this) }.getOrNull()?.form
+        ?: if (get("form") == null) emptyList() else return null
+    // shortcut: no multiselect or external-step fields, add them if a provider we need asks for one.
+    if (fields.any { it.type == OpenCodeFormFieldType.Multiselect || it.type == OpenCodeFormFieldType.External }) return null
+    return when ((get("type") as? JsonPrimitive)?.contentOrNull) {
+        "key" -> OpenCodeIntegration.Method.Key(label, fields)
+        "oauth" -> (get("id") as? JsonPrimitive)?.contentOrNull?.let { OpenCodeIntegration.Method.OAuth(it, label, fields) }
+        else -> null
+    }
+}
+
 internal fun MCPServerPayload.server(): OpenCodeMCPServer {
     val error = status.error ?: ""
     val mapped = when (status.status) {
@@ -219,7 +284,7 @@ internal fun IntegrationPayload.accounts(): List<OpenCodeAccount> = connections.
     when (connection.type) {
         "credential" -> {
             val method = connection.method?.let(OpenCodeAccount.Method::of) ?: return@mapNotNull null
-            OpenCodeAccount(id, name, connection.label ?: "", method)
+            OpenCodeAccount(id, name, connection.label ?: "", method, credentialID = connection.id)
         }
         "env" -> OpenCodeAccount(id, name, connection.name ?: "", OpenCodeAccount.Method.Environment)
         else -> null

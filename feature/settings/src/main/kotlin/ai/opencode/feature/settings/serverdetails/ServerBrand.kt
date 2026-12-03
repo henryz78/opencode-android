@@ -1,5 +1,7 @@
 package ai.opencode.feature.settings.serverdetails
 
+import ai.opencode.core.strings.localized
+import ai.opencode.feature.settings.R
 import ai.opencode.core.motion.AmbientTimeline
 import ai.opencode.core.motion.MotionRole
 import ai.opencode.core.motion.rememberReduceMotion
@@ -199,11 +201,11 @@ private fun Color.darken(amount: Float) = Color(red * (1 - amount), green * (1 -
 
 val OpenCodeMCPServer.Status.title: String
     get() = when (this) {
-        OpenCodeMCPServer.Status.Connected -> "Connected"
-        OpenCodeMCPServer.Status.Pending -> "Connecting…"
-        OpenCodeMCPServer.Status.Disabled -> "Off"
-        is OpenCodeMCPServer.Status.Failed -> "Couldn’t connect"
-        is OpenCodeMCPServer.Status.NeedsAuth -> "Needs sign-in"
+        OpenCodeMCPServer.Status.Connected -> localized(R.string.settings_server_details_status_connected)
+        OpenCodeMCPServer.Status.Pending -> localized(R.string.settings_server_details_connecting)
+        OpenCodeMCPServer.Status.Disabled -> localized(R.string.settings_server_details_status_off)
+        is OpenCodeMCPServer.Status.Failed -> localized(R.string.settings_server_details_status_failed)
+        is OpenCodeMCPServer.Status.NeedsAuth -> localized(R.string.settings_server_details_status_needs_sign_in)
         is OpenCodeMCPServer.Status.Unknown -> raw.capitalizedWords()
     }
 

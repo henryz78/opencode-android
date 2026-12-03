@@ -73,12 +73,22 @@ class LocalServerClient(
     /** Installs, then imports a backup before the server first starts. */
     val installAndRestore: suspend (uri: String) -> LocalServerBackupOutcome =
         { LocalServerBackupOutcome.Failed(LocalServerBackupFailure.busy, importing = true) },
+    /** [server] is this phone's own. */
+    val owns: (server: OpenCodeServer) -> Boolean = { false },
+    /** Files below a folder of the server's global OpenCode folder (`~/.config/opencode`), relative to it. */
+    val listConfigFiles: suspend (folder: String) -> List<String> = { emptyList() },
+    /** A text file in that folder, or null when there's none. */
+    val readConfigFile: suspend (path: String) -> String? = { null },
+    val writeConfigFile: suspend (path: String, text: String) -> Unit = { _, _ -> },
+    /** Deletes a file, or a folder with everything in it. */
+    val deleteConfigFile: suspend (path: String) -> Unit = {},
 ) {
     companion object Key : DependencyKey<LocalServerClient> {
         internal val runtime: LocalServerRuntime by lazy { LocalServerRuntime(dependency(AppContext)) }
 
         override val liveValue: LocalServerClient by lazy {
             val context = dependency(AppContext)
+            val configFiles = LocalServerConfigFiles.of(LocalServerPaths(context))
             fun keepingAlive(command: () -> Unit): () -> Unit = {
                 command()
                 LocalServerService.keepAlive(context)
@@ -150,6 +160,11 @@ class LocalServerClient(
                     LocalServerService.keepAlive(context)
                     work.await()
                 },
+                owns = { server -> runtime.owns(server) },
+                listConfigFiles = { folder -> withContext(Dispatchers.IO) { configFiles.list(folder) } },
+                readConfigFile = { path -> withContext(Dispatchers.IO) { configFiles.read(path) } },
+                writeConfigFile = { path, text -> withContext(Dispatchers.IO) { configFiles.write(path, text) } },
+                deleteConfigFile = { path -> withContext(Dispatchers.IO) { configFiles.delete(path) } },
                 ensureRunning = { server ->
                     if (withContext(Dispatchers.IO) { runtime.owns(server) }) {
                         runtime.ensureRunning(onStart = { LocalServerService.keepAlive(context) })

@@ -7,6 +7,10 @@ import ai.opencode.server.live.MarkdownImageCache
 import ai.opencode.server.live.markdownImageCacheKey
 import ai.opencode.server.live.requestActiveSessionParents
 import ai.opencode.server.live.requestAgents
+import ai.opencode.server.live.requestConnectIntegrationKey
+import ai.opencode.server.live.requestIntegrations
+import ai.opencode.server.live.requestRemoveCredential
+import ai.opencode.server.live.requestStartIntegrationOAuthMethod
 import ai.opencode.server.live.requestArchiveSession
 import ai.opencode.server.live.requestArchivedSessions
 import ai.opencode.server.live.requestAssistantReply
@@ -87,6 +91,7 @@ import ai.opencode.server.model.OpenCodeDelivery
 import ai.opencode.server.model.OpenCodeDirectoryListing
 import ai.opencode.server.model.OpenCodeFileReference
 import ai.opencode.server.model.OpenCodeFormValue
+import ai.opencode.server.model.OpenCodeIntegration
 import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeModelCatalog
 import ai.opencode.server.model.OpenCodeModelRef
@@ -225,6 +230,11 @@ data class OpenCodeClient(
     val integrationOAuthStatus: suspend (server: OpenCodeServer, integrationID: String, attemptID: String) -> OpenCodeOAuthStatus,
     val completeIntegrationOAuth: suspend (server: OpenCodeServer, integrationID: String, attemptID: String, code: String) -> Unit,
     val cancelIntegrationOAuth: suspend (server: OpenCodeServer, integrationID: String, attemptID: String) -> Unit,
+    /** Providers the server can connect, for Server Details' Add Account. */
+    val integrations: suspend (server: OpenCodeServer) -> List<OpenCodeIntegration>,
+    val connectIntegrationKey: suspend (server: OpenCodeServer, integrationID: String, key: String, answer: Map<String, OpenCodeFormValue>) -> Unit,
+    val startIntegrationOAuthMethod: suspend (server: OpenCodeServer, integrationID: String, methodID: String, answer: Map<String, OpenCodeFormValue>) -> OpenCodeOAuthAttempt,
+    val removeCredential: suspend (server: OpenCodeServer, credentialID: String) -> Unit,
     /** Skills available in `directory` (`GET /api/skill`). */
     val skills: suspend (server: OpenCodeServer, directory: String?) -> List<OpenCodeAutocompleteSkill>,
     /** Subagents available in `directory` (`GET /api/agent`). */
@@ -345,6 +355,10 @@ data class OpenCodeClient(
             integrationOAuthStatus = ::requestIntegrationOAuthStatus,
             completeIntegrationOAuth = ::requestCompleteIntegrationOAuth,
             cancelIntegrationOAuth = ::requestCancelIntegrationOAuth,
+            integrations = ::requestIntegrations,
+            connectIntegrationKey = ::requestConnectIntegrationKey,
+            startIntegrationOAuthMethod = ::requestStartIntegrationOAuthMethod,
+            removeCredential = ::requestRemoveCredential,
             skills = ::requestSkills,
             agents = ::requestAgents,
             primaryAgents = ::requestPrimaryAgents,
@@ -427,6 +441,10 @@ data class OpenCodeClient(
                     integrationOAuthStatus = { _, _, _ -> OpenCodeOAuthStatus.Pending },
                     completeIntegrationOAuth = { _, _, _, _ -> },
                     cancelIntegrationOAuth = { _, _, _ -> },
+                    integrations = { emptyList() },
+                    connectIntegrationKey = { _, _, _, _ -> },
+                    startIntegrationOAuthMethod = { _, _, _, _ -> throw OpenCodeClientError("Unstubbed") },
+                    removeCredential = { _, _ -> },
                     skills = { _, _ -> emptyList() },
                     agents = { _, _ -> emptyList() },
                     primaryAgents = { _, _ -> emptyList() },

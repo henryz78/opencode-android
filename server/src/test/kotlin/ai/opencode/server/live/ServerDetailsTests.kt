@@ -2,6 +2,7 @@ package ai.opencode.server.live
 
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.model.OpenCodeAccount
+import ai.opencode.server.model.OpenCodeIntegration
 import ai.opencode.server.model.OpenCodeMCPServer
 import ai.opencode.server.retry.RequestIdempotency
 import org.junit.Assert.assertEquals
@@ -62,5 +63,36 @@ class ServerDetailsTests {
     fun onlyMCPConnectIsRetriedWhenUnsent() {
         assertEquals(RequestIdempotency.Unsafe, mcpConnectionIdempotency(connected = true))
         assertEquals(RequestIdempotency.Idempotent, mcpConnectionIdempotency(connected = false))
+    }
+
+    @Test
+    fun integrationsKeepKeyAndOAuthMethodsAndLeaveMCPOut() {
+        val json = """
+        {"data":[
+          {"id":"openai","name":"OpenAI","methods":[
+            {"type":"oauth","id":"chatgpt","label":"Sign in with ChatGPT"},
+            {"type":"key","label":"API key"},
+            {"type":"command","id":"cli","label":"CLI","command":["x"]}
+          ],"connections":[{"type":"credential","id":"cred_1","label":"default","method":"key"}]},
+          {"id":"azure","name":"Azure","methods":[
+            {"type":"key","form":[{"key":"resource","type":"string","title":"Resource","required":true}]}
+          ],"connections":[]},
+          {"id":"env-only","name":"Env Only","methods":[{"type":"env","names":["ENV_KEY"]}],"connections":[]},
+          {"id":"linear","name":"Linear","metadata":{"source":"mcp"},"methods":[{"type":"oauth","id":"o","label":"Linear"}],"connections":[]}
+        ]}
+        """.trimIndent()
+        val integrations = decodedAs<LocatedPayload<List<IntegrationPayload>>>(json.toByteArray()).data.mapNotNull { it.integration() }
+        assertEquals(listOf("openai", "azure"), integrations.map { it.id })
+        val openAI = integrations[0]
+        assertEquals(true, openAI.isConnected)
+        assertEquals(
+            listOf(
+                OpenCodeIntegration.Method.OAuth("chatgpt", "Sign in with ChatGPT", emptyList()),
+                OpenCodeIntegration.Method.Key("API key", emptyList()),
+            ),
+            openAI.methods,
+        )
+        assertEquals(listOf("resource"), integrations[1].methods.single().fields.map { it.key })
+        assertEquals("cred_1", decodedAs<LocatedPayload<List<IntegrationPayload>>>(json.toByteArray()).data[0].accounts().single().credentialID)
     }
 }

@@ -13,6 +13,7 @@ import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeAccount
 import ai.opencode.server.model.OpenCodeAutocompleteSkill
+import ai.opencode.server.model.OpenCodeIntegration
 import ai.opencode.server.model.OpenCodeMCPServer
 import ai.opencode.server.model.OpenCodeMCPServer.Status
 import ai.opencode.server.model.OpenCodeOAuthAttempt
@@ -241,5 +242,73 @@ class ServerDetailsTests {
         store.send(Action.Task) { it.copy(isLoading = true) }
         store.send(Action.Disappeared) { it.copy(isLoading = false) }
         store.finish()
+    }
+
+    private val openRouter = OpenCodeIntegration(
+        id = "openrouter",
+        name = "OpenRouter",
+        methods = listOf(OpenCodeIntegration.Method.Key(label = null, fields = emptyList())),
+        isConnected = false,
+    )
+
+    @Test fun addingAKeyAccountSendsTheTrimmedKeyThenRereads() = runTest {
+        val keys = Locked(listOf<String>())
+        val key = openRouter.methods.first()
+        val account = OpenCodeAccount("openrouter", "OpenRouter", "default", OpenCodeAccount.Method.Key, credentialID = "cred_1")
+        val after = capabilities.copy(accounts = capabilities.accounts + account)
+        val store = TestStore(State(server, capabilities = capabilities, tray = ServerDetailsFeature.Tray.Accounts), ServerDetailsFeature(), this) {
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(
+                integrations = { listOf(openRouter) },
+                connectIntegrationKey = { _, id, value, _ -> keys.update { it + "$id:$value" } },
+                serverCapabilities = { after },
+            )
+        }
+        store.send(Action.AddAccountTapped) { it.copy(tray = ServerDetailsFeature.Tray.AddAccount) }
+        store.receive(Action.IntegrationsLoaded(listOf(openRouter))) { it.copy(integrations = listOf(openRouter)) }
+        store.send(Action.MethodChosen(openRouter, key)) { it.copy(connect = ServerDetailsFeature.Connect(openRouter, key)) }
+        store.send(Action.ConnectSubmitted(" sk-or-1 ", emptyMap())) {
+            it.copy(connect = ServerDetailsFeature.Connect(openRouter, key, isSending = true))
+        }
+        store.receive(Action.AccountConnected) {
+            it.copy(connect = null, tray = ServerDetailsFeature.Tray.Accounts, integrations = null, isLoading = true)
+        }
+        store.receive(Action.Loaded(after)) { it.copy(isLoading = false, capabilities = after) }
+        store.finish()
+        assertEquals(listOf("openrouter:sk-or-1"), keys.value)
+    }
+
+    @Test fun aRefusedKeyKeepsTheFormOpenWithTheError() = runTest {
+        val key = openRouter.methods.first()
+        val store = TestStore(State(server, capabilities = capabilities, connect = ServerDetailsFeature.Connect(openRouter, key)), ServerDetailsFeature(), this) {
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(connectIntegrationKey = { _, _, _, _ -> throw OpenCodeClientError("Invalid API key") })
+        }
+        store.send(Action.ConnectSubmitted("bad", emptyMap())) {
+            it.copy(connect = ServerDetailsFeature.Connect(openRouter, key, isSending = true))
+        }
+        store.receive(Action.ConnectFailed("Invalid API key")) {
+            it.copy(connect = ServerDetailsFeature.Connect(openRouter, key, error = "Invalid API key"))
+        }
+        store.finish()
+    }
+
+    @Test fun removingAnAccountAsksFirstThenRereads() = runTest {
+        val removed = Locked(listOf<String>())
+        val account = OpenCodeAccount("openrouter", "OpenRouter", "default", OpenCodeAccount.Method.Key, credentialID = "cred_1")
+        val before = capabilities.copy(accounts = listOf(account))
+        val after = capabilities.copy(accounts = emptyList())
+        val store = TestStore(State(server, capabilities = before), ServerDetailsFeature(), this) {
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(
+                removeCredential = { _, id -> removed.update { it + id } },
+                serverCapabilities = { after },
+            )
+        }
+        store.send(Action.RemoveTapped(account)) { it.copy(removing = account) }
+        store.send(Action.RemoveCancelled) { it.copy(removing = null) }
+        store.send(Action.RemoveTapped(account)) { it.copy(removing = account) }
+        store.send(Action.RemoveConfirmed) { it.copy(isRemoving = true) }
+        store.receive(Action.AccountRemoved) { it.copy(removing = null, isRemoving = false, isLoading = true) }
+        store.receive(Action.Loaded(after)) { it.copy(isLoading = false, capabilities = after) }
+        store.finish()
+        assertEquals(listOf("cred_1"), removed.value)
     }
 }
