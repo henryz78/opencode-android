@@ -54,6 +54,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.selected
@@ -62,8 +63,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.res.ResourcesCompat
+import com.termux.terminal.TerminalColors
 import com.termux.terminal.TerminalSession
 import com.termux.terminal.TerminalSessionClient
+import com.termux.terminal.TextStyle
 import com.termux.view.TerminalView
 import com.termux.view.TerminalViewClient
 import kotlinx.coroutines.CoroutineScope
@@ -115,8 +118,11 @@ fun SessionTerminalPage(store: StoreOf<SessionFeature.State, SessionFeature.Acti
             }
         }
         HorizontalDivider(thickness = OpenCodeSurfaces.hairline, color = OpenCodeTheme.colors.border)
+        val foreground = OpenCodeTheme.colors.text.toArgb()
+        val background = OpenCodeTheme.colors.canvas.toArgb()
         AndroidView(
             factory = { connection.view(it) },
+            update = { connection.setColors(foreground, background) },
             modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = 4.dp),
         )
         HorizontalDivider(thickness = OpenCodeSurfaces.hairline, color = OpenCodeTheme.colors.border)
@@ -230,6 +236,18 @@ internal class TerminalConnection(
         view.isFocusableInTouchMode = true
         view.attachSession(session)
         terminalView = view
+    }
+
+    /** The default text, background and cursor; Termux leaves the default background unpainted. */
+    fun setColors(foreground: Int, background: Int) {
+        val defaults = TerminalColors.COLOR_SCHEME.mDefaultColors
+        defaults[TextStyle.COLOR_INDEX_FOREGROUND] = foreground
+        defaults[TextStyle.COLOR_INDEX_BACKGROUND] = background
+        defaults[TextStyle.COLOR_INDEX_CURSOR] = foreground
+        session.emulator?.mColors?.let { colors ->
+            for (index in TextStyle.COLOR_INDEX_FOREGROUND..TextStyle.COLOR_INDEX_CURSOR) colors.reset(index)
+        }
+        terminalView?.invalidate()
     }
 
     fun key(keyCode: Int) {
