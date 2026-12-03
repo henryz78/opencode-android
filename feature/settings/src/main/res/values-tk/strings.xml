@@ -63,9 +63,28 @@
     <string name="settings_sessions_composer_header">Habar ýazmak</string>
     <string name="settings_sessions_return_key_sends">Enter düwmesi iberýär</string>
     <string name="settings_sessions_dictation">Ses bilen ýazmak</string>
+    <string name="settings_sessions_transcript_header">Ýazgy</string>
+    <string name="settings_sessions_verbosity">Jikme-jiklik derejesi</string>
+    <string name="settings_sessions_verbosity_low">Pes</string>
+    <string name="settings_sessions_verbosity_medium">Orta</string>
+    <string name="settings_sessions_verbosity_high">Ýokary</string>
+    <string name="settings_sessions_verbosity_low_summary">Gural çagyryşlary bir setire ýygnanýar.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Her gural çagyryşy aýratyn setirde görkezilýär.</string>
+    <string name="settings_sessions_verbosity_high_summary">Shell buýruklarynyň, redaktirlemeleriň we pikirleriň jikme-jiklikleri hem görkezilýär.</string>
+    <string name="settings_sessions_show_thinking">Pikir ýöretmäni görkez</string>
     <string name="settings_sessions_new_sessions_header">Täze sessiýalar</string>
     <string name="settings_sessions_server_default">Serweriň belleneni</string>
     <string name="settings_sessions_default_agent">Bellenen agent</string>
+    <string name="settings_sessions_list_header">Sessiýa sanawy</string>
+    <string name="settings_sessions_group_by">Toparlamak</string>
+    <string name="settings_sessions_open_sessions">Açyk sessiýalar</string>
+    <string name="settings_sessions_open_sessions_footer">«Açyk sessiýalar» açan sessiýalaryňyzy olary ýapýançaňyz sanawyň ýokarsynda saklaýar.</string>
+    <string name="settings_sessions_servers_header">Sessiýalary görkeziljek serwerler</string>
+    <string name="settings_sessions_servers_footer">Sessiýa sanawy beýleki serwerleriňizdäki sessiýalary hem görkezýär. Birini açsaňyz, onuň serwerine geçilýär.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Ähli %1$d serweri görkez</item>
+        <item quantity="other">Ähli %1$d serweri görkez</item>
+    </plurals>
 
     <!-- Shared values -->
     <string name="settings_value_on">Işledilen</string>

@@ -3,9 +3,6 @@
     <string name="system_new_session">Nova seja</string>
     <string name="system_start_call">Začni klic</string>
     <string name="system_open_session">Odpri sejo</string>
-    <string name="widget_start_call_description">Začne glasovni klic v izbrani ali nazadnje prikazani seji.</string>
-    <string name="widget_open_session_description">Odpre izbrano sejo.</string>
-    <string name="widget_new_session_description">Odpre novo sejo OpenCode.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Izbrana</string>
@@ -223,7 +220,6 @@
     <string name="system_share_recents_header">Nedavne</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">Izberite sejo</string>
 
     <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
     <string name="system_channel_local_server">Strežnik v tem telefonu</string>

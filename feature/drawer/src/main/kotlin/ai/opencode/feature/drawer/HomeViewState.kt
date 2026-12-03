@@ -10,6 +10,7 @@ import ai.opencode.feature.drawer.motion.DrawerSearchState
 import ai.opencode.feature.drawer.motion.DrawerShortcutMotion
 import ai.opencode.feature.drawer.motion.DrawerTimeReveal
 import ai.opencode.feature.drawer.style.DrawerHeaderScrollState
+import ai.opencode.server.OpenCodeServer
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
@@ -133,11 +134,24 @@ class HomeViewState internal constructor(
         closeSessionDrawer()
     }
 
+    /** Session List Options: a session of another saved server. */
+    fun selectSessionOnServer(server: OpenCodeServer, sessionID: String) {
+        endSearch()
+        store.send(HomeFeature.Action.Delegate(HomeFeature.DelegateAction.SessionOnServerTapped(server, sessionID)))
+    }
+
     /** New Session in the drawer. */
     fun startNewSessionFromDrawer() {
         keyboardHold?.cardWillChange()
         closeSessionDrawer()
         store.send(HomeFeature.Action.NewSessionTapped)
+    }
+
+    /** + on a project's header in the drawer. */
+    fun startNewSessionInProject(directory: String) {
+        keyboardHold?.cardWillChange()
+        closeSessionDrawer()
+        store.send(HomeFeature.Action.NewSessionInProjectTapped(directory))
     }
 
     /** The drawer's Catch Up row. */

@@ -65,9 +65,30 @@
     <string name="settings_sessions_composer_header">Editor zpráv</string>
     <string name="settings_sessions_return_key_sends">Odesílat klávesou Enter</string>
     <string name="settings_sessions_dictation">Diktování</string>
+    <string name="settings_sessions_transcript_header">Přepis</string>
+    <string name="settings_sessions_verbosity">Podrobnost</string>
+    <string name="settings_sessions_verbosity_low">Nízká</string>
+    <string name="settings_sessions_verbosity_medium">Střední</string>
+    <string name="settings_sessions_verbosity_high">Vysoká</string>
+    <string name="settings_sessions_verbosity_low_summary">Volání nástrojů se sbalí do jednoho řádku.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Každé volání nástroje má vlastní řádek.</string>
+    <string name="settings_sessions_verbosity_high_summary">U příkazů shellu, úprav a myšlenek se zobrazují i podrobnosti.</string>
+    <string name="settings_sessions_show_thinking">Zobrazit myšlení</string>
     <string name="settings_sessions_new_sessions_header">Nové relace</string>
     <string name="settings_sessions_server_default">Výchozí na serveru</string>
     <string name="settings_sessions_default_agent">Výchozí agent</string>
+    <string name="settings_sessions_list_header">Seznam relací</string>
+    <string name="settings_sessions_group_by">Seskupit podle</string>
+    <string name="settings_sessions_open_sessions">Otevřené relace</string>
+    <string name="settings_sessions_open_sessions_footer">Funkce Otevřené relace ponechá relace, které otevřete, nahoře v seznamu, dokud je nezavřete.</string>
+    <string name="settings_sessions_servers_header">Zobrazit relace ze serverů</string>
+    <string name="settings_sessions_servers_footer">Seznam relací zobrazuje i relace z vašich ostatních serverů. Když některou otevřete, přepnete se na její server.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Zobrazit %1$d server</item>
+        <item quantity="few">Zobrazit všechny %1$d servery</item>
+        <item quantity="many">Zobrazit všech %1$d serveru</item>
+        <item quantity="other">Zobrazit všech %1$d serverů</item>
+    </plurals>
 
     <!-- Shared values -->
     <string name="settings_value_on">Zapnuto</string>

@@ -63,9 +63,28 @@
     <string name="settings_sessions_composer_header">Meddelandefält</string>
     <string name="settings_sessions_return_key_sends">Skicka med returtangenten</string>
     <string name="settings_sessions_dictation">Diktering</string>
+    <string name="settings_sessions_transcript_header">Transkription</string>
+    <string name="settings_sessions_verbosity">Detaljnivå</string>
+    <string name="settings_sessions_verbosity_low">Låg</string>
+    <string name="settings_sessions_verbosity_medium">Medel</string>
+    <string name="settings_sessions_verbosity_high">Hög</string>
+    <string name="settings_sessions_verbosity_low_summary">Verktygsanrop fälls ihop till en rad.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Varje verktygsanrop får en egen rad.</string>
+    <string name="settings_sessions_verbosity_high_summary">Skalkommandon, redigeringar och tankar visar också detaljer.</string>
+    <string name="settings_sessions_show_thinking">Visa tänkande</string>
     <string name="settings_sessions_new_sessions_header">Nya sessioner</string>
     <string name="settings_sessions_server_default">Serverns standard</string>
     <string name="settings_sessions_default_agent">Standardagent</string>
+    <string name="settings_sessions_list_header">Sessionslista</string>
+    <string name="settings_sessions_group_by">Gruppera efter</string>
+    <string name="settings_sessions_open_sessions">Öppna sessioner</string>
+    <string name="settings_sessions_open_sessions_footer">Öppna sessioner håller sessionerna du öppnar högst upp i listan tills du stänger dem.</string>
+    <string name="settings_sessions_servers_header">Visa sessioner från</string>
+    <string name="settings_sessions_servers_footer">Sessionslistan visar även sessioner från dina andra servrar. När du öppnar en byter du till dess server.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Visa %1$d server</item>
+        <item quantity="other">Visa alla %1$d servrar</item>
+    </plurals>
 
     <!-- Shared values -->
     <string name="settings_value_on">På</string>

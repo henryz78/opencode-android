@@ -63,9 +63,28 @@
     <string name="settings_sessions_composer_header">Üzenetszerkesztő</string>
     <string name="settings_sessions_return_key_sends">Küldés az Enter billentyűvel</string>
     <string name="settings_sessions_dictation">Diktálás</string>
+    <string name="settings_sessions_transcript_header">Átirat</string>
+    <string name="settings_sessions_verbosity">Részletesség</string>
+    <string name="settings_sessions_verbosity_low">Alacsony</string>
+    <string name="settings_sessions_verbosity_medium">Közepes</string>
+    <string name="settings_sessions_verbosity_high">Magas</string>
+    <string name="settings_sessions_verbosity_low_summary">Az eszközhívások egy sorba csukódnak össze.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Minden eszközhívás külön sort kap.</string>
+    <string name="settings_sessions_verbosity_high_summary">A shell parancsok, szerkesztések és gondolatok részletei is megjelennek.</string>
+    <string name="settings_sessions_show_thinking">Gondolkodás megjelenítése</string>
     <string name="settings_sessions_new_sessions_header">Új munkamenetek</string>
     <string name="settings_sessions_server_default">Kiszolgáló alapértelmezése</string>
     <string name="settings_sessions_default_agent">Alapértelmezett ügynök</string>
+    <string name="settings_sessions_list_header">Munkamenetlista</string>
+    <string name="settings_sessions_group_by">Csoportosítás</string>
+    <string name="settings_sessions_open_sessions">Nyitott munkamenetek</string>
+    <string name="settings_sessions_open_sessions_footer">A Nyitott munkamenetek a lista tetején tartja a megnyitott munkameneteket, amíg be nem zárja őket.</string>
+    <string name="settings_sessions_servers_header">Munkamenetek megjelenítése innen</string>
+    <string name="settings_sessions_servers_footer">A munkamenetlista a többi szerver munkameneteit is megjeleníti. Ha megnyit egyet, átvált a hozzá tartozó szerverre.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Összes szerver megjelenítése (%1$d)</item>
+        <item quantity="other">Összes szerver megjelenítése (%1$d)</item>
+    </plurals>
 
     <!-- Shared values -->
     <string name="settings_value_on">Bekapcsolva</string>

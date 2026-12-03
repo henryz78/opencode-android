@@ -63,9 +63,28 @@
     <string name="settings_sessions_composer_header">Mesaj yazma sahəsi</string>
     <string name="settings_sessions_return_key_sends">Enter düyməsi ilə göndər</string>
     <string name="settings_sessions_dictation">Diktə</string>
+    <string name="settings_sessions_transcript_header">Transkript</string>
+    <string name="settings_sessions_verbosity">Təfərrüat səviyyəsi</string>
+    <string name="settings_sessions_verbosity_low">Aşağı</string>
+    <string name="settings_sessions_verbosity_medium">Orta</string>
+    <string name="settings_sessions_verbosity_high">Yüksək</string>
+    <string name="settings_sessions_verbosity_low_summary">Alət çağırışları bir sətirə yığılır.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Hər alət çağırışı ayrıca sətirdə göstərilir.</string>
+    <string name="settings_sessions_verbosity_high_summary">Shell əmrləri, redaktələr və düşüncələrin təfərrüatları da göstərilir.</string>
+    <string name="settings_sessions_show_thinking">Düşünməni göstər</string>
     <string name="settings_sessions_new_sessions_header">Yeni sessiyalar</string>
     <string name="settings_sessions_server_default">Serverin standartı</string>
     <string name="settings_sessions_default_agent">Standart agent</string>
+    <string name="settings_sessions_list_header">Sessiya siyahısı</string>
+    <string name="settings_sessions_group_by">Qruplaşdır</string>
+    <string name="settings_sessions_open_sessions">Açıq sessiyalar</string>
+    <string name="settings_sessions_open_sessions_footer">Açıq sessiyalar seçimi açdığınız sessiyaları bağlayana qədər siyahının yuxarısında saxlayır.</string>
+    <string name="settings_sessions_servers_header">Sessiyaları buradan göstər</string>
+    <string name="settings_sessions_servers_footer">Sessiya siyahısı digər serverlərinizdəki sessiyaları da göstərir. Birini açdıqda onun serverinə keçilir.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Bütün %1$d serveri göstər</item>
+        <item quantity="other">Bütün %1$d serveri göstər</item>
+    </plurals>
 
     <!-- Shared values -->
     <string name="settings_value_on">Aktivdir</string>

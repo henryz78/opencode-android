@@ -63,9 +63,28 @@
     <string name="settings_sessions_composer_header">কম্পোজার</string>
     <string name="settings_sessions_return_key_sends">রিটার্ন কী দিয়ে পাঠান</string>
     <string name="settings_sessions_dictation">শ্রুতিলিখন</string>
+    <string name="settings_sessions_transcript_header">ট্রান্সক্রিপ্ট</string>
+    <string name="settings_sessions_verbosity">বিবরণের মাত্রা</string>
+    <string name="settings_sessions_verbosity_low">কম</string>
+    <string name="settings_sessions_verbosity_medium">মাঝারি</string>
+    <string name="settings_sessions_verbosity_high">বেশি</string>
+    <string name="settings_sessions_verbosity_low_summary">টুল কলগুলো এক লাইনে গুটিয়ে থাকে।</string>
+    <string name="settings_sessions_verbosity_medium_summary">প্রতিটি টুল কল আলাদা লাইনে দেখায়।</string>
+    <string name="settings_sessions_verbosity_high_summary">শেল কমান্ড, সম্পাদনা ও চিন্তাভাবনার বিবরণও দেখায়।</string>
+    <string name="settings_sessions_show_thinking">চিন্তা দেখান</string>
     <string name="settings_sessions_new_sessions_header">নতুন সেশন</string>
     <string name="settings_sessions_server_default">সার্ভারের ডিফল্ট</string>
     <string name="settings_sessions_default_agent">ডিফল্ট এজেন্ট</string>
+    <string name="settings_sessions_list_header">সেশন তালিকা</string>
+    <string name="settings_sessions_group_by">গোষ্ঠীবদ্ধ করুন</string>
+    <string name="settings_sessions_open_sessions">খোলা সেশন</string>
+    <string name="settings_sessions_open_sessions_footer">খোলা সেশন চালু থাকলে আপনি যে সেশনগুলো খোলেন, বন্ধ না করা পর্যন্ত সেগুলো তালিকার ওপরে থাকে।</string>
+    <string name="settings_sessions_servers_header">যেখান থেকে সেশন দেখাবেন</string>
+    <string name="settings_sessions_servers_footer">সেশন তালিকায় আপনার অন্যান্য সার্ভারের সেশনও দেখানো হয়। কোনোটি খুললে সেটির সার্ভারে সুইচ হয়।</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">সব %1$dটি সার্ভার দেখান</item>
+        <item quantity="other">সব %1$dটি সার্ভার দেখান</item>
+    </plurals>
 
     <!-- Shared values -->
     <string name="settings_value_on">চালু</string>

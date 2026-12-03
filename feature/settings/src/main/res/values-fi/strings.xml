@@ -63,9 +63,28 @@
     <string name="settings_sessions_composer_header">Viestikenttä</string>
     <string name="settings_sessions_return_key_sends">Lähetä Enterillä</string>
     <string name="settings_sessions_dictation">Sanelu</string>
+    <string name="settings_sessions_transcript_header">Keskusteluloki</string>
+    <string name="settings_sessions_verbosity">Yksityiskohtaisuus</string>
+    <string name="settings_sessions_verbosity_low">Matala</string>
+    <string name="settings_sessions_verbosity_medium">Keskitaso</string>
+    <string name="settings_sessions_verbosity_high">Korkea</string>
+    <string name="settings_sessions_verbosity_low_summary">Työkalukutsut tiivistyvät yhdelle riville.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Jokainen työkalukutsu näkyy omalla rivillään.</string>
+    <string name="settings_sessions_verbosity_high_summary">Myös shell-komentojen, muokkausten ja ajatusten tiedot näkyvät.</string>
+    <string name="settings_sessions_show_thinking">Näytä pohdinta</string>
     <string name="settings_sessions_new_sessions_header">Uudet istunnot</string>
     <string name="settings_sessions_server_default">Palvelimen oletus</string>
     <string name="settings_sessions_default_agent">Oletusagentti</string>
+    <string name="settings_sessions_list_header">Istuntoluettelo</string>
+    <string name="settings_sessions_group_by">Ryhmittele</string>
+    <string name="settings_sessions_open_sessions">Avoimet istunnot</string>
+    <string name="settings_sessions_open_sessions_footer">Avoimet istunnot -asetus pitää avaamasi istunnot luettelon yläosassa, kunnes suljet ne.</string>
+    <string name="settings_sessions_servers_header">Näytä istunnot palvelimilta</string>
+    <string name="settings_sessions_servers_footer">Istuntoluettelossa näkyvät myös muiden palvelintesi istunnot. Istunnon avaaminen vaihtaa sen palvelimelle.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Näytä %1$d palvelin</item>
+        <item quantity="other">Näytä kaikki %1$d palvelinta</item>
+    </plurals>
 
     <!-- Shared values -->
     <string name="settings_value_on">Käytössä</string>

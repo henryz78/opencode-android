@@ -27,8 +27,8 @@ and open it. It runs on Android 13 or newer; Run on This Phone needs a 64-bit AR
 
 1. Android asks to allow installing apps from your browser: tap **Settings**, turn on
    **Allow from this source**, then go back and tap **Install**.
-2. Open **OpenCode** and either open **Run on This Phone** under Servers in Settings, or pair with your
-   computer: run `opencode pair --remote` there or type `/pair` in OpenCode, then scan the code.
+2. Open **OpenCode** and either tap **Run on This Phone** (also under Servers in Settings), or pair
+   with your computer: run `opencode pair --remote` there or type `/pair` in OpenCode, then scan the code.
    **Enter a Server Manually** works too.
 
 Releases are signed with the same key, so a new one installs over the last. Its package name
@@ -41,6 +41,12 @@ Each CI build is signed with a different debug key: uninstall the previous one b
 
 To install from a computer instead: `adb install -r <file>.apk`.
 
+Every push to `dev` also publishes a debug build as the rolling
+[`dev-latest` pre-release](https://github.com/anomalyco/opencode-android/releases/tag/dev-latest).
+It installs beside the release app, and its version (Settings, at the bottom) ends with the
+commit it was built from (for example `0.1.0-6be3053`). Each one is signed with a new debug key,
+so uninstall the previous debug build before installing the next.
+
 ## Build
 
 ```sh
@@ -51,3 +57,7 @@ scripts/check.sh                 # assemble, lint and unit tests for every modul
 ```
 
 Needs JDK 17 and the Android SDK with platform 37.
+
+## License
+
+OpenCode Android is licensed under the [MIT License](LICENSE).

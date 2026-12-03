@@ -3,9 +3,6 @@
     <string name="system_new_session">Nowa sesja</string>
     <string name="system_start_call">Rozpocznij rozmowę</string>
     <string name="system_open_session">Otwórz sesję</string>
-    <string name="widget_start_call_description">Rozpoczyna rozmowę głosową w wybranej lub ostatnio wyświetlanej sesji.</string>
-    <string name="widget_open_session_description">Otwiera wybraną sesję.</string>
-    <string name="widget_new_session_description">Otwiera nową sesję OpenCode.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Wybrana</string>
@@ -223,7 +220,6 @@
     <string name="system_share_recents_header">Ostatnie</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">Wybierz sesję</string>
 
     <!-- Run on This Phone (experimental, debug builds): OpenCode's server in Debian on this phone -->
     <string name="system_channel_local_server">Serwer na tym telefonie</string>
