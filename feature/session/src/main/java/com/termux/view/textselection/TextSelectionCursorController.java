@@ -33,6 +33,7 @@ public class TextSelectionCursorController implements CursorController {
     public final int ACTION_COPY = 1;
     public final int ACTION_PASTE = 2;
     public final int ACTION_MORE = 3;
+    public final int ACTION_SELECT_ALL = 4;
 
     public TextSelectionCursorController(TerminalView terminalView) {
         this.terminalView = terminalView;
@@ -107,6 +108,16 @@ public class TextSelectionCursorController implements CursorController {
         }
     }
     
+    /** From the first scrollback row to the cursor's row, where the output ends. */
+    private void selectAll() {
+        mSelX1 = 0;
+        mSelY1 = -terminalView.mEmulator.getScreen().getActiveTranscriptRows();
+        mSelX2 = terminalView.mEmulator.mColumns - 1;
+        mSelY2 = terminalView.mEmulator.getCursorRow();
+        render();
+        terminalView.invalidate();
+    }
+
     public void setActionModeCallBacks() {
         final ActionMode.Callback callback = new ActionMode.Callback() {
             @Override
@@ -116,6 +127,7 @@ public class TextSelectionCursorController implements CursorController {
                 ClipboardManager clipboard = (ClipboardManager) terminalView.getContext().getSystemService(Context.CLIPBOARD_SERVICE);
                 menu.add(Menu.NONE, ACTION_COPY, Menu.NONE, ai.opencode.core.R.string.common_copy).setShowAsAction(show);
                 menu.add(Menu.NONE, ACTION_PASTE, Menu.NONE, ai.opencode.feature.session.R.string.session_terminal_paste).setEnabled(clipboard != null && clipboard.hasPrimaryClip()).setShowAsAction(show);
+                menu.add(Menu.NONE, ACTION_SELECT_ALL, Menu.NONE, android.R.string.selectAll).setShowAsAction(show);
                 return true;
             }
 
@@ -140,6 +152,9 @@ public class TextSelectionCursorController implements CursorController {
                     case ACTION_PASTE:
                         terminalView.stopTextSelectionMode();
                         terminalView.mTermSession.onPasteTextFromClipboard();
+                        break;
+                    case ACTION_SELECT_ALL:
+                        selectAll();
                         break;
                     case ACTION_MORE:
                         // We first store the selected text in case TerminalViewClient needs the
