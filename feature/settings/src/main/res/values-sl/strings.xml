@@ -183,6 +183,7 @@
 
     <!-- Server page -->
     <string name="settings_server_title">Strežnik</string>
+    <string name="settings_server_details_title">Podrobnosti strežnika</string>
     <string name="settings_server_address">Naslov</string>
     <string name="settings_server_connection">Povezava</string>
     <string name="settings_server_version">Različica</string>

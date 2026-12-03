@@ -177,6 +177,7 @@
 
     <!-- Server page -->
     <string name="settings_server_title">Kiszolgáló</string>
+    <string name="settings_server_details_title">Kiszolgáló részletei</string>
     <string name="settings_server_address">Cím</string>
     <string name="settings_server_connection">Csatlakozás</string>
     <string name="settings_server_version">Verzió</string>

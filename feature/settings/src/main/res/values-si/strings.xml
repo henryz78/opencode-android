@@ -177,6 +177,7 @@
 
     <!-- Server page -->
     <string name="settings_server_title">සේවාදායකය</string>
+    <string name="settings_server_details_title">සේවාදායක විස්තර</string>
     <string name="settings_server_address">ලිපිනය</string>
     <string name="settings_server_connection">සම්බන්ධතාවය</string>
     <string name="settings_server_version">අනුවාදය</string>

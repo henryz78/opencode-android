@@ -177,6 +177,7 @@
 
     <!-- Server page -->
     <string name="settings_server_title">Server</string>
+    <string name="settings_server_details_title">Serverdetaljer</string>
     <string name="settings_server_address">Adresse</string>
     <string name="settings_server_connection">Tilkobling</string>
     <string name="settings_server_version">Versjon</string>

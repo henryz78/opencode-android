@@ -174,6 +174,7 @@
 
     <!-- Server page -->
     <string name="settings_server_title">서버</string>
+    <string name="settings_server_details_title">서버 세부 정보</string>
     <string name="settings_server_address">주소</string>
     <string name="settings_server_connection">연결</string>
     <string name="settings_server_version">버전</string>

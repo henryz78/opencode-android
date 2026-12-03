@@ -177,6 +177,7 @@
 
     <!-- Server page -->
     <string name="settings_server_title">Server</string>
+    <string name="settings_server_details_title">Server təfərrüatları</string>
     <string name="settings_server_address">Ünvan</string>
     <string name="settings_server_connection">Əlaqə</string>
     <string name="settings_server_version">Versiya</string>

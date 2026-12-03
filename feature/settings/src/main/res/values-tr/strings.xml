@@ -177,6 +177,7 @@
 
     <!-- Server page -->
     <string name="settings_server_title">Sunucu</string>
+    <string name="settings_server_details_title">Sunucu Ayrıntıları</string>
     <string name="settings_server_address">Adres</string>
     <string name="settings_server_connection">Bağlantı</string>
     <string name="settings_server_version">Sürüm</string>

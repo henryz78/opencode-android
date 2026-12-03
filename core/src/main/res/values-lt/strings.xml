@@ -11,7 +11,6 @@
     <string name="core_text_field_invalid_input_description">Netinkama įvestis</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Agento pasirinkimas</string>
-    <string name="core_experiment_hide_models_title">Slėpti nenaudojamus modelius</string>
     <string name="core_experiment_background_call_intent_title">Foninio skambučio nuoroda</string>
     <string name="core_experiment_voice_session_delegator_title">OpenCode seansų delegavimas</string>
     <string name="core_experiment_share_screen_with_agents_title">Bendrinti ekraną su agentais</string>

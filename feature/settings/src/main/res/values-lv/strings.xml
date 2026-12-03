@@ -180,6 +180,7 @@
 
     <!-- Server page -->
     <string name="settings_server_title">Serveris</string>
+    <string name="settings_server_details_title">Servera informācija</string>
     <string name="settings_server_address">Adrese</string>
     <string name="settings_server_connection">Savienojums</string>
     <string name="settings_server_version">Versija</string>

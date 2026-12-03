@@ -30,10 +30,9 @@ class ModelVisibilityTests {
 
     // MARK: Pickers
 
-    private fun Harness.sessionState(visibility: ModelVisibility?, experiment: Boolean = true): State {
+    private fun Harness.sessionState(visibility: ModelVisibility?): State {
         val session = OpenCodeSession(id = "ses_1", serverTitle = "Chat", projectID = "p", directory = "/project", updatedAt = Instant.EPOCH, model = cirrus.ref)
         val state = state { State.session(server = server, session = session) }.copy(models = catalog)
-        state.hideModelsExperiment.set(experiment)
         if (visibility != null) state.modelVisibilityByServer.set(mapOf(server.persistenceID to visibility))
         return state
     }
@@ -50,15 +49,6 @@ class ModelVisibilityTests {
             recentLimit = 3,
             showsAllModels = true,
         )
-    }
-
-    @Test
-    fun experimentOffListsTheWholeCatalog() = sessionTest { h ->
-        val state = h.sessionState(ModelVisibility(hiddenModelIDs = setOf(mini.id, basalt.id)), experiment = false)
-        assertEquals(catalog, state.pickerModels)
-        assertEquals(catalog, state.filteredModels)
-        assertEquals(0, state.hiddenModelCount)
-        assertEquals(catalog, onePickerSections(state).flatMap { it.models })
     }
 
     @Test

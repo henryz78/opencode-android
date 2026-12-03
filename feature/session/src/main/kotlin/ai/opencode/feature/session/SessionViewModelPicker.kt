@@ -121,9 +121,8 @@ internal fun rememberModelPickerState(store: StoreOf<SessionFeature.State, Sessi
     val recents by remember(store) { store.state.recentModelIDs.flow }.collectAsState(store.state.recentModelIDs.value)
     val variants by remember(store) { store.state.modelVariants.flow }.collectAsState(store.state.modelVariants.value)
     val visibility by remember(store) { store.state.modelVisibilityByServer.flow }.collectAsState(store.state.modelVisibilityByServer.value)
-    val hideModels by remember(store) { store.state.hideModelsExperiment.flow }.collectAsState(store.state.hideModelsExperiment.value)
     val displayNames by remember(store) { store.state.modelDisplayNamesByServer.flow }.collectAsState(store.state.modelDisplayNamesByServer.value)
-    return remember(inputs, favorites, recents, variants, visibility, hideModels, displayNames) {
+    return remember(inputs, favorites, recents, variants, visibility, displayNames) {
         store.state.modelPickerState(favorites, recents, variants, displayNames)
     }
 }

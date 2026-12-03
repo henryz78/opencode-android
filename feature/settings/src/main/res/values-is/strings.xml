@@ -177,6 +177,7 @@
 
     <!-- Server page -->
     <string name="settings_server_title">Netþjónn</string>
+    <string name="settings_server_details_title">Upplýsingar um þjón</string>
     <string name="settings_server_address">Heimilisfang</string>
     <string name="settings_server_connection">Tenging</string>
     <string name="settings_server_version">Útgáfa</string>

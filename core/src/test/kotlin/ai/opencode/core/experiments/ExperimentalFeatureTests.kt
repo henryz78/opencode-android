@@ -91,10 +91,7 @@ class ExperimentalFeatureTests {
             ExperimentalFeature.allCases.filter { it.group != null }.toSet(),
             ExperimentalGroup.entries.flatMap { it.features }.toSet(),
         )
-        assertEquals(
-            listOf(ExperimentalFeature.hideModels),
-            ExperimentalGroup.composer.features,
-        )
+        assertEquals(emptyList<ExperimentalFeature>(), ExperimentalGroup.composer.features)
         assertEquals(
             listOf(
                 ExperimentalFeature.backgroundCallIntent, ExperimentalFeature.voiceSessionDelegator,

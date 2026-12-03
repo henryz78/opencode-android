@@ -180,6 +180,7 @@
 
     <!-- Server page -->
     <string name="settings_server_title">Server</string>
+    <string name="settings_server_details_title">Dettagli server</string>
     <string name="settings_server_address">Indirizzo</string>
     <string name="settings_server_connection">Connessione</string>
     <string name="settings_server_version">Versione</string>

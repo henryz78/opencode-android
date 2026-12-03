@@ -185,6 +185,7 @@
 
     <!-- Server page -->
     <string name="settings_server_title">Server</string>
+    <string name="settings_server_details_title">Server Details</string>
     <string name="settings_server_address">Address</string>
     <string name="settings_server_connection">Connection</string>
     <string name="settings_server_version">Version</string>

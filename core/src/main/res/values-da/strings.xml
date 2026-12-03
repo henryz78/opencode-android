@@ -11,7 +11,6 @@
     <string name="core_text_field_invalid_input_description">Ugyldigt input</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Valg af agent</string>
-    <string name="core_experiment_hide_models_title">Skjul ubrugte modeller</string>
     <string name="core_experiment_background_call_intent_title">Genvej til baggrundsopkald</string>
     <string name="core_experiment_voice_session_delegator_title">Delegering af OpenCode-sessioner</string>
     <string name="core_experiment_share_screen_with_agents_title">Del skærm med agenter</string>

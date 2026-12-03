@@ -43,15 +43,15 @@ class LabVoiceKeysTests {
         shared.run {
             val inbox = shared(experimental(ExperimentalFeature.inboxSidebar))
             LabLaunch.apply(
-                Intent().putExtra("lab-server-url", "http://10.0.2.2:4151").putExtra("lab-experiments-on", "inbox-sidebar,hide-models"),
+                Intent().putExtra("lab-server-url", "http://10.0.2.2:4151").putExtra("lab-experiments-on", "inbox-sidebar,server-address-links"),
             )
             assertEquals("http://10.0.2.2:4151", shared(ServerSharedKeys.savedServer).value?.url)
             assertEquals(1, shared(ServerSharedKeys.savedServers).value.size)
             assertEquals(true, inbox.value)
-            assertEquals(true, shared(experimental(ExperimentalFeature.hideModels)).value)
+            assertEquals(true, shared(experimental(ExperimentalFeature.serverAddressLinks)).value)
             LabLaunch.apply(Intent().putExtra("lab-experiments-off", "inbox-sidebar"))
             assertEquals(false, inbox.value)
-            assertEquals(true, shared(experimental(ExperimentalFeature.hideModels)).value)
+            assertEquals(true, shared(experimental(ExperimentalFeature.serverAddressLinks)).value)
         }
     }
 }

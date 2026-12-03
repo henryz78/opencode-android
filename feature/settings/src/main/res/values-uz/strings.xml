@@ -177,6 +177,7 @@
 
     <!-- Server page -->
     <string name="settings_server_title">Server</string>
+    <string name="settings_server_details_title">Server tafsilotlari</string>
     <string name="settings_server_address">Manzil</string>
     <string name="settings_server_connection">Ulanish</string>
     <string name="settings_server_version">Versiya</string>

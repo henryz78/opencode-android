@@ -38,7 +38,7 @@ sealed interface SettingsPage {
     data object Language : SettingsPage
     /** Settings › Sessions: the transcript and composer preferences. */
     data object Sessions : SettingsPage
-    /** Settings › Models (experimental `hideModels`). */
+    /** Settings › Models: which models the pickers list. */
     data object Models : SettingsPage
     /** Settings › Models › one provider (`ModelVisibilityProviderView`). */
     data class ModelProvider(val providerID: String) : SettingsPage

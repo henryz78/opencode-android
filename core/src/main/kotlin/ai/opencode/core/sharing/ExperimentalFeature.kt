@@ -39,9 +39,6 @@ enum class ExperimentalFeature(
      */
     joinsAll: Boolean = true,
 ) {
-    // Composer
-    hideModels("hide-models", R.string.core_experiment_hide_models_title, ExperimentalGroup.composer, "eye.slash"),
-
     // Calls
     backgroundCallIntent(
         "background-call-intent", R.string.core_experiment_background_call_intent_title, ExperimentalGroup.calls, "button.programmable",
@@ -111,7 +108,7 @@ enum class ExperimentalFeature(
          * Call Tray, the Model Picker menu and the switches before it) and of ones now always on
          * (Composer Autocomplete, Server Flow, New Plus Menu, Project Icons, Image Link Previews,
          * Living Orb, New Messages Divider, Open Links from Calls, Audio in Calls, Server Details,
-         * Server Voice, One Picker, Agent Selection), with the call-style migration's markers. Nothing reads them;
+         * Server Voice, One Picker, Agent Selection, Hide Unused Models), with the call-style migration's markers. Nothing reads them;
          * they're cleared at launch.
          */
         val retiredKeys: List<String> = buildList {
@@ -131,7 +128,7 @@ enum class ExperimentalFeature(
             val alwaysOn = listOf(
                 "image-link-previews", "living-orb", "new-messages-divider",
                 "open-links-from-calls", "audio-in-calls", "server-details", "server-voice",
-                "one-picker", "agent-selection",
+                "one-picker", "agent-selection", "hide-models",
             )
             for (name in alwaysOn) {
                 add("experimental-$name")

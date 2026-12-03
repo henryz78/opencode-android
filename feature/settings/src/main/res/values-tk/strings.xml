@@ -177,6 +177,7 @@
 
     <!-- Server page -->
     <string name="settings_server_title">Serwer</string>
+    <string name="settings_server_details_title">Serwer maglumatlary</string>
     <string name="settings_server_address">Salgy</string>
     <string name="settings_server_connection">Baglanyşyk</string>
     <string name="settings_server_version">Wersiýa</string>

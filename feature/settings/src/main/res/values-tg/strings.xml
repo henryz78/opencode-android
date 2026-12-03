@@ -177,6 +177,7 @@
 
     <!-- Server page -->
     <string name="settings_server_title">Сервер</string>
+    <string name="settings_server_details_title">Тафсилоти сервер</string>
     <string name="settings_server_address">Суроға</string>
     <string name="settings_server_connection">Пайвастшавӣ</string>
     <string name="settings_server_version">Версия</string>

@@ -183,6 +183,7 @@
 
     <!-- Server page -->
     <string name="settings_server_title">Serwer</string>
+    <string name="settings_server_details_title">Szczegóły serwera</string>
     <string name="settings_server_address">Adres</string>
     <string name="settings_server_connection">Połączenie</string>
     <string name="settings_server_version">Wersja</string>

@@ -177,6 +177,7 @@
 
     <!-- Server page -->
     <string name="settings_server_title">सर्भर</string>
+    <string name="settings_server_details_title">सर्भर विवरण</string>
     <string name="settings_server_address">ठेगाना</string>
     <string name="settings_server_connection">जडान</string>
     <string name="settings_server_version">संस्करण</string>

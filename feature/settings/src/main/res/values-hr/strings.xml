@@ -180,6 +180,7 @@
 
     <!-- Server page -->
     <string name="settings_server_title">Poslužitelj</string>
+    <string name="settings_server_details_title">Detalji poslužitelja</string>
     <string name="settings_server_address">Adresa</string>
     <string name="settings_server_connection">Veza</string>
     <string name="settings_server_version">Verzija</string>

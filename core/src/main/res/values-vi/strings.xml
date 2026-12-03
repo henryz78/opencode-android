@@ -11,7 +11,6 @@
     <string name="core_text_field_invalid_input_description">Đầu vào không hợp lệ</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Chọn tác nhân</string>
-    <string name="core_experiment_hide_models_title">Ẩn mô hình không dùng</string>
     <string name="core_experiment_background_call_intent_title">Phím tắt gọi nền</string>
     <string name="core_experiment_voice_session_delegator_title">Bộ điều phối phiên OpenCode</string>
     <string name="core_experiment_share_screen_with_agents_title">Chia sẻ màn hình với tác nhân</string>

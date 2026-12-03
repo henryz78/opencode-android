@@ -177,6 +177,7 @@
 
     <!-- Server page -->
     <string name="settings_server_title">Сервер</string>
+    <string name="settings_server_details_title">Серверийн дэлгэрэнгүй</string>
     <string name="settings_server_address">Хаяг</string>
     <string name="settings_server_connection">Холболт</string>
     <string name="settings_server_version">Хувилбар</string>

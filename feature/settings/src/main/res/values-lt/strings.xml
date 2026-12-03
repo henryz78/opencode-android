@@ -183,6 +183,7 @@
 
     <!-- Server page -->
     <string name="settings_server_title">Serveris</string>
+    <string name="settings_server_details_title">Serverio informacija</string>
     <string name="settings_server_address">Adresas</string>
     <string name="settings_server_connection">Jungtis</string>
     <string name="settings_server_version">Versija</string>

@@ -11,7 +11,6 @@
     <string name="core_text_field_invalid_input_description">Nederīga ievade</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Aģenta izvēle</string>
-    <string name="core_experiment_hide_models_title">Slēpt neizmantotos modeļus</string>
     <string name="core_experiment_background_call_intent_title">Fona zvana saīsne</string>
     <string name="core_experiment_voice_session_delegator_title">OpenCode sesiju deleģētājs</string>
     <string name="core_experiment_share_screen_with_agents_title">Kopīgot ekrānu ar aģentiem</string>

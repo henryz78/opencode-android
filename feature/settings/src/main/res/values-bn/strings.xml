@@ -177,6 +177,7 @@
 
     <!-- Server page -->
     <string name="settings_server_title">সার্ভার</string>
+    <string name="settings_server_details_title">সার্ভারের বিবরণ</string>
     <string name="settings_server_address">ঠিকানা</string>
     <string name="settings_server_connection">সংযোগ</string>
     <string name="settings_server_version">সংস্করণ</string>

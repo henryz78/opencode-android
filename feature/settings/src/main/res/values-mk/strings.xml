@@ -177,6 +177,7 @@
 
     <!-- Server page -->
     <string name="settings_server_title">Сервер</string>
+    <string name="settings_server_details_title">Детали за серверот</string>
     <string name="settings_server_address">Адреса</string>
     <string name="settings_server_connection">Врска</string>
     <string name="settings_server_version">Верзија</string>

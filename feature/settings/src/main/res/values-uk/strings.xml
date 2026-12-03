@@ -183,6 +183,7 @@
 
     <!-- Server page -->
     <string name="settings_server_title">Сервер</string>
+    <string name="settings_server_details_title">Відомості про сервер</string>
     <string name="settings_server_address">Адреса</string>
     <string name="settings_server_connection">Підключення</string>
     <string name="settings_server_version">Версія</string>

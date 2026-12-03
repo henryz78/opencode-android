@@ -2,7 +2,6 @@ package ai.opencode.feature.session
 
 import ai.opencode.feature.composer.modelpicker.filtered
 import ai.opencode.feature.session.SessionFeature.State
-import ai.opencode.core.sharing.ExperimentalFeature
 import ai.opencode.server.model.ModelSearch
 import ai.opencode.server.model.ModelVisibility
 import ai.opencode.server.model.OpenCodeModel
@@ -13,12 +12,9 @@ import ai.opencode.server.model.OpenCodeProject
 
 val State.filteredModels: List<OpenCodeModel> get() = ModelSearch.rank(pickerModels, modelFilter, favoriteModelIDs.value)
 
-/** This server's model visibility while Hide Unused Models is on; null lists the whole catalog. */
+/** This server's model visibility (Settings › Models). */
 val State.modelVisibility: ModelVisibility?
-    get() {
-        if (!ExperimentalFeature.hideModels.isActive(hideModelsExperiment.value)) return null
-        return modelVisibilityByServer.value[server.persistenceID] ?: ModelVisibility()
-    }
+    get() = modelVisibilityByServer.value[server.persistenceID] ?: ModelVisibility()
 
 /** The models the pickers list: the visible ones and the current model, or all of them after Show All. */
 val State.pickerModels: List<OpenCodeModel>
