@@ -6,6 +6,7 @@ import ai.opencode.core.log.AppLog
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.AgentFileReference
+import ai.opencode.server.model.MachinePath
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
@@ -92,6 +93,23 @@ class AgentFileChecks(
     /** The file a card for [reference] opens, or null while it's unchecked or missing. */
     fun shown(server: OpenCodeServer?, directory: String?, reference: AgentFileReference, folders: List<String> = emptyList()): AgentFileReference? =
         (status(server, directory, reference, folders) as? Status.Found)?.reference
+
+    /**
+     * The files whose cards show, each once. The cards show together once every check is in, so a
+     * card never lands beside one already shown.
+     */
+    fun shown(server: OpenCodeServer?, directory: String?, files: List<AgentFileReference>, folders: List<String> = emptyList()): List<AgentFileReference> {
+        val shown = mutableListOf<AgentFileReference>()
+        val paths = mutableSetOf<String>()
+        for (file in files) {
+            when (val status = status(server, directory, file, folders)) {
+                is Status.Found -> if (paths.add(status.reference.path)) shown += status.reference
+                Status.Missing -> Unit
+                Status.Pending -> return emptyList()
+            }
+        }
+        return shown
+    }
 
     private fun key(server: OpenCodeServer, directory: String, reference: AgentFileReference, folders: List<String>) =
         FileKey(server.persistenceID, directory, reference.path, if (isBareName(reference.path)) folders else emptyList())
@@ -234,11 +252,14 @@ class AgentFileChecks(
             return Result.Found(reference.copy(path = match))
         }
 
-        /** Whether the folder of [target], a file outside [directory], lists it. */
+        /** Whether the folder of [target], a file outside [directory] or on a machine, lists it. */
         private suspend fun isListed(server: OpenCodeServer, directory: String, target: AgentFileReference.Target, client: OkHttpClient): Boolean {
-            val query = listOf("location[directory]" to directory, "path" to target.location)
-            val url = server.endpoint("/api/fs/list", query) ?: return true
-            val request = server.authorize(Request.Builder().url(url)).build()
+            val request = if (target.machinePath != null) {
+                MachinePath.parse(target.location)?.let(server::machineFileListRequest) ?: return true
+            } else {
+                val url = server.endpoint("/api/fs/list", listOf("location[directory]" to directory, "path" to target.location)) ?: return true
+                server.authorize(Request.Builder().url(url)).build()
+            }
             val body = withContext(Dispatchers.IO) {
                 client.newCall(request).await().use { response ->
                     AgentFileError.from(response.code)?.let { throw it }
@@ -248,7 +269,7 @@ class AgentFileChecks(
             val entries = Json.parseToJsonElement(body).jsonObject.getValue("data").jsonArray
             for (entry in entries) {
                 val path = entry.jsonObject.getValue("path").jsonPrimitive.content
-                if (path.substringAfterLast('/') == target.relativePath) return true
+                if (path.substringAfterLast('/').substringAfterLast('\\') == target.relativePath) return true
             }
             return false
         }
@@ -282,17 +303,7 @@ fun CheckedAgentFiles(
 ) {
     val checks = remember { dependency(AgentFileChecks) }
     val folders = LocalAgentFileFolders.current
-    // The cards show together once every check is in, so a card never lands beside one already shown.
-    val shown = mutableListOf<AgentFileReference>()
-    var pending = false
-    for (file in files) {
-        when (val status = checks.status(server, directory, file, folders)) {
-            is AgentFileChecks.Status.Found -> shown += status.reference
-            AgentFileChecks.Status.Missing -> Unit
-            AgentFileChecks.Status.Pending -> pending = true
-        }
-    }
-    if (pending) shown.clear()
+    val shown = checks.shown(server, directory, files, folders)
     Box(Modifier.fillMaxWidth()) {
         if (shown.isNotEmpty()) content(shown)
         if (server == null || directory == null) return@Box
