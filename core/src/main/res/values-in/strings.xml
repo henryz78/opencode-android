@@ -15,6 +15,7 @@
     <string name="core_session_list_grouping_project_title">Proyek</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Pemilihan agen</string>
+    <string name="core_experiment_auto_accept_permissions_title">Terima izin otomatis</string>
     <string name="core_experiment_background_call_intent_title">Pintasan panggilan latar belakang</string>
     <string name="core_experiment_voice_session_delegator_title">Pendelegasi sesi OpenCode</string>
     <string name="core_experiment_share_screen_with_agents_title">Bagikan layar dengan agen</string>

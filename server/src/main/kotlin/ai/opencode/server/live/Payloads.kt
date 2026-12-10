@@ -19,6 +19,7 @@ import ai.opencode.server.internal.stringMap
 import ai.opencode.server.model.OpenCodeFormField
 import ai.opencode.server.model.OpenCodeFormValue
 import ai.opencode.server.model.OpenCodeImageAttachment
+import ai.opencode.server.model.OpenCodeGoal
 import ai.opencode.server.model.OpenCodeJob
 import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodeMediaReference
@@ -112,6 +113,12 @@ internal data class JobInfo(
         childSessionID = childSessionID,
         startedAt = time?.started?.let(::instantFromMillis),
     )
+}
+
+/** `Goal.State`: only the fields the goal pill reads. */
+@Serializable
+internal data class GoalInfo(val objective: String, val status: String, val reason: String? = null) {
+    fun goal(): OpenCodeGoal? = OpenCodeGoal.Status.of(status)?.let { OpenCodeGoal(objective, it, reason) }
 }
 
 /**
@@ -302,6 +309,7 @@ internal data class MessagePayload(
     val retry: RetryPayload? = null,
     /** `idle`: how the run ended (`succeeded`, `failed`, `interrupted`). */
     val outcome: String? = null,
+    val time: MessageTimePayload? = null,
 ) {
     companion object {
         private fun metadata(o: JsonObject) = o.opt("metadata") { it.stringMap(OpenCodeJSONValue::of) }
@@ -324,6 +332,7 @@ internal data class MessagePayload(
                     retry = c.opt("retry", decoded(RetryPayload.serializer())),
                     tokens = c.opt("tokens", decoded(TokensPayload.serializer())),
                     model = c.opt("model", ModelRefPayload::decode),
+                    time = c.opt("time", decoded(MessageTimePayload.serializer())),
                 )
                 "shell" -> base.copy(
                     shellID = c.opt("shellID") { it.str() },
@@ -351,6 +360,7 @@ internal data class MessagePayload(
                     base.copy(
                         outcome = outcome,
                         error = if (outcome == "failed") c.opt("error", decoded(ErrorPayload.serializer())) else null,
+                        time = c.opt("time", decoded(MessageTimePayload.serializer())),
                     )
                 }
                 else -> base
@@ -514,7 +524,20 @@ private fun strictUtf8(data: ByteArray): String? =
     try { Charsets.UTF_8.newDecoder().decode(java.nio.ByteBuffer.wrap(data)).toString() } catch (_: java.nio.charset.CharacterCodingException) { null }
 
 @Serializable
-internal data class ErrorPayload(val type: String? = null, val message: String? = null, val status: Int? = null)
+internal data class ErrorPayload(
+    val type: String? = null,
+    val message: String? = null,
+    val status: Int? = null,
+    val retryAfterMs: Double? = null,
+    val response: Response? = null,
+) {
+    @Serializable
+    data class Response(val body: String? = null)
+}
+
+/** A message's `time`, in epoch milliseconds. */
+@Serializable
+internal data class MessageTimePayload(val created: Double? = null, val completed: Double? = null)
 
 /** `Assistant.retry`: the server retries the failed step at [at] (ms). */
 @Serializable

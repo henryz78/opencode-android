@@ -15,6 +15,7 @@
     <string name="core_session_list_grouping_project_title">Төсөл</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Агент сонгох</string>
+    <string name="core_experiment_auto_accept_permissions_title">Зөвшөөрлийг автоматаар хүлээн авах</string>
     <string name="core_experiment_background_call_intent_title">Арын горимд дуудах товчлол</string>
     <string name="core_experiment_voice_session_delegator_title">OpenCode сесс хуваарилагч</string>
     <string name="core_experiment_share_screen_with_agents_title">Агентуудтай дэлгэцээ хуваалцах</string>

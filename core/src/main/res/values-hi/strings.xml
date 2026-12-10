@@ -15,6 +15,7 @@
     <string name="core_session_list_grouping_project_title">प्रोजेक्ट</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">एजेंट का चयन</string>
+    <string name="core_experiment_auto_accept_permissions_title">अनुमतियाँ स्वतः स्वीकार करें</string>
     <string name="core_experiment_background_call_intent_title">बैकग्राउंड कॉल शॉर्टकट</string>
     <string name="core_experiment_voice_session_delegator_title">OpenCode सेशन डेलीगेटर</string>
     <string name="core_experiment_share_screen_with_agents_title">एजेंट के साथ स्क्रीन शेयर करें</string>

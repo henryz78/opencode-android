@@ -15,6 +15,7 @@
     <string name="core_session_list_grouping_project_title">Проєкт</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Вибір агента</string>
+    <string name="core_experiment_auto_accept_permissions_title">Автоматично приймати дозволи</string>
     <string name="core_experiment_background_call_intent_title">Ярлик фонового дзвінка</string>
     <string name="core_experiment_voice_session_delegator_title">Делегування сесій OpenCode</string>
     <string name="core_experiment_share_screen_with_agents_title">Показувати екран агентам</string>

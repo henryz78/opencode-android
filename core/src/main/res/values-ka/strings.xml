@@ -15,6 +15,7 @@
     <string name="core_session_list_grouping_project_title">პროექტი</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">აგენტის არჩევა</string>
+    <string name="core_experiment_auto_accept_permissions_title">ნებართვების ავტომატური მიღება</string>
     <string name="core_experiment_background_call_intent_title">ფონური ზარის მალსახმობი</string>
     <string name="core_experiment_voice_session_delegator_title">OpenCode სესიების გადამცემი</string>
     <string name="core_experiment_share_screen_with_agents_title">ეკრანის გაზიარება აგენტებთან</string>

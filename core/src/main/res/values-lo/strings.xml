@@ -15,6 +15,7 @@
     <string name="core_session_list_grouping_project_title">ໂຄງການ</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">ການເລືອກຕົວແທນ</string>
+    <string name="core_experiment_auto_accept_permissions_title">ຍອມຮັບການອະນຸຍາດອັດຕະໂນມັດ</string>
     <string name="core_experiment_background_call_intent_title">ທາງລັດການໂທໃນພື້ນຫຼັງ</string>
     <string name="core_experiment_voice_session_delegator_title">ຕົວມອບໝາຍເຊດຊັນ OpenCode</string>
     <string name="core_experiment_share_screen_with_agents_title">ແບ່ງປັນໜ້າຈໍກັບຕົວແທນ</string>

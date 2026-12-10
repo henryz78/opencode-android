@@ -15,6 +15,7 @@
     <string name="core_session_list_grouping_project_title">プロジェクト</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">エージェントの選択</string>
+    <string name="core_experiment_auto_accept_permissions_title">権限を自動承認</string>
     <string name="core_experiment_background_call_intent_title">バックグラウンド通話ショートカット</string>
     <string name="core_experiment_voice_session_delegator_title">OpenCode セッション委任</string>
     <string name="core_experiment_share_screen_with_agents_title">エージェントと画面を共有</string>

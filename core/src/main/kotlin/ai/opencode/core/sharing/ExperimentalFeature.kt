@@ -39,6 +39,13 @@ enum class ExperimentalFeature(
      */
     joinsAll: Boolean = true,
 ) {
+    // Composer
+    autoAcceptPermissions(
+        "auto-accept-permissions", R.string.core_experiment_auto_accept_permissions_title, ExperimentalGroup.composer, "checkmark.circle",
+        // Approves what an agent asks to do without showing it.
+        joinsAll = false,
+    ),
+
     // Calls
     backgroundCallIntent(
         "background-call-intent", R.string.core_experiment_background_call_intent_title, ExperimentalGroup.calls, "button.programmable",

@@ -15,6 +15,7 @@
     <string name="core_session_list_grouping_project_title">Taslama</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Agent saýlamak</string>
+    <string name="core_experiment_auto_accept_permissions_title">Rugsatlary awtomatiki kabul etmek</string>
     <string name="core_experiment_background_call_intent_title">Fonda jaň salgylanmasy</string>
     <string name="core_experiment_voice_session_delegator_title">OpenCode sessiýa tabşyryjysy</string>
     <string name="core_experiment_share_screen_with_agents_title">Ekrany agentler bilen paýlaş</string>
